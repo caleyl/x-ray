@@ -1,0 +1,4 @@
+torch 2.11.0+cu128 | CPU threads 32
+[NbConvertApp] Converting notebook 02_single_specialists_on_multilabel_groups.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+slurmstepd-fortran: error: *** JOB 38066 ON fortran CANCELLED AT 2026-11-25T18:52:25 ***

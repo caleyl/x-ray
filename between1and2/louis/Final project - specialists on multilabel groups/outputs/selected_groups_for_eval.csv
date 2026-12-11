@@ -1,0 +1,144 @@
+group_id,combo,test_images,train_images,val_images,total_images,source_datasets,n_labels,cardinality,rarest_constituent,min_constituent_solo,pct_of_rarest_solo,min_constituent_auc,rank_in_cardinality,selection_rule
+G001,Lung Opacity | Pleural Effusion,3060,14067,2988,20115,CheXpert/NIH,2,Pairs (n=2),Pleural Effusion,11366,176.9751891606546,0.7822274140617306,1,pct_of_rarest_solo >= 5% & val_images >= 10
+G002,Edema | Lung Opacity,1006,4781,1006,6793,CheXpert/NIH,2,Pairs (n=2),Edema,7383,92.0086685629148,0.7822274140617306,2,pct_of_rarest_solo >= 5% & val_images >= 10
+G003,Atelectasis | Pleural Effusion,711,3185,748,4644,CheXpert/NIH,2,Pairs (n=2),Atelectasis,8335,55.716856628674265,0.7505192035178059,3,pct_of_rarest_solo >= 5% & val_images >= 10
+G004,Atelectasis | Lung Opacity,669,3030,691,4390,CheXpert/NIH,2,Pairs (n=2),Atelectasis,8335,52.66946610677864,0.7505192035178059,4,pct_of_rarest_solo >= 5% & val_images >= 10
+G005,Edema | Pleural Effusion,648,3046,634,4328,CheXpert/NIH,2,Pairs (n=2),Edema,7383,58.621156711363945,0.8922898031668123,5,pct_of_rarest_solo >= 5% & val_images >= 10
+G006,Lung Opacity | Pneumothorax,522,2229,477,3228,CheXpert/NIH,2,Pairs (n=2),Pneumothorax,6681,48.31612034126628,0.7822274140617306,6,pct_of_rarest_solo >= 5% & val_images >= 10
+G007,Cardiomegaly | Edema,361,1580,386,2327,CheXpert/NIH,2,Pairs (n=2),Cardiomegaly,4071,57.160402849422745,0.8922898031668123,7,pct_of_rarest_solo >= 5% & val_images >= 10
+G008,Consolidation | Pleural Effusion,344,1420,345,2109,CheXpert/NIH,2,Pairs (n=2),Consolidation,3311,63.69676834793114,0.7601984479494315,9,pct_of_rarest_solo >= 5% & val_images >= 10
+G009,Atelectasis | Edema,233,1094,278,1605,CheXpert/NIH,2,Pairs (n=2),Edema,7383,21.73913043478261,0.7505192035178059,11,pct_of_rarest_solo >= 5% & val_images >= 10
+G010,Cardiomegaly | Lung Opacity,307,1553,273,2133,CheXpert/NIH,2,Pairs (n=2),Cardiomegaly,4071,52.39498894620486,0.7822274140617306,8,pct_of_rarest_solo >= 5% & val_images >= 10
+G011,Consolidation | Lung Opacity,253,1145,225,1623,CheXpert/NIH,2,Pairs (n=2),Consolidation,3311,49.01842343702809,0.7601984479494315,10,pct_of_rarest_solo >= 5% & val_images >= 10
+G012,Pleural Effusion | Pneumothorax,247,1057,207,1511,CheXpert/NIH,2,Pairs (n=2),Pneumothorax,6681,22.616374794192485,0.8836738206649699,12,pct_of_rarest_solo >= 5% & val_images >= 10
+G013,Cardiomegaly | Pleural Effusion,220,1032,203,1455,CheXpert/NIH,2,Pairs (n=2),Cardiomegaly,4071,35.74060427413412,0.8987667833959956,13,pct_of_rarest_solo >= 5% & val_images >= 10
+G014,Lung Lesion | Lung Opacity,168,861,185,1214,CheXpert,2,Pairs (n=2),Lung Lesion,1115,108.87892376681614,0.7681818259196261,15,pct_of_rarest_solo >= 5% & val_images >= 10
+G015,Lung Opacity | Pneumonia,155,894,173,1222,CheXpert/NIH,2,Pairs (n=2),Pneumonia,855,142.92397660818713,0.7327744403976447,14,pct_of_rarest_solo >= 5% & val_images >= 10
+G016,Atelectasis | Pneumothorax,152,730,150,1032,CheXpert/NIH,2,Pairs (n=2),Pneumothorax,6681,15.446789402784017,0.7505192035178059,16,pct_of_rarest_solo >= 5% & val_images >= 10
+G017,Fracture | Lung Opacity,106,548,147,801,CheXpert,2,Pairs (n=2),Fracture,1919,41.74048983845753,0.7698785325413119,19,pct_of_rarest_solo >= 5% & val_images >= 10
+G018,Lung Opacity | Nodule,129,556,144,829,NIH,2,Pairs (n=2),Nodule,2705,30.64695009242144,0.7743636495567766,18,pct_of_rarest_solo >= 5% & val_images >= 10
+G019,Enlarged Cardiomediastinum | Lung Opacity,131,597,141,869,CheXpert,2,Pairs (n=2),Enlarged Cardiomediastinum,1651,52.63476680799515,0.676032447625149,17,pct_of_rarest_solo >= 5% & val_images >= 10
+G020,Atelectasis | Consolidation,104,427,97,628,CheXpert/NIH,2,Pairs (n=2),Consolidation,3311,18.96707943219571,0.7505192035178059,20,pct_of_rarest_solo >= 5% & val_images >= 10
+G021,Atelectasis | Cardiomegaly,93,336,69,498,CheXpert/NIH,2,Pairs (n=2),Cardiomegaly,4071,12.232866617538688,0.7505192035178059,21,pct_of_rarest_solo >= 5% & val_images >= 10
+G022,Lung Opacity | Pleural Other,68,303,69,440,CheXpert,2,Pairs (n=2),Pleural Other,432,101.85185185185183,0.7822274140617306,24,pct_of_rarest_solo >= 5% & val_images >= 10
+G023,Consolidation | Edema,81,324,68,473,CheXpert/NIH,2,Pairs (n=2),Consolidation,3311,14.285714285714286,0.7601984479494315,22,pct_of_rarest_solo >= 5% & val_images >= 10
+G024,Lung Opacity | Mass,71,281,68,420,NIH,2,Pairs (n=2),Mass,2139,19.635343618513325,0.7822274140617306,25,pct_of_rarest_solo >= 5% & val_images >= 10
+G025,Cardiomegaly | Enlarged Cardiomediastinum,75,323,66,464,CheXpert,2,Pairs (n=2),Enlarged Cardiomediastinum,1651,28.10417928528165,0.676032447625149,23,pct_of_rarest_solo >= 5% & val_images >= 10
+G026,Mass | Pleural Effusion,67,269,66,402,NIH,2,Pairs (n=2),Mass,2139,18.79382889200561,0.8422190231797753,26,pct_of_rarest_solo >= 5% & val_images >= 10
+G027,Lung Lesion | Pleural Effusion,55,272,56,383,CheXpert,2,Pairs (n=2),Lung Lesion,1115,34.34977578475336,0.7681818259196261,28,pct_of_rarest_solo >= 5% & val_images >= 10
+G028,Mass | Nodule,76,266,54,396,NIH,2,Pairs (n=2),Mass,2139,18.513323983169705,0.7743636495567766,27,pct_of_rarest_solo >= 5% & val_images >= 10
+G029,Enlarged Cardiomediastinum | Pleural Effusion,49,188,54,291,CheXpert,2,Pairs (n=2),Enlarged Cardiomediastinum,1651,17.625681405208965,0.676032447625149,31,pct_of_rarest_solo >= 5% & val_images >= 10
+G030,Fracture | Pneumothorax,53,235,53,341,CheXpert,2,Pairs (n=2),Fracture,1919,17.769671704012506,0.7698785325413119,29,pct_of_rarest_solo >= 5% & val_images >= 10
+G031,Consolidation | Pneumonia,36,183,43,262,CheXpert/NIH,2,Pairs (n=2),Pneumonia,855,30.64327485380117,0.7327744403976447,33,pct_of_rarest_solo >= 5% & val_images >= 10
+G032,Nodule | Pleural Effusion,34,174,42,250,NIH,2,Pairs (n=2),Nodule,2705,9.242144177449168,0.7743636495567766,36,pct_of_rarest_solo >= 5% & val_images >= 10
+G033,Enlarged Cardiomediastinum | Fracture,28,138,40,206,CheXpert,2,Pairs (n=2),Enlarged Cardiomediastinum,1651,12.477286493034525,0.676032447625149,41,pct_of_rarest_solo >= 5% & val_images >= 10
+G034,Lung Lesion | Pneumothorax,33,160,39,232,CheXpert,2,Pairs (n=2),Lung Lesion,1115,20.807174887892376,0.7681818259196261,38,pct_of_rarest_solo >= 5% & val_images >= 10
+G035,Emphysema | Pneumothorax,57,244,36,337,NIH,2,Pairs (n=2),Emphysema,892,37.78026905829597,0.8836738206649699,30,pct_of_rarest_solo >= 5% & val_images >= 10
+G036,Fracture | Pleural Effusion,47,181,36,264,CheXpert,2,Pairs (n=2),Fracture,1919,13.757165190203231,0.7698785325413119,32,pct_of_rarest_solo >= 5% & val_images >= 10
+G037,Pleural Effusion | Pleural Thickening,38,177,36,251,NIH,2,Pairs (n=2),Pleural Thickening,1126,22.291296625222024,0.783865404237463,35,pct_of_rarest_solo >= 5% & val_images >= 10
+G038,Atelectasis | Fracture,37,142,34,213,CheXpert,2,Pairs (n=2),Fracture,1919,11.099531005732151,0.7505192035178059,39,pct_of_rarest_solo >= 5% & val_images >= 10
+G039,Consolidation | Pneumothorax,26,142,34,202,CheXpert/NIH,2,Pairs (n=2),Consolidation,3311,6.100875868317729,0.7601984479494315,42,pct_of_rarest_solo >= 5% & val_images >= 10
+G040,Atelectasis | Enlarged Cardiomediastinum,35,128,29,192,CheXpert,2,Pairs (n=2),Enlarged Cardiomediastinum,1651,11.62931556632344,0.676032447625149,44,pct_of_rarest_solo >= 5% & val_images >= 10
+G041,Atelectasis | Mass,30,119,29,178,NIH,2,Pairs (n=2),Mass,2139,8.321645628798503,0.7505192035178059,49,pct_of_rarest_solo >= 5% & val_images >= 10
+G042,Nodule | Pleural Thickening,29,83,29,141,NIH,2,Pairs (n=2),Pleural Thickening,1126,12.522202486678507,0.7743636495567766,54,pct_of_rarest_solo >= 5% & val_images >= 10
+G043,Edema | Enlarged Cardiomediastinum,44,185,28,257,CheXpert,2,Pairs (n=2),Enlarged Cardiomediastinum,1651,15.566323440339188,0.676032447625149,34,pct_of_rarest_solo >= 5% & val_images >= 10
+G044,Atelectasis | Nodule,29,145,27,201,NIH,2,Pairs (n=2),Nodule,2705,7.430683918669131,0.7505192035178059,43,pct_of_rarest_solo >= 5% & val_images >= 10
+G045,Mass | Pneumothorax,34,118,27,179,NIH,2,Pairs (n=2),Mass,2139,8.36839644693782,0.8422190231797753,48,pct_of_rarest_solo >= 5% & val_images >= 10
+G046,Fibrosis | Lung Opacity,24,135,26,185,NIH,2,Pairs (n=2),Fibrosis,727,25.44704264099037,0.7822274140617306,45,pct_of_rarest_solo >= 5% & val_images >= 10
+G047,Atelectasis | Pneumonia,22,103,26,151,CheXpert/NIH,2,Pairs (n=2),Pneumonia,855,17.660818713450293,0.7327744403976447,51,pct_of_rarest_solo >= 5% & val_images >= 10
+G048,Atelectasis | Pleural Thickening,18,73,26,117,NIH,2,Pairs (n=2),Pleural Thickening,1126,10.39076376554174,0.7505192035178059,62,pct_of_rarest_solo >= 5% & val_images >= 10
+G049,Edema | Pneumonia,38,121,25,184,CheXpert/NIH,2,Pairs (n=2),Pneumonia,855,21.52046783625731,0.7327744403976447,47,pct_of_rarest_solo >= 5% & val_images >= 10
+G050,Lung Opacity | Pleural Thickening,42,147,21,210,NIH,2,Pairs (n=2),Pleural Thickening,1126,18.650088809946713,0.7822274140617306,40,pct_of_rarest_solo >= 5% & val_images >= 10
+G051,Cardiomegaly | Fracture,23,113,20,156,CheXpert,2,Pairs (n=2),Fracture,1919,8.129233976029182,0.7698785325413119,50,pct_of_rarest_solo >= 5% & val_images >= 10
+G052,Pleural Effusion | Pneumonia,18,100,20,138,CheXpert/NIH,2,Pairs (n=2),Pneumonia,855,16.140350877192983,0.7327744403976447,55,pct_of_rarest_solo >= 5% & val_images >= 10
+G053,Cardiomegaly | Consolidation,35,131,19,185,CheXpert/NIH,2,Pairs (n=2),Consolidation,3311,5.587435819993959,0.7601984479494315,46,pct_of_rarest_solo >= 5% & val_images >= 10
+G054,Enlarged Cardiomediastinum | Pneumothorax,22,102,19,143,CheXpert,2,Pairs (n=2),Enlarged Cardiomediastinum,1651,8.661417322834646,0.676032447625149,53,pct_of_rarest_solo >= 5% & val_images >= 10
+G055,Emphysema | Lung Opacity,15,93,18,126,NIH,2,Pairs (n=2),Emphysema,892,14.125560538116591,0.7822274140617306,59,pct_of_rarest_solo >= 5% & val_images >= 10
+G056,Consolidation | Mass,31,103,17,151,NIH,2,Pairs (n=2),Mass,2139,7.059373539036933,0.7601984479494315,52,pct_of_rarest_solo >= 5% & val_images >= 10
+G057,Edema | Fracture,20,84,16,120,CheXpert,2,Pairs (n=2),Fracture,1919,6.253256904637833,0.7698785325413119,60,pct_of_rarest_solo >= 5% & val_images >= 10
+G058,Mass | Pleural Thickening,34,83,15,132,NIH,2,Pairs (n=2),Pleural Thickening,1126,11.72291296625222,0.783865404237463,56,pct_of_rarest_solo >= 5% & val_images >= 10
+G059,Atelectasis | Emphysema,22,81,14,117,NIH,2,Pairs (n=2),Emphysema,892,13.116591928251122,0.7505192035178059,61,pct_of_rarest_solo >= 5% & val_images >= 10
+G060,Atelectasis | Fibrosis,15,75,14,104,NIH,2,Pairs (n=2),Fibrosis,727,14.305364511691884,0.7505192035178059,63,pct_of_rarest_solo >= 5% & val_images >= 10
+G061,Emphysema | Pleural Effusion,15,67,14,96,NIH,2,Pairs (n=2),Emphysema,892,10.762331838565023,0.902395682485741,64,pct_of_rarest_solo >= 5% & val_images >= 10
+G062,Consolidation | Lung Lesion,10,61,13,84,CheXpert,2,Pairs (n=2),Lung Lesion,1115,7.533632286995516,0.7601984479494315,67,pct_of_rarest_solo >= 5% & val_images >= 10
+G063,Cardiomegaly | Lung Lesion,5,42,12,59,CheXpert,2,Pairs (n=2),Lung Lesion,1115,5.291479820627803,0.7681818259196261,78,pct_of_rarest_solo >= 5% & val_images >= 10
+G064,Lung Lesion | Pleural Other,2,20,12,34,CheXpert,2,Pairs (n=2),Pleural Other,432,7.87037037037037,0.7681818259196261,88,pct_of_rarest_solo >= 5% & val_images >= 10
+G065,Atelectasis | Lung Lesion,14,65,11,90,CheXpert,2,Pairs (n=2),Lung Lesion,1115,8.071748878923767,0.7505192035178059,66,pct_of_rarest_solo >= 5% & val_images >= 10
+G066,Edema | Lung Lesion,11,60,11,82,CheXpert,2,Pairs (n=2),Lung Lesion,1115,7.354260089686099,0.7681818259196261,69,pct_of_rarest_solo >= 5% & val_images >= 10
+G067,Fibrosis | Pleural Effusion,7,41,11,59,NIH,2,Pairs (n=2),Fibrosis,727,8.11554332874828,0.7905719492199468,77,pct_of_rarest_solo >= 5% & val_images >= 10
+G068,Edema | Lung Opacity | Pleural Effusion,1396,5950,1296,8642,CheXpert/NIH,3,Trios (n=3),Edema,7383,117.05268860896656,0.7822274140617306,1,pct_of_rarest_solo >= 5% & val_images >= 10
+G069,Atelectasis | Lung Opacity | Pleural Effusion,538,2524,538,3600,CheXpert/NIH,3,Trios (n=3),Atelectasis,8335,43.19136172765447,0.7505192035178059,2,pct_of_rarest_solo >= 5% & val_images >= 10
+G070,Cardiomegaly | Lung Opacity | Pleural Effusion,308,1674,341,2323,CheXpert/NIH,3,Trios (n=3),Cardiomegaly,4071,57.06214689265537,0.7822274140617306,4,pct_of_rarest_solo >= 5% & val_images >= 10
+G071,Atelectasis | Edema | Pleural Effusion,304,1499,328,2131,CheXpert/NIH,3,Trios (n=3),Edema,7383,28.863605580387375,0.7505192035178059,5,pct_of_rarest_solo >= 5% & val_images >= 10
+G072,Lung Opacity | Pleural Effusion | Pneumothorax,338,1742,324,2404,CheXpert/NIH,3,Trios (n=3),Pneumothorax,6681,35.98263732974106,0.7822274140617306,3,pct_of_rarest_solo >= 5% & val_images >= 10
+G073,Cardiomegaly | Edema | Lung Opacity,277,1184,256,1717,CheXpert/NIH,3,Trios (n=3),Cardiomegaly,4071,42.17636944239744,0.7822274140617306,6,pct_of_rarest_solo >= 5% & val_images >= 10
+G074,Consolidation | Lung Opacity | Pleural Effusion,201,796,200,1197,CheXpert/NIH,3,Trios (n=3),Consolidation,3311,36.15221987315011,0.7601984479494315,8,pct_of_rarest_solo >= 5% & val_images >= 10
+G075,Cardiomegaly | Edema | Pleural Effusion,194,963,197,1354,CheXpert/NIH,3,Trios (n=3),Cardiomegaly,4071,33.2596413657578,0.8922898031668123,7,pct_of_rarest_solo >= 5% & val_images >= 10
+G076,Enlarged Cardiomediastinum | Lung Opacity | Pleural Effusion,126,673,145,944,CheXpert,3,Trios (n=3),Enlarged Cardiomediastinum,1651,57.17746820109025,0.676032447625149,10,pct_of_rarest_solo >= 5% & val_images >= 10
+G077,Consolidation | Edema | Pleural Effusion,129,651,144,924,CheXpert/NIH,3,Trios (n=3),Consolidation,3311,27.906976744186046,0.7601984479494315,11,pct_of_rarest_solo >= 5% & val_images >= 10
+G078,Atelectasis | Edema | Lung Opacity,148,729,136,1013,CheXpert/NIH,3,Trios (n=3),Edema,7383,13.72070973858865,0.7505192035178059,9,pct_of_rarest_solo >= 5% & val_images >= 10
+G079,Lung Lesion | Lung Opacity | Pleural Effusion,103,587,117,807,CheXpert,3,Trios (n=3),Lung Lesion,1115,72.37668161434978,0.7681818259196261,12,pct_of_rarest_solo >= 5% & val_images >= 10
+G080,Fracture | Lung Opacity | Pleural Effusion,93,399,93,585,CheXpert,3,Trios (n=3),Fracture,1919,30.484627410109432,0.7698785325413119,14,pct_of_rarest_solo >= 5% & val_images >= 10
+G081,Atelectasis | Pleural Effusion | Pneumothorax,90,415,84,589,CheXpert/NIH,3,Trios (n=3),Pneumothorax,6681,8.816045502170335,0.7505192035178059,13,pct_of_rarest_solo >= 5% & val_images >= 10
+G082,Edema | Lung Opacity | Pneumonia,46,319,81,446,CheXpert/NIH,3,Trios (n=3),Pneumonia,855,52.16374269005848,0.7327744403976447,19,pct_of_rarest_solo >= 5% & val_images >= 10
+G083,Atelectasis | Lung Opacity | Pneumothorax,85,405,77,567,CheXpert/NIH,3,Trios (n=3),Pneumothorax,6681,8.486753480017962,0.7505192035178059,15,pct_of_rarest_solo >= 5% & val_images >= 10
+G084,Lung Opacity | Pleural Effusion | Pneumonia,49,334,74,457,CheXpert/NIH,3,Trios (n=3),Pneumonia,855,53.45029239766082,0.7327744403976447,17,pct_of_rarest_solo >= 5% & val_images >= 10
+G085,Atelectasis | Cardiomegaly | Pleural Effusion,87,295,72,454,CheXpert/NIH,3,Trios (n=3),Cardiomegaly,4071,11.15205109309752,0.7505192035178059,18,pct_of_rarest_solo >= 5% & val_images >= 10
+G086,Atelectasis | Consolidation | Pleural Effusion,74,341,64,479,CheXpert/NIH,3,Trios (n=3),Consolidation,3311,14.466928420416792,0.7505192035178059,16,pct_of_rarest_solo >= 5% & val_images >= 10
+G087,Edema | Enlarged Cardiomediastinum | Lung Opacity,54,236,50,340,CheXpert,3,Trios (n=3),Enlarged Cardiomediastinum,1651,20.59357964869776,0.676032447625149,21,pct_of_rarest_solo >= 5% & val_images >= 10
+G088,Atelectasis | Cardiomegaly | Edema,71,288,45,404,CheXpert/NIH,3,Trios (n=3),Cardiomegaly,4071,9.92385163350528,0.7505192035178059,20,pct_of_rarest_solo >= 5% & val_images >= 10
+G089,Atelectasis | Cardiomegaly | Lung Opacity,45,228,40,313,CheXpert/NIH,3,Trios (n=3),Cardiomegaly,4071,7.688528617047408,0.7505192035178059,23,pct_of_rarest_solo >= 5% & val_images >= 10
+G090,Atelectasis | Consolidation | Lung Opacity,43,243,39,325,CheXpert/NIH,3,Trios (n=3),Consolidation,3311,9.815765629719118,0.7505192035178059,22,pct_of_rarest_solo >= 5% & val_images >= 10
+G091,Consolidation | Edema | Lung Opacity,31,171,31,233,CheXpert/NIH,3,Trios (n=3),Consolidation,3311,7.0371488976140135,0.7601984479494315,25,pct_of_rarest_solo >= 5% & val_images >= 10
+G092,Consolidation | Lung Opacity | Pneumonia,27,86,27,140,CheXpert/NIH,3,Trios (n=3),Pneumonia,855,16.374269005847953,0.7327744403976447,39,pct_of_rarest_solo >= 5% & val_images >= 10
+G093,Atelectasis | Enlarged Cardiomediastinum | Pleural Effusion,20,110,26,156,CheXpert,3,Trios (n=3),Enlarged Cardiomediastinum,1651,9.448818897637794,0.676032447625149,33,pct_of_rarest_solo >= 5% & val_images >= 10
+G094,Fracture | Lung Opacity | Pneumothorax,23,138,25,186,CheXpert,3,Trios (n=3),Fracture,1919,9.69254820218864,0.7698785325413119,27,pct_of_rarest_solo >= 5% & val_images >= 10
+G095,Atelectasis | Enlarged Cardiomediastinum | Lung Opacity,22,116,24,162,CheXpert,3,Trios (n=3),Enlarged Cardiomediastinum,1651,9.812235009085402,0.676032447625149,31,pct_of_rarest_solo >= 5% & val_images >= 10
+G096,Edema | Lung Lesion | Lung Opacity,29,99,24,152,CheXpert,3,Trios (n=3),Lung Lesion,1115,13.632286995515695,0.7681818259196261,34,pct_of_rarest_solo >= 5% & val_images >= 10
+G097,Atelectasis | Lung Opacity | Pneumonia,23,95,24,142,CheXpert/NIH,3,Trios (n=3),Pneumonia,855,16.608187134502923,0.7327744403976447,38,pct_of_rarest_solo >= 5% & val_images >= 10
+G098,Atelectasis | Fracture | Pleural Effusion,23,80,23,126,CheXpert,3,Trios (n=3),Fracture,1919,6.565919749869724,0.7505192035178059,41,pct_of_rarest_solo >= 5% & val_images >= 10
+G099,Cardiomegaly | Consolidation | Pleural Effusion,24,140,22,186,CheXpert/NIH,3,Trios (n=3),Consolidation,3311,5.617638175777711,0.7601984479494315,26,pct_of_rarest_solo >= 5% & val_images >= 10
+G100,Edema | Enlarged Cardiomediastinum | Pleural Effusion,36,127,22,185,CheXpert,3,Trios (n=3),Enlarged Cardiomediastinum,1651,11.2053301029679,0.676032447625149,28,pct_of_rarest_solo >= 5% & val_images >= 10
+G101,Cardiomegaly | Enlarged Cardiomediastinum | Lung Opacity,18,108,22,148,CheXpert,3,Trios (n=3),Enlarged Cardiomediastinum,1651,8.964264082374319,0.676032447625149,35,pct_of_rarest_solo >= 5% & val_images >= 10
+G102,Atelectasis | Lung Lesion | Pleural Effusion,9,56,22,87,CheXpert,3,Trios (n=3),Lung Lesion,1115,7.802690582959642,0.7505192035178059,50,pct_of_rarest_solo >= 5% & val_images >= 10
+G103,Lung Lesion | Lung Opacity | Pneumothorax,32,120,21,173,CheXpert,3,Trios (n=3),Lung Lesion,1115,15.515695067264572,0.7681818259196261,29,pct_of_rarest_solo >= 5% & val_images >= 10
+G104,Lung Opacity | Pleural Effusion | Pleural Other,18,132,21,171,CheXpert,3,Trios (n=3),Pleural Other,432,39.583333333333336,0.7822274140617306,30,pct_of_rarest_solo >= 5% & val_images >= 10
+G105,Atelectasis | Fracture | Lung Opacity,20,107,20,147,CheXpert,3,Trios (n=3),Fracture,1919,7.660239708181344,0.7505192035178059,36,pct_of_rarest_solo >= 5% & val_images >= 10
+G106,Atelectasis | Lung Lesion | Lung Opacity,21,103,19,143,CheXpert,3,Trios (n=3),Lung Lesion,1115,12.82511210762332,0.7505192035178059,37,pct_of_rarest_solo >= 5% & val_images >= 10
+G107,Lung Lesion | Lung Opacity | Pneumonia,16,53,17,86,CheXpert,3,Trios (n=3),Pneumonia,855,10.058479532163744,0.7327744403976447,51,pct_of_rarest_solo >= 5% & val_images >= 10
+G108,Edema | Fracture | Lung Opacity,19,90,15,124,CheXpert,3,Trios (n=3),Fracture,1919,6.461698801459093,0.7698785325413119,42,pct_of_rarest_solo >= 5% & val_images >= 10
+G109,Enlarged Cardiomediastinum | Lung Opacity | Pneumothorax,19,58,15,92,CheXpert,3,Trios (n=3),Enlarged Cardiomediastinum,1651,5.572380375529982,0.676032447625149,48,pct_of_rarest_solo >= 5% & val_images >= 10
+G110,Consolidation | Pleural Effusion | Pneumonia,18,50,15,83,CheXpert/NIH,3,Trios (n=3),Pneumonia,855,9.707602339181287,0.7327744403976447,52,pct_of_rarest_solo >= 5% & val_images >= 10
+G111,Consolidation | Lung Lesion | Lung Opacity,16,80,14,110,CheXpert,3,Trios (n=3),Lung Lesion,1115,9.865470852017935,0.7601984479494315,43,pct_of_rarest_solo >= 5% & val_images >= 10
+G112,Consolidation | Lung Lesion | Pleural Effusion,8,42,12,62,CheXpert,3,Trios (n=3),Lung Lesion,1115,5.560538116591928,0.7601984479494315,67,pct_of_rarest_solo >= 5% & val_images >= 10
+G113,Lung Lesion | Pleural Effusion | Pneumothorax,11,35,11,57,CheXpert,3,Trios (n=3),Lung Lesion,1115,5.112107623318385,0.7681818259196261,72,pct_of_rarest_solo >= 5% & val_images >= 10
+G114,Lung Opacity | Pleural Other | Pneumothorax,6,45,10,61,CheXpert,3,Trios (n=3),Pleural Other,432,14.12037037037037,0.7822274140617306,68,pct_of_rarest_solo >= 5% & val_images >= 10
+G115,Cardiomegaly | Edema | Lung Opacity | Pleural Effusion,390,1743,377,2510,CheXpert/NIH,4,Quads (n=4),Cardiomegaly,4071,61.65561287153034,0.7822274140617306,1,pct_of_rarest_solo >= 5% & val_images >= 10
+G116,Atelectasis | Edema | Lung Opacity | Pleural Effusion,189,865,168,1222,CheXpert/NIH,4,Quads (n=4),Edema,7383,16.55153731545442,0.7505192035178059,2,pct_of_rarest_solo >= 5% & val_images >= 10
+G117,Atelectasis | Cardiomegaly | Edema | Pleural Effusion,80,397,95,572,CheXpert/NIH,4,Quads (n=4),Cardiomegaly,4071,14.0506018177352,0.7505192035178059,3,pct_of_rarest_solo >= 5% & val_images >= 10
+G118,Edema | Enlarged Cardiomediastinum | Lung Opacity | Pleural Effusion,54,257,66,377,CheXpert,4,Quads (n=4),Enlarged Cardiomediastinum,1651,22.834645669291337,0.676032447625149,4,pct_of_rarest_solo >= 5% & val_images >= 10
+G119,Atelectasis | Lung Opacity | Pleural Effusion | Pneumothorax,54,256,66,376,CheXpert/NIH,4,Quads (n=4),Pneumothorax,6681,5.627900014967819,0.7505192035178059,5,pct_of_rarest_solo >= 5% & val_images >= 10
+G120,Consolidation | Edema | Lung Opacity | Pleural Effusion,49,218,54,321,CheXpert/NIH,4,Quads (n=4),Consolidation,3311,9.694956206584113,0.7601984479494315,6,pct_of_rarest_solo >= 5% & val_images >= 10
+G121,Atelectasis | Cardiomegaly | Lung Opacity | Pleural Effusion,51,223,44,318,CheXpert/NIH,4,Quads (n=4),Cardiomegaly,4071,7.811348563006632,0.7505192035178059,7,pct_of_rarest_solo >= 5% & val_images >= 10
+G122,Atelectasis | Consolidation | Lung Opacity | Pleural Effusion,49,224,41,314,CheXpert/NIH,4,Quads (n=4),Consolidation,3311,9.483539716097855,0.7505192035178059,8,pct_of_rarest_solo >= 5% & val_images >= 10
+G123,Edema | Fracture | Lung Opacity | Pleural Effusion,26,100,39,165,CheXpert,4,Quads (n=4),Fracture,1919,8.598228243877019,0.7698785325413119,14,pct_of_rarest_solo >= 5% & val_images >= 10
+G124,Cardiomegaly | Consolidation | Edema | Pleural Effusion,37,124,37,198,CheXpert/NIH,4,Quads (n=4),Consolidation,3311,5.980066445182724,0.7601984479494315,13,pct_of_rarest_solo >= 5% & val_images >= 10
+G125,Edema | Lung Opacity | Pleural Effusion | Pneumonia,42,136,36,214,CheXpert/NIH,4,Quads (n=4),Pneumonia,855,25.029239766081872,0.7327744403976447,12,pct_of_rarest_solo >= 5% & val_images >= 10
+G126,Cardiomegaly | Enlarged Cardiomediastinum | Lung Opacity | Pleural Effusion,44,144,28,216,CheXpert,4,Quads (n=4),Enlarged Cardiomediastinum,1651,13.08298001211387,0.676032447625149,11,pct_of_rarest_solo >= 5% & val_images >= 10
+G127,Atelectasis | Cardiomegaly | Edema | Lung Opacity,38,163,22,223,CheXpert/NIH,4,Quads (n=4),Cardiomegaly,4071,5.4777695897813805,0.7505192035178059,10,pct_of_rarest_solo >= 5% & val_images >= 10
+G128,Atelectasis | Enlarged Cardiomediastinum | Lung Opacity | Pleural Effusion,22,91,20,133,CheXpert,4,Quads (n=4),Enlarged Cardiomediastinum,1651,8.0557238037553,0.676032447625149,18,pct_of_rarest_solo >= 5% & val_images >= 10
+G129,Fracture | Lung Opacity | Pleural Effusion | Pneumothorax,12,68,20,100,CheXpert,4,Quads (n=4),Fracture,1919,5.211047420531527,0.7698785325413119,21,pct_of_rarest_solo >= 5% & val_images >= 10
+G130,Edema | Lung Lesion | Lung Opacity | Pleural Effusion,22,93,19,134,CheXpert,4,Quads (n=4),Lung Lesion,1115,12.01793721973094,0.7681818259196261,16,pct_of_rarest_solo >= 5% & val_images >= 10
+G131,Atelectasis | Fracture | Lung Opacity | Pleural Effusion,18,70,19,107,CheXpert,4,Quads (n=4),Fracture,1919,5.575820739968734,0.7505192035178059,20,pct_of_rarest_solo >= 5% & val_images >= 10
+G132,Cardiomegaly | Edema | Enlarged Cardiomediastinum | Lung Opacity,12,65,15,92,CheXpert,4,Quads (n=4),Enlarged Cardiomediastinum,1651,5.572380375529982,0.676032447625149,23,pct_of_rarest_solo >= 5% & val_images >= 10
+G133,Atelectasis | Lung Lesion | Lung Opacity | Pleural Effusion,23,97,14,134,CheXpert,4,Quads (n=4),Lung Lesion,1115,12.01793721973094,0.7505192035178059,17,pct_of_rarest_solo >= 5% & val_images >= 10
+G134,Cardiomegaly | Lung Lesion | Lung Opacity | Pleural Effusion,11,33,14,58,CheXpert,4,Quads (n=4),Lung Lesion,1115,5.201793721973094,0.7681818259196261,32,pct_of_rarest_solo >= 5% & val_images >= 10
+G135,Atelectasis | Lung Opacity | Pleural Effusion | Pneumonia,9,63,13,85,CheXpert/NIH,4,Quads (n=4),Pneumonia,855,9.941520467836256,0.7327744403976447,25,pct_of_rarest_solo >= 5% & val_images >= 10
+G136,Consolidation | Lung Lesion | Lung Opacity | Pleural Effusion,11,52,13,76,CheXpert,4,Quads (n=4),Lung Lesion,1115,6.816143497757848,0.7601984479494315,27,pct_of_rarest_solo >= 5% & val_images >= 10
+G137,Lung Lesion | Lung Opacity | Pleural Effusion | Pneumonia,3,29,13,45,CheXpert,4,Quads (n=4),Pneumonia,855,5.2631578947368425,0.7327744403976447,38,pct_of_rarest_solo >= 5% & val_images >= 10
+G138,Enlarged Cardiomediastinum | Lung Opacity | Pleural Effusion | Pneumothorax,10,61,12,83,CheXpert,4,Quads (n=4),Enlarged Cardiomediastinum,1651,5.027256208358571,0.676032447625149,26,pct_of_rarest_solo >= 5% & val_images >= 10
+G139,Cardiomegaly | Edema | Lung Opacity | Pneumonia,8,48,12,68,CheXpert/NIH,4,Quads (n=4),Pneumonia,855,7.953216374269005,0.7327744403976447,30,pct_of_rarest_solo >= 5% & val_images >= 10
+G140,Consolidation | Lung Opacity | Pleural Effusion | Pneumonia,7,44,11,62,CheXpert/NIH,4,Quads (n=4),Pneumonia,855,7.251461988304094,0.7327744403976447,31,pct_of_rarest_solo >= 5% & val_images >= 10
+G141,Lung Lesion | Lung Opacity | Pleural Effusion | Pneumothorax,17,65,10,92,CheXpert,4,Quads (n=4),Lung Lesion,1115,8.251121076233185,0.7681818259196261,24,pct_of_rarest_solo >= 5% & val_images >= 10
+G142,Atelectasis | Cardiomegaly | Edema | Lung Opacity | Pleural Effusion,43,195,35,273,CheXpert/NIH,5,5+ (n>=5),Cardiomegaly,4071,6.705969049373619,0.7505192035178059,1,pct_of_rarest_solo >= 5% & val_images >= 10
+G143,Cardiomegaly | Edema | Enlarged Cardiomediastinum | Lung Opacity | Pleural Effusion,18,75,17,110,CheXpert,5,5+ (n>=5),Enlarged Cardiomediastinum,1651,6.662628709872805,0.676032447625149,2,pct_of_rarest_solo >= 5% & val_images >= 10

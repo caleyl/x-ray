@@ -1,0 +1,14 @@
+{
+  "age_mode": "clinical",
+  "meta_final_relu": true,
+  "variant": "clinical_relu",
+  "mean_abs_auc_gap": 0.03392854629268464,
+  "mean_abs_gaps": {
+    "clinical_no_relu": 0.0467018887675167,
+    "clinical_relu": 0.03392854629268464
+  },
+  "mean_signed_gaps": {
+    "clinical_no_relu": -0.04469742392716385,
+    "clinical_relu": -0.03026292665540884
+  }
+}
