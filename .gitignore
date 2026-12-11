@@ -1,0 +1,6 @@
+*.sqlite
+*.zip
+*.pt
+*.pth
+*.h5
+.ipynb_checkpoints/

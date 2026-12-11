@@ -1,0 +1,5 @@
+library,main_use,recommended_for_this_project
+torchvision,baseline image models and transforms,Yes
+timm,stronger pretrained backbones,Yes
+MONAI,medical-imaging pipelines and transforms,Yes
+albumentations,augmentation and image preprocessing,Optional

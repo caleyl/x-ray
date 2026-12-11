@@ -1,0 +1,131 @@
+canonical_combo,n_labels,dataset_total_images,val_images,group_label_recall,at_least_one_detected,strict_exact_match
+Lung Opacity | Pleural Effusion,2,20115,2988,0.7564,0.8902,0.4956
+Edema | Lung Opacity | Pleural Effusion,3,8642,1296,0.7497,0.9722,0.3873
+Edema | Lung Opacity,2,6793,1006,0.5567,0.8161,0.1471
+Atelectasis | Pleural Effusion,2,4644,748,0.3382,0.6765,0.0
+Atelectasis | Lung Opacity,2,4390,691,0.1773,0.3546,0.0
+Edema | Pleural Effusion,2,4328,634,0.5875,0.817,0.082
+Atelectasis | Lung Opacity | Pleural Effusion,3,3600,538,0.438,0.8253,0.0
+Lung Opacity | Pneumothorax,2,3228,477,0.4654,0.7757,0.1216
+Cardiomegaly | Edema | Lung Opacity | Pleural Effusion,4,2510,377,0.6731,0.9841,0.1857
+Lung Opacity | Pleural Effusion | Pneumothorax,3,2404,324,0.5689,0.929,0.1019
+Cardiomegaly | Edema,2,2327,386,0.4845,0.7047,0.1606
+Cardiomegaly | Lung Opacity | Pleural Effusion,3,2323,341,0.5934,0.9267,0.0821
+Cardiomegaly | Lung Opacity,2,2133,273,0.3718,0.6264,0.033
+Atelectasis | Edema | Pleural Effusion,3,2131,328,0.4543,0.9146,0.0
+Consolidation | Pleural Effusion,2,2109,345,0.3899,0.7797,0.0
+Cardiomegaly | Edema | Lung Opacity,3,1717,256,0.5404,0.9023,0.0859
+Consolidation | Lung Opacity,2,1623,225,0.3822,0.7244,0.0311
+Atelectasis | Edema,2,1605,278,0.1996,0.3993,0.0
+Pleural Effusion | Pneumothorax,2,1511,207,0.4082,0.7005,0.058
+Cardiomegaly | Pleural Effusion,2,1455,203,0.3768,0.6207,0.069
+Cardiomegaly | Edema | Pleural Effusion,3,1354,197,0.5635,0.9188,0.0406
+Atelectasis | Edema | Lung Opacity | Pleural Effusion,4,1222,168,0.5446,0.9643,0.0
+Lung Opacity | Pneumonia,2,1222,173,0.2775,0.5549,0.0
+Lung Lesion | Lung Opacity,2,1214,185,0.227,0.427,0.027
+Consolidation | Lung Opacity | Pleural Effusion,3,1197,200,0.5,0.9,0.0
+Atelectasis | Pneumothorax,2,1032,150,0.1633,0.3267,0.0
+Atelectasis | Edema | Lung Opacity,3,1013,136,0.3456,0.7794,0.0
+Enlarged Cardiomediastinum | Lung Opacity | Pleural Effusion,3,944,145,0.5448,0.9172,0.0
+Consolidation | Edema | Pleural Effusion,3,924,144,0.4375,0.9236,0.0
+Enlarged Cardiomediastinum | Lung Opacity,2,869,141,0.2376,0.4752,0.0
+Lung Opacity | Nodule,2,829,144,0.0556,0.1111,0.0
+Lung Lesion | Lung Opacity | Pleural Effusion,3,807,117,0.4758,0.8974,0.0342
+Fracture | Lung Opacity,2,801,147,0.2517,0.5034,0.0
+Atelectasis | Consolidation,2,628,97,0.0052,0.0103,0.0
+Atelectasis | Pleural Effusion | Pneumothorax,3,589,84,0.3571,0.8571,0.0
+Fracture | Lung Opacity | Pleural Effusion,3,585,93,0.5448,0.9032,0.0
+Atelectasis | Cardiomegaly | Edema | Pleural Effusion,4,572,95,0.4342,0.9474,0.0
+Atelectasis | Lung Opacity | Pneumothorax,3,567,77,0.2987,0.7143,0.0
+Atelectasis | Cardiomegaly,2,498,69,0.1377,0.2754,0.0
+Atelectasis | Consolidation | Pleural Effusion,3,479,64,0.2292,0.6875,0.0
+Consolidation | Edema,2,473,68,0.1471,0.2941,0.0
+Cardiomegaly | Enlarged Cardiomediastinum,2,464,66,0.0682,0.1364,0.0
+Lung Opacity | Pleural Effusion | Pneumonia,3,457,74,0.4505,0.7568,0.0
+Atelectasis | Cardiomegaly | Pleural Effusion,3,454,72,0.2685,0.7222,0.0
+Edema | Lung Opacity | Pneumonia,3,446,81,0.3786,0.8395,0.0
+Lung Opacity | Pleural Other,2,440,69,0.2391,0.4638,0.0145
+Lung Opacity | Mass,2,420,68,0.0882,0.1765,0.0
+Atelectasis | Cardiomegaly | Edema,3,404,45,0.3556,0.7556,0.0
+Mass | Pleural Effusion,2,402,66,0.1742,0.3485,0.0
+Mass | Nodule,2,396,54,0.1389,0.2778,0.0
+Lung Lesion | Pleural Effusion,2,383,56,0.4196,0.7321,0.0357
+Edema | Enlarged Cardiomediastinum | Lung Opacity | Pleural Effusion,4,377,66,0.5492,0.9848,0.0
+Atelectasis | Lung Opacity | Pleural Effusion | Pneumothorax,4,376,66,0.3447,0.7273,0.0
+Fracture | Pneumothorax,2,341,53,0.0849,0.1698,0.0
+Edema | Enlarged Cardiomediastinum | Lung Opacity,3,340,50,0.3333,0.78,0.0
+Emphysema | Pneumothorax,2,337,36,0.375,0.6667,0.0833
+Atelectasis | Consolidation | Lung Opacity,3,325,39,0.1624,0.4872,0.0
+Consolidation | Edema | Lung Opacity | Pleural Effusion,4,321,54,0.5833,1.0,0.0
+Atelectasis | Cardiomegaly | Lung Opacity | Pleural Effusion,4,318,44,0.375,0.8636,0.0
+Atelectasis | Consolidation | Lung Opacity | Pleural Effusion,4,314,41,0.3476,0.8537,0.0
+Atelectasis | Cardiomegaly | Lung Opacity,3,313,40,0.225,0.6,0.0
+Enlarged Cardiomediastinum | Pleural Effusion,2,291,54,0.3889,0.7778,0.0
+Edema | Lung Opacity | Pneumothorax,3,273,36,0.3611,0.8056,0.0
+Atelectasis | Cardiomegaly | Edema | Lung Opacity | Pleural Effusion,5,273,35,0.4629,1.0,0.0
+Edema | Lung Opacity | Pleural Effusion | Pneumothorax,4,268,46,0.5489,1.0,0.0
+Fracture | Pleural Effusion,2,264,36,0.375,0.7222,0.0
+Consolidation | Pneumonia,2,262,43,0.0465,0.093,0.0
+Edema | Enlarged Cardiomediastinum,2,257,28,0.2679,0.5357,0.0
+Pleural Effusion | Pleural Thickening,2,251,36,0.1806,0.3611,0.0
+Nodule | Pleural Effusion,2,250,42,0.119,0.2381,0.0
+Edema | Pneumothorax,2,235,27,0.2222,0.4444,0.0
+Consolidation | Edema | Lung Opacity,3,233,31,0.3763,0.7742,0.0
+Lung Lesion | Pneumothorax,2,232,39,0.2308,0.3846,0.0256
+Atelectasis | Cardiomegaly | Edema | Lung Opacity,4,223,22,0.4205,0.9545,0.0
+Cardiomegaly | Enlarged Cardiomediastinum | Lung Opacity | Pleural Effusion,4,216,28,0.4375,0.9286,0.0
+Edema | Lung Opacity | Pleural Effusion | Pneumonia,4,214,36,0.4931,0.9167,0.0
+Atelectasis | Fracture,2,213,34,0.0147,0.0294,0.0
+Lung Opacity | Pleural Thickening,2,210,21,0.0238,0.0476,0.0
+Enlarged Cardiomediastinum | Fracture,2,206,40,0.075,0.15,0.0
+Consolidation | Pneumothorax,2,202,34,0.1176,0.2353,0.0
+Atelectasis | Nodule,2,201,27,0.0185,0.037,0.0
+Cardiomegaly | Consolidation | Edema | Pleural Effusion,4,198,37,0.4392,0.9459,0.0
+Atelectasis | Enlarged Cardiomediastinum,2,192,29,0.0,0.0,0.0
+Cardiomegaly | Consolidation | Pleural Effusion,3,186,22,0.3333,0.8182,0.0
+Fracture | Lung Opacity | Pneumothorax,3,186,25,0.24,0.68,0.0
+Edema | Enlarged Cardiomediastinum | Pleural Effusion,3,185,22,0.4697,0.9545,0.0
+Cardiomegaly | Consolidation,2,185,19,0.1316,0.2632,0.0
+Fibrosis | Lung Opacity,2,185,26,0.0192,0.0385,0.0
+Edema | Pneumonia,2,184,25,0.1,0.2,0.0
+Mass | Pneumothorax,2,179,27,0.1296,0.2593,0.0
+Atelectasis | Mass,2,178,29,0.1034,0.2069,0.0
+Lung Lesion | Lung Opacity | Pneumothorax,3,173,21,0.2857,0.6667,0.0
+Lung Opacity | Pleural Effusion | Pleural Other,3,171,21,0.5079,0.9048,0.0
+Edema | Fracture | Lung Opacity | Pleural Effusion,4,165,39,0.4615,0.9487,0.0
+Edema | Pleural Effusion | Pneumothorax,3,162,27,0.4198,0.8148,0.0
+Atelectasis | Enlarged Cardiomediastinum | Lung Opacity,3,162,24,0.125,0.375,0.0
+Atelectasis | Enlarged Cardiomediastinum | Pleural Effusion,3,156,26,0.2308,0.6538,0.0
+Cardiomegaly | Fracture,2,156,20,0.125,0.25,0.0
+Edema | Lung Lesion | Lung Opacity,3,152,24,0.3194,0.7083,0.0
+Consolidation | Mass,2,151,17,0.0294,0.0588,0.0
+Atelectasis | Pneumonia,2,151,26,0.0385,0.0769,0.0
+Cardiomegaly | Enlarged Cardiomediastinum | Lung Opacity,3,148,22,0.2121,0.6364,0.0
+Atelectasis | Fracture | Lung Opacity,3,147,20,0.15,0.45,0.0
+Enlarged Cardiomediastinum | Pneumothorax,2,143,19,0.1579,0.3158,0.0
+Atelectasis | Consolidation | Edema | Pleural Effusion,4,143,28,0.2768,0.8571,0.0
+Atelectasis | Lung Lesion | Lung Opacity,3,143,19,0.1053,0.3158,0.0
+Atelectasis | Lung Opacity | Pneumonia,3,142,24,0.1667,0.5,0.0
+Nodule | Pleural Thickening,2,141,29,0.0172,0.0345,0.0
+Consolidation | Lung Opacity | Pneumonia,3,140,27,0.2716,0.7407,0.0
+Consolidation | Pleural Effusion | Pneumothorax,3,138,15,0.3111,0.8667,0.0
+Pleural Effusion | Pneumonia,2,138,20,0.275,0.55,0.0
+Atelectasis | Lung Lesion | Lung Opacity | Pleural Effusion,4,134,14,0.3571,0.8571,0.0
+Edema | Lung Lesion | Lung Opacity | Pleural Effusion,4,134,19,0.5132,1.0,0.0
+Atelectasis | Enlarged Cardiomediastinum | Lung Opacity | Pleural Effusion,4,133,20,0.3875,0.9,0.0
+Mass | Pleural Thickening,2,132,15,0.0667,0.1333,0.0
+Nodule | Pneumothorax,2,130,30,0.1,0.2,0.0
+Consolidation | Nodule,2,128,17,0.0294,0.0588,0.0
+Emphysema | Lung Opacity,2,126,18,0.1111,0.2222,0.0
+Atelectasis | Fracture | Pleural Effusion,3,126,23,0.1739,0.4783,0.0
+Edema | Fracture | Lung Opacity,3,124,15,0.3556,0.9333,0.0
+Edema | Fracture,2,120,16,0.0312,0.0625,0.0
+Cardiomegaly | Lung Opacity | Pleural Effusion | Pneumothorax,4,118,11,0.4545,0.9091,0.0
+Atelectasis | Pleural Thickening,2,117,26,0.0,0.0,0.0
+Atelectasis | Emphysema,2,117,14,0.0357,0.0714,0.0
+Consolidation | Lung Lesion | Lung Opacity,3,110,14,0.2619,0.7857,0.0
+Cardiomegaly | Edema | Enlarged Cardiomediastinum | Lung Opacity | Pleural Effusion,5,110,17,0.5412,1.0,0.0
+Atelectasis | Fracture | Lung Opacity | Pleural Effusion,4,107,19,0.3816,0.8947,0.0
+Cardiomegaly | Consolidation | Lung Opacity,3,106,14,0.3095,0.9286,0.0
+Lung Opacity | Nodule | Pleural Effusion,3,106,21,0.0952,0.2381,0.0
+Atelectasis | Fibrosis,2,104,14,0.0,0.0,0.0

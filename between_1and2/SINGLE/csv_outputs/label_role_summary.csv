@@ -1,0 +1,45 @@
+scope,label,alone_rows,combo_rows,total_rows,alone_pct,appears_alone,group_only_in_scope
+ALL,Lung Opacity,27165,88562,115727,23.5,True,False
+ALL,Pleural Effusion,11803,80433,92236,12.8,True,False
+ALL,Edema,8089,45450,53539,15.1,True,False
+ALL,Atelectasis,8406,35226,43632,19.3,True,False
+ALL,Cardiomegaly,4953,22664,27617,17.9,True,False
+ALL,Pneumothorax,6975,16662,23637,29.5,True,False
+ALL,Consolidation,3523,16417,19940,17.7,True,False
+ALL,Enlarged Cardiomediastinum,2978,8155,11133,26.7,True,False
+ALL,Fracture,2066,5585,7651,27.0,True,False
+ALL,Lung Lesion,1191,6050,7241,16.4,True,False
+ALL,Pneumonia,1037,5809,6846,15.1,True,False
+ALL,Nodule,2705,3626,6331,42.7,True,False
+ALL,Mass,2139,3643,5782,37.0,True,False
+ALL,Pleural Thickening,1126,2259,3385,33.3,True,False
+ALL,Pleural Other,454,2566,3020,15.0,True,False
+ALL,Emphysema,892,1624,2516,35.5,True,False
+ALL,Fibrosis,727,959,1686,43.1,True,False
+ALL,Hernia,110,117,227,48.5,True,False
+CheXpert,Lung Opacity,17618,78215,95833,18.4,True,False
+CheXpert,Pleural Effusion,7848,71071,78919,9.9,True,False
+CheXpert,Edema,7461,43775,51236,14.6,True,False
+CheXpert,Atelectasis,4191,27882,32073,13.1,True,False
+CheXpert,Cardiomegaly,3860,20981,24841,15.5,True,False
+CheXpert,Pneumothorax,4781,13554,18335,26.1,True,False
+CheXpert,Consolidation,2213,13060,15273,14.5,True,False
+CheXpert,Enlarged Cardiomediastinum,2978,8155,11133,26.7,True,False
+CheXpert,Fracture,2066,5585,7651,27.0,True,False
+CheXpert,Lung Lesion,1191,6050,7241,16.4,True,False
+CheXpert,Pneumonia,715,4700,5415,13.2,True,False
+CheXpert,Pleural Other,454,2566,3020,15.0,True,False
+NIH,Lung Opacity,9547,10347,19894,48.0,True,False
+NIH,Pleural Effusion,3955,9362,13317,29.7,True,False
+NIH,Atelectasis,4215,7344,11559,36.5,True,False
+NIH,Nodule,2705,3626,6331,42.7,True,False
+NIH,Mass,2139,3643,5782,37.0,True,False
+NIH,Pneumothorax,2194,3108,5302,41.4,True,False
+NIH,Consolidation,1310,3357,4667,28.1,True,False
+NIH,Pleural Thickening,1126,2259,3385,33.3,True,False
+NIH,Cardiomegaly,1093,1683,2776,39.4,True,False
+NIH,Emphysema,892,1624,2516,35.5,True,False
+NIH,Edema,628,1675,2303,27.3,True,False
+NIH,Fibrosis,727,959,1686,43.1,True,False
+NIH,Pneumonia,322,1109,1431,22.5,True,False
+NIH,Hernia,110,117,227,48.5,True,False

@@ -1,0 +1,19 @@
+label,CheXpert,NIH,recommended_source,total_pos
+Lung Opacity,94328,19894,ALL,114222
+Pleural Effusion,76963,13317,ALL,90280
+Edema,49717,2303,ALL,52020
+Atelectasis,29795,11559,ALL,41354
+Cardiomegaly,23451,2776,ALL,26227
+Pneumothorax,17700,5302,ALL,23002
+Consolidation,13015,4667,ALL,17682
+Enlarged Cardiomediastinum,9292,0,CheXpert,9292
+Fracture,7436,0,CheXpert,7436
+Lung Lesion,7041,0,CheXpert,7041
+Nodule,0,6331,NIH,6331
+Pneumonia,4683,1431,ALL,6114
+Mass,0,5782,NIH,5782
+Pleural Thickening,0,3385,NIH,3385
+Emphysema,0,2516,NIH,2516
+Pleural Other,2506,0,CheXpert,2506
+Fibrosis,0,1686,NIH,1686
+Hernia,0,227,NIH,227

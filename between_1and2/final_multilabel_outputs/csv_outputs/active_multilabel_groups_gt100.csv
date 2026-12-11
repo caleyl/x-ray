@@ -1,0 +1,131 @@
+canonical_combo,n_labels,total_rows,chex_rows,nih_rows,sources,all_labels_appear_single
+Lung Opacity | Pleural Effusion,2,20115,18511,1604,CheXpert+NIH,True
+Edema | Lung Opacity | Pleural Effusion,3,8642,8515,127,CheXpert+NIH,True
+Edema | Lung Opacity,2,6793,6401,392,CheXpert+NIH,True
+Atelectasis | Pleural Effusion,2,4644,3477,1167,CheXpert+NIH,True
+Atelectasis | Lung Opacity,2,4390,3040,1350,CheXpert+NIH,True
+Edema | Pleural Effusion,2,4328,4139,189,CheXpert+NIH,True
+Atelectasis | Lung Opacity | Pleural Effusion,3,3600,2861,739,CheXpert+NIH,True
+Lung Opacity | Pneumothorax,2,3228,2881,347,CheXpert+NIH,True
+Cardiomegaly | Edema | Lung Opacity | Pleural Effusion,4,2510,2500,10,CheXpert+NIH,True
+Lung Opacity | Pleural Effusion | Pneumothorax,3,2404,2316,88,CheXpert+NIH,True
+Cardiomegaly | Edema,2,2327,2292,35,CheXpert+NIH,True
+Cardiomegaly | Lung Opacity | Pleural Effusion,3,2323,2203,120,CheXpert+NIH,True
+Cardiomegaly | Lung Opacity,2,2133,1932,201,CheXpert+NIH,True
+Atelectasis | Edema | Pleural Effusion,3,2131,2109,22,CheXpert+NIH,True
+Consolidation | Pleural Effusion,2,2109,1772,337,CheXpert+NIH,True
+Cardiomegaly | Edema | Lung Opacity,3,1717,1707,10,CheXpert+NIH,True
+Consolidation | Lung Opacity,2,1623,1182,441,CheXpert+NIH,True
+Atelectasis | Edema,2,1605,1557,48,CheXpert+NIH,True
+Pleural Effusion | Pneumothorax,2,1511,1108,403,CheXpert+NIH,True
+Cardiomegaly | Pleural Effusion,2,1455,971,484,CheXpert+NIH,True
+Cardiomegaly | Edema | Pleural Effusion,3,1354,1336,18,CheXpert+NIH,True
+Lung Opacity | Pneumonia,2,1222,1023,199,CheXpert+NIH,True
+Atelectasis | Edema | Lung Opacity | Pleural Effusion,4,1222,1198,24,CheXpert+NIH,True
+Lung Lesion | Lung Opacity,2,1214,1214,0,CheXpert,True
+Consolidation | Lung Opacity | Pleural Effusion,3,1197,1063,134,CheXpert+NIH,True
+Atelectasis | Pneumothorax,2,1032,791,241,CheXpert+NIH,True
+Atelectasis | Edema | Lung Opacity,3,1013,978,35,CheXpert+NIH,True
+Enlarged Cardiomediastinum | Lung Opacity | Pleural Effusion,3,944,944,0,CheXpert,True
+Consolidation | Edema | Pleural Effusion,3,924,913,11,CheXpert+NIH,True
+Enlarged Cardiomediastinum | Lung Opacity,2,869,869,0,CheXpert,True
+Lung Opacity | Nodule,2,829,0,829,NIH,True
+Lung Lesion | Lung Opacity | Pleural Effusion,3,807,807,0,CheXpert,True
+Fracture | Lung Opacity,2,801,801,0,CheXpert,True
+Atelectasis | Consolidation,2,628,230,398,CheXpert+NIH,True
+Atelectasis | Pleural Effusion | Pneumothorax,3,589,490,99,CheXpert+NIH,True
+Fracture | Lung Opacity | Pleural Effusion,3,585,585,0,CheXpert,True
+Atelectasis | Cardiomegaly | Edema | Pleural Effusion,4,572,569,3,CheXpert+NIH,True
+Atelectasis | Lung Opacity | Pneumothorax,3,567,495,72,CheXpert+NIH,True
+Atelectasis | Cardiomegaly,2,498,410,88,CheXpert+NIH,True
+Atelectasis | Consolidation | Pleural Effusion,3,479,279,200,CheXpert+NIH,True
+Consolidation | Edema,2,473,424,49,CheXpert+NIH,True
+Cardiomegaly | Enlarged Cardiomediastinum,2,464,464,0,CheXpert,True
+Lung Opacity | Pleural Effusion | Pneumonia,3,457,415,42,CheXpert+NIH,True
+Atelectasis | Cardiomegaly | Pleural Effusion,3,454,386,68,CheXpert+NIH,True
+Edema | Lung Opacity | Pneumonia,3,446,308,138,CheXpert+NIH,True
+Lung Opacity | Pleural Other,2,440,440,0,CheXpert,True
+Lung Opacity | Mass,2,420,0,420,NIH,True
+Atelectasis | Cardiomegaly | Edema,3,404,401,3,CheXpert+NIH,True
+Mass | Pleural Effusion,2,402,0,402,NIH,True
+Mass | Nodule,2,396,0,396,NIH,True
+Lung Lesion | Pleural Effusion,2,383,383,0,CheXpert,True
+Edema | Enlarged Cardiomediastinum | Lung Opacity | Pleural Effusion,4,377,377,0,CheXpert,True
+Atelectasis | Lung Opacity | Pleural Effusion | Pneumothorax,4,376,332,44,CheXpert+NIH,True
+Fracture | Pneumothorax,2,341,341,0,CheXpert,True
+Edema | Enlarged Cardiomediastinum | Lung Opacity,3,340,340,0,CheXpert,True
+Emphysema | Pneumothorax,2,337,0,337,NIH,True
+Atelectasis | Consolidation | Lung Opacity,3,325,221,104,CheXpert+NIH,True
+Consolidation | Edema | Lung Opacity | Pleural Effusion,4,321,316,5,CheXpert+NIH,True
+Atelectasis | Cardiomegaly | Lung Opacity | Pleural Effusion,4,318,264,54,CheXpert+NIH,True
+Atelectasis | Consolidation | Lung Opacity | Pleural Effusion,4,314,233,81,CheXpert+NIH,True
+Atelectasis | Cardiomegaly | Lung Opacity,3,313,282,31,CheXpert+NIH,True
+Enlarged Cardiomediastinum | Pleural Effusion,2,291,291,0,CheXpert,True
+Atelectasis | Cardiomegaly | Edema | Lung Opacity | Pleural Effusion,5,273,272,1,CheXpert+NIH,True
+Edema | Lung Opacity | Pneumothorax,3,273,272,1,CheXpert+NIH,True
+Edema | Lung Opacity | Pleural Effusion | Pneumothorax,4,268,267,1,CheXpert+NIH,True
+Fracture | Pleural Effusion,2,264,264,0,CheXpert,True
+Consolidation | Pneumonia,2,262,226,36,CheXpert+NIH,True
+Edema | Enlarged Cardiomediastinum,2,257,257,0,CheXpert,True
+Pleural Effusion | Pleural Thickening,2,251,0,251,NIH,True
+Nodule | Pleural Effusion,2,250,0,250,NIH,True
+Edema | Pneumothorax,2,235,229,6,CheXpert+NIH,True
+Consolidation | Edema | Lung Opacity,3,233,208,25,CheXpert+NIH,True
+Lung Lesion | Pneumothorax,2,232,232,0,CheXpert,True
+Atelectasis | Cardiomegaly | Edema | Lung Opacity,4,223,222,1,CheXpert+NIH,True
+Cardiomegaly | Enlarged Cardiomediastinum | Lung Opacity | Pleural Effusion,4,216,216,0,CheXpert,True
+Edema | Lung Opacity | Pleural Effusion | Pneumonia,4,214,193,21,CheXpert+NIH,True
+Atelectasis | Fracture,2,213,213,0,CheXpert,True
+Lung Opacity | Pleural Thickening,2,210,0,210,NIH,True
+Enlarged Cardiomediastinum | Fracture,2,206,206,0,CheXpert,True
+Consolidation | Pneumothorax,2,202,153,49,CheXpert+NIH,True
+Atelectasis | Nodule,2,201,0,201,NIH,True
+Cardiomegaly | Consolidation | Edema | Pleural Effusion,4,198,195,3,CheXpert+NIH,True
+Atelectasis | Enlarged Cardiomediastinum,2,192,192,0,CheXpert,True
+Fracture | Lung Opacity | Pneumothorax,3,186,186,0,CheXpert,True
+Cardiomegaly | Consolidation | Pleural Effusion,3,186,164,22,CheXpert+NIH,True
+Fibrosis | Lung Opacity,2,185,0,185,NIH,True
+Cardiomegaly | Consolidation,2,185,145,40,CheXpert+NIH,True
+Edema | Enlarged Cardiomediastinum | Pleural Effusion,3,185,185,0,CheXpert,True
+Edema | Pneumonia,2,184,101,83,CheXpert+NIH,True
+Mass | Pneumothorax,2,179,0,179,NIH,True
+Atelectasis | Mass,2,178,0,178,NIH,True
+Lung Lesion | Lung Opacity | Pneumothorax,3,173,173,0,CheXpert,True
+Lung Opacity | Pleural Effusion | Pleural Other,3,171,171,0,CheXpert,True
+Edema | Fracture | Lung Opacity | Pleural Effusion,4,165,165,0,CheXpert,True
+Edema | Pleural Effusion | Pneumothorax,3,162,160,2,CheXpert+NIH,True
+Atelectasis | Enlarged Cardiomediastinum | Lung Opacity,3,162,162,0,CheXpert,True
+Cardiomegaly | Fracture,2,156,156,0,CheXpert,True
+Atelectasis | Enlarged Cardiomediastinum | Pleural Effusion,3,156,156,0,CheXpert,True
+Edema | Lung Lesion | Lung Opacity,3,152,152,0,CheXpert,True
+Atelectasis | Pneumonia,2,151,43,108,CheXpert+NIH,True
+Consolidation | Mass,2,151,0,151,NIH,True
+Cardiomegaly | Enlarged Cardiomediastinum | Lung Opacity,3,148,148,0,CheXpert,True
+Atelectasis | Fracture | Lung Opacity,3,147,147,0,CheXpert,True
+Enlarged Cardiomediastinum | Pneumothorax,2,143,143,0,CheXpert,True
+Atelectasis | Lung Lesion | Lung Opacity,3,143,143,0,CheXpert,True
+Atelectasis | Consolidation | Edema | Pleural Effusion,4,143,134,9,CheXpert+NIH,True
+Atelectasis | Lung Opacity | Pneumonia,3,142,108,34,CheXpert+NIH,True
+Nodule | Pleural Thickening,2,141,0,141,NIH,True
+Consolidation | Lung Opacity | Pneumonia,3,140,127,13,CheXpert+NIH,True
+Consolidation | Pleural Effusion | Pneumothorax,3,138,116,22,CheXpert+NIH,True
+Pleural Effusion | Pneumonia,2,138,84,54,CheXpert+NIH,True
+Atelectasis | Lung Lesion | Lung Opacity | Pleural Effusion,4,134,134,0,CheXpert,True
+Edema | Lung Lesion | Lung Opacity | Pleural Effusion,4,134,134,0,CheXpert,True
+Atelectasis | Enlarged Cardiomediastinum | Lung Opacity | Pleural Effusion,4,133,133,0,CheXpert,True
+Mass | Pleural Thickening,2,132,0,132,NIH,True
+Nodule | Pneumothorax,2,130,0,130,NIH,True
+Consolidation | Nodule,2,128,0,128,NIH,True
+Atelectasis | Fracture | Pleural Effusion,3,126,126,0,CheXpert,True
+Emphysema | Lung Opacity,2,126,0,126,NIH,True
+Edema | Fracture | Lung Opacity,3,124,124,0,CheXpert,True
+Edema | Fracture,2,120,120,0,CheXpert,True
+Cardiomegaly | Lung Opacity | Pleural Effusion | Pneumothorax,4,118,114,4,CheXpert+NIH,True
+Atelectasis | Pleural Thickening,2,117,0,117,NIH,True
+Atelectasis | Emphysema,2,117,0,117,NIH,True
+Consolidation | Lung Lesion | Lung Opacity,3,110,110,0,CheXpert,True
+Cardiomegaly | Edema | Enlarged Cardiomediastinum | Lung Opacity | Pleural Effusion,5,110,110,0,CheXpert,True
+Atelectasis | Fracture | Lung Opacity | Pleural Effusion,4,107,107,0,CheXpert,True
+Lung Opacity | Nodule | Pleural Effusion,3,106,0,106,NIH,True
+Cardiomegaly | Consolidation | Lung Opacity,3,106,94,12,CheXpert+NIH,True
+Atelectasis | Fibrosis,2,104,0,104,NIH,True

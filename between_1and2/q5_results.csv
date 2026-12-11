@@ -1,0 +1,2011 @@
+source_dataset,disease_label,n_rows
+CheXpert,No Finding,21214
+CheXpert,Lung Opacity | Pleural Effusion,18511
+CheXpert,Lung Opacity,17437
+CheXpert,Lung Opacity | Edema | Pleural Effusion,8515
+CheXpert,Pleural Effusion,7411
+CheXpert,Edema,6755
+CheXpert,Lung Opacity | Edema,6401
+CheXpert,Pneumothorax,4487
+CheXpert,Edema | Pleural Effusion,4139
+CheXpert,Atelectasis,4120
+CheXpert,Atelectasis | Pleural Effusion,3477
+CheXpert,Lung Opacity | Atelectasis,3040
+CheXpert,Cardiomegaly,2978
+CheXpert,Lung Opacity | Pneumothorax,2881
+CheXpert,Lung Opacity | Atelectasis | Pleural Effusion,2861
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Pleural Effusion,2500
+CheXpert,Lung Opacity | Pneumothorax | Pleural Effusion,2316
+CheXpert,Cardiomegaly | Edema,2292
+CheXpert,Cardiomegaly | Lung Opacity | Pleural Effusion,2203
+CheXpert,Edema | Atelectasis | Pleural Effusion,2109
+CheXpert,Consolidation,2001
+CheXpert,Cardiomegaly | Lung Opacity,1932
+CheXpert,Fracture,1919
+CheXpert,Consolidation | Pleural Effusion,1772
+CheXpert,Cardiomegaly | Lung Opacity | Edema,1707
+CheXpert,Enlarged Cardiomediastinum,1651
+CheXpert,Edema | Atelectasis,1557
+CheXpert,Cardiomegaly | Edema | Pleural Effusion,1336
+CheXpert,Uncertain: Enlarged Cardiomediastinum,1327
+CheXpert,Lung Opacity | Lung Lesion,1214
+CheXpert,Lung Opacity | Edema | Atelectasis | Pleural Effusion,1198
+CheXpert,Lung Opacity | Consolidation,1182
+CheXpert,Lung Lesion,1115
+CheXpert,Pneumothorax | Pleural Effusion,1108
+CheXpert,Lung Opacity | Consolidation | Pleural Effusion,1063
+CheXpert,Lung Opacity | Pneumonia,1023
+CheXpert,Lung Opacity | Edema | Atelectasis,978
+CheXpert,Cardiomegaly | Pleural Effusion,971
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Pleural Effusion,944
+CheXpert,Edema | Consolidation | Pleural Effusion,913
+CheXpert,Uncertain: Cardiomegaly,882
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity,869
+CheXpert,Uncertain: Consolidation | Atelectasis,838
+CheXpert,Lung Opacity | Lung Lesion | Pleural Effusion,807
+CheXpert,Lung Opacity | Fracture,801
+CheXpert,Atelectasis | Pneumothorax,791
+CheXpert,Uncertain: Edema,706
+CheXpert,Lung Opacity | Pleural Effusion | Fracture,585
+CheXpert,Cardiomegaly | Edema | Atelectasis | Pleural Effusion,569
+CheXpert,Pneumonia,533
+CheXpert,Lung Opacity | Atelectasis | Pneumothorax,495
+CheXpert,Atelectasis | Pneumothorax | Pleural Effusion,490
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly,464
+CheXpert,Lung Opacity | Pleural Other,440
+CheXpert,Uncertain: Pleural Effusion,437
+CheXpert,Pleural Other,432
+CheXpert,Edema | Consolidation,424
+CheXpert,Lung Opacity | Pneumonia | Pleural Effusion,415
+CheXpert,Cardiomegaly | Atelectasis,410
+CheXpert,Cardiomegaly | Edema | Atelectasis,401
+CheXpert,Cardiomegaly | Atelectasis | Pleural Effusion,386
+CheXpert,Lung Lesion | Pleural Effusion,383
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Edema | Pleural Effusion,377
+CheXpert,Uncertain: Pleural Effusion | Pleural Other,355
+CheXpert,Pneumothorax | Fracture,341
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Edema,340
+CheXpert,Lung Opacity | Atelectasis | Pneumothorax | Pleural Effusion,332
+CheXpert,Lung Opacity | Edema | Consolidation | Pleural Effusion,316
+CheXpert,Lung Opacity | Edema | Pneumonia,308
+CheXpert,Uncertain: Pneumothorax,294
+CheXpert,Enlarged Cardiomediastinum | Pleural Effusion,291
+CheXpert,Cardiomegaly | Lung Opacity | Atelectasis,282
+CheXpert,Consolidation | Atelectasis | Pleural Effusion,279
+CheXpert,Lung Opacity | Edema | Pneumothorax,272
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Atelectasis | Pleural Effusion,272
+CheXpert,Lung Opacity | Edema | Pneumothorax | Pleural Effusion,267
+CheXpert,Pleural Effusion | Fracture,264
+CheXpert,Cardiomegaly | Lung Opacity | Atelectasis | Pleural Effusion,264
+CheXpert,Enlarged Cardiomediastinum | Edema,257
+CheXpert,Uncertain: Lung Opacity | Consolidation | Atelectasis,248
+CheXpert,Lung Opacity | Consolidation | Atelectasis | Pleural Effusion,233
+CheXpert,Lung Lesion | Pneumothorax,232
+CheXpert,Consolidation | Atelectasis,230
+CheXpert,Edema | Pneumothorax,229
+CheXpert,Consolidation | Pneumonia,226
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Atelectasis,222
+CheXpert,Lung Opacity | Consolidation | Atelectasis,221
+CheXpert,Uncertain: Lung Opacity | Atelectasis,218
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Pleural Effusion,216
+CheXpert,Atelectasis | Fracture,213
+CheXpert,Uncertain: Consolidation,212
+CheXpert,Lung Opacity | Edema | Consolidation,208
+CheXpert,Enlarged Cardiomediastinum | Fracture,206
+CheXpert,Cardiomegaly | Edema | Consolidation | Pleural Effusion,195
+CheXpert,Lung Opacity | Edema | Pneumonia | Pleural Effusion,193
+CheXpert,Enlarged Cardiomediastinum | Atelectasis,192
+CheXpert,Lung Opacity | Pneumothorax | Fracture,186
+CheXpert,Enlarged Cardiomediastinum | Edema | Pleural Effusion,185
+CheXpert,Uncertain: Pneumonia,182
+CheXpert,Uncertain: Edema | Pneumonia,182
+CheXpert,Uncertain: Lung Opacity,181
+CheXpert,Lung Opacity | Lung Lesion | Pneumothorax,173
+CheXpert,Uncertain: Lung Opacity | Pleural Effusion,172
+CheXpert,Lung Opacity | Pleural Effusion | Pleural Other,171
+CheXpert,Lung Opacity | Edema | Pleural Effusion | Fracture,165
+CheXpert,Cardiomegaly | Consolidation | Pleural Effusion,164
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Atelectasis,162
+CheXpert,Edema | Pneumothorax | Pleural Effusion,160
+CheXpert,Enlarged Cardiomediastinum | Atelectasis | Pleural Effusion,156
+CheXpert,Cardiomegaly | Fracture,156
+CheXpert,Consolidation | Pneumothorax,153
+CheXpert,Lung Opacity | Lung Lesion | Edema,152
+CheXpert,Uncertain: Consolidation | Atelectasis | Pleural Effusion,150
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity,148
+CheXpert,Uncertain: Fracture,147
+CheXpert,Lung Opacity | Atelectasis | Fracture,147
+CheXpert,Cardiomegaly | Consolidation,145
+CheXpert,Lung Opacity | Lung Lesion | Atelectasis,143
+CheXpert,Enlarged Cardiomediastinum | Pneumothorax,143
+CheXpert,Lung Opacity | Lung Lesion | Edema | Pleural Effusion,134
+CheXpert,Lung Opacity | Lung Lesion | Atelectasis | Pleural Effusion,134
+CheXpert,Edema | Consolidation | Atelectasis | Pleural Effusion,134
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Atelectasis | Pleural Effusion,133
+CheXpert,Uncertain: Cardiomegaly | Edema,131
+CheXpert,Lung Opacity | Consolidation | Pneumonia,127
+CheXpert,Atelectasis | Pleural Effusion | Fracture,126
+CheXpert,Lung Opacity | Edema | Fracture,124
+CheXpert,Edema | Fracture,120
+CheXpert,Consolidation | Pneumothorax | Pleural Effusion,116
+CheXpert,Cardiomegaly | Lung Opacity | Pneumothorax | Pleural Effusion,114
+CheXpert,Lung Opacity | Lung Lesion | Consolidation,110
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Edema | Pleural Effusion,110
+CheXpert,Lung Opacity | Pneumonia | Atelectasis,108
+CheXpert,Lung Opacity | Atelectasis | Pleural Effusion | Fracture,107
+CheXpert,Edema | Pneumonia,101
+CheXpert,Lung Opacity | Pneumothorax | Pleural Effusion | Fracture,100
+CheXpert,Cardiomegaly | Lung Opacity | Consolidation,94
+CheXpert,Lung Opacity | Lung Lesion | Pneumothorax | Pleural Effusion,92
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Pneumothorax,92
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Edema,92
+CheXpert,Lung Lesion | Atelectasis,90
+CheXpert,Lung Lesion | Atelectasis | Pleural Effusion,87
+CheXpert,Lung Opacity | Lung Lesion | Pneumonia,86
+CheXpert,Cardiomegaly | Lung Opacity | Pneumothorax,86
+CheXpert,Cardiomegaly | Lung Opacity | Consolidation | Pleural Effusion,86
+CheXpert,Pneumonia | Pleural Effusion,84
+CheXpert,Lung Lesion | Consolidation,84
+CheXpert,Pleural Effusion | Pleural Other,83
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Pneumothorax | Pleural Effusion,83
+CheXpert,Lung Lesion | Edema,82
+CheXpert,Cardiomegaly | Pneumothorax,82
+CheXpert,Uncertain: Pneumonia | Atelectasis,81
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Edema,81
+CheXpert,Uncertain: Consolidation | Pneumothorax | Pleural Effusion,78
+CheXpert,Uncertain: Lung Lesion,76
+CheXpert,Lung Opacity | Lung Lesion | Consolidation | Pleural Effusion,76
+CheXpert,Edema | Pleural Effusion | Fracture,76
+CheXpert,Enlarged Cardiomediastinum | Consolidation | Pleural Effusion,75
+CheXpert,Consolidation | Pneumonia | Pleural Effusion,75
+CheXpert,Cardiomegaly | Edema | Consolidation,75
+CheXpert,Enlarged Cardiomediastinum | Edema | Atelectasis | Pleural Effusion,74
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion,74
+CheXpert,Lung Opacity | Consolidation | Pneumothorax,73
+CheXpert,Uncertain: Atelectasis,71
+CheXpert,Lung Opacity | Edema | Consolidation | Atelectasis | Pleural Effusion,70
+CheXpert,Lung Opacity | Consolidation | Pneumothorax | Pleural Effusion,69
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Cardiomegaly,68
+CheXpert,Lung Opacity | Pneumonia | Atelectasis | Pleural Effusion,67
+CheXpert,Uncertain: Atelectasis | Pleural Effusion,66
+CheXpert,Cardiomegaly | Lung Opacity | Fracture,66
+CheXpert,Uncertain: Cardiomegaly | Consolidation | Atelectasis,65
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Pneumonia,65
+CheXpert,Lung Opacity | Lung Lesion | Fracture,64
+CheXpert,Enlarged Cardiomediastinum | Consolidation,64
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Consolidation | Pleural Effusion,64
+CheXpert,Uncertain: Consolidation | Pleural Effusion,63
+CheXpert,Lung Lesion | Consolidation | Pleural Effusion,62
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Consolidation,61
+CheXpert,Lung Opacity | Pneumothorax | Pleural Other,61
+CheXpert,Lung Lesion | Fracture,61
+CheXpert,Atelectasis | Pneumothorax | Fracture,61
+CheXpert,Pleural Other | Fracture,60
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion,59
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Fracture,59
+CheXpert,Cardiomegaly | Lung Lesion,59
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Pleural Effusion,58
+CheXpert,Lung Opacity | Lung Lesion | Pleural Other,57
+CheXpert,Lung Opacity | Consolidation | Pneumonia | Pleural Effusion,57
+CheXpert,Lung Lesion | Pneumothorax | Pleural Effusion,57
+CheXpert,Consolidation | Pleural Effusion | Fracture,56
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Lung Opacity,55
+CheXpert,Lung Lesion | Edema | Pleural Effusion,54
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Edema | Atelectasis | Pleural Effusion,54
+CheXpert,Enlarged Cardiomediastinum | Lung Lesion,54
+CheXpert,Enlarged Cardiomediastinum | Edema | Atelectasis,54
+CheXpert,Cardiomegaly | Lung Opacity | Pneumonia,54
+CheXpert,Lung Opacity | Edema | Atelectasis | Pneumothorax,53
+CheXpert,Uncertain: Lung Opacity | Pneumonia | Atelectasis,51
+CheXpert,Uncertain: Lung Opacity | Pneumonia,50
+CheXpert,Uncertain: Edema | Consolidation | Atelectasis,50
+CheXpert,Consolidation | Fracture,50
+CheXpert,Uncertain: Edema | Pleural Effusion,48
+CheXpert,Lung Opacity | Edema | Pleural Other,48
+CheXpert,Lung Opacity | Pneumonia | Pneumothorax,47
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Consolidation,47
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Pleural Effusion,47
+CheXpert,Edema | Consolidation | Atelectasis,47
+CheXpert,Lung Opacity | Atelectasis | Pleural Other,46
+CheXpert,Edema | Atelectasis | Pneumothorax | Pleural Effusion,46
+CheXpert,Lung Opacity | Lung Lesion | Pneumonia | Pleural Effusion,45
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Pleural Effusion | Fracture,45
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion | Pleural Effusion,45
+CheXpert,Cardiomegaly | Lung Opacity | Pleural Other,45
+CheXpert,Cardiomegaly | Lung Opacity | Pleural Effusion | Fracture,45
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Consolidation,45
+CheXpert,Pneumothorax | Pleural Other,44
+CheXpert,Lung Opacity | Edema | Pneumonia | Atelectasis | Pleural Effusion,44
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Consolidation | Pleural Effusion,44
+CheXpert,Pneumonia | Atelectasis,43
+CheXpert,Lung Opacity | Consolidation | Pleural Other,42
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Edema | Pleural Effusion,42
+CheXpert,Edema | Atelectasis | Pneumothorax,42
+CheXpert,Edema | Atelectasis | Pleural Effusion | Fracture,42
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Edema | Atelectasis,41
+CheXpert,Cardiomegaly | Pneumothorax | Pleural Effusion,41
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Edema,41
+CheXpert,Cardiomegaly | Edema | Fracture,41
+CheXpert,Pneumothorax | Pleural Effusion | Fracture,40
+CheXpert,Edema | Pleural Other,40
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Consolidation | Pneumothorax | Pleural Effusion,39
+CheXpert,Lung Opacity | Edema | Consolidation | Atelectasis,39
+CheXpert,Consolidation | Pleural Other,39
+CheXpert,Cardiomegaly | Pneumonia,39
+CheXpert,Uncertain: Lung Opacity | Pneumothorax,38
+CheXpert,Lung Opacity | Atelectasis | Pneumothorax | Fracture,38
+CheXpert,Uncertain: Pneumothorax | Fracture,37
+CheXpert,Uncertain: Lung Opacity | Edema,37
+CheXpert,Edema | Atelectasis | Fracture,37
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Pleural Effusion | Fracture,37
+CheXpert,Atelectasis | Pleural Other,37
+CheXpert,Uncertain: Lung Opacity | Consolidation,36
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Edema,36
+CheXpert,Cardiomegaly | Lung Opacity | Pneumonia | Pleural Effusion,36
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Fracture,36
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Pneumonia | Pleural Effusion,35
+CheXpert,Lung Opacity | Edema | Pleural Effusion | Pleural Other,34
+CheXpert,Lung Lesion | Pneumonia,34
+CheXpert,Lung Lesion | Pleural Other,34
+CheXpert,Lung Lesion | Atelectasis | Pneumothorax,34
+CheXpert,Cardiomegaly | Pleural Other,34
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Pneumothorax,33
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Pneumothorax | Pleural Effusion,33
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Consolidation | Atelectasis,32
+CheXpert,Uncertain: Cardiomegaly | Pleural Effusion,32
+CheXpert,Lung Opacity | Edema | Pneumonia | Atelectasis,32
+CheXpert,Enlarged Cardiomediastinum | Atelectasis | Pneumothorax,32
+CheXpert,Lung Opacity | Lung Lesion | Atelectasis | Pneumothorax,30
+CheXpert,Lung Opacity | Edema | Consolidation | Pneumonia | Pleural Effusion,30
+CheXpert,Lung Opacity | Edema | Atelectasis | Pneumothorax | Pleural Effusion,30
+CheXpert,Enlarged Cardiomediastinum | Pneumothorax | Pleural Effusion,30
+CheXpert,Enlarged Cardiomediastinum | Pneumothorax | Fracture,30
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Edema | Pleural Effusion,30
+CheXpert,Enlarged Cardiomediastinum | Pleural Other,29
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Pneumothorax,29
+CheXpert,Uncertain: Lung Opacity | Consolidation | Atelectasis | Pleural Effusion,28
+CheXpert,Lung Opacity | Pleural Other | Fracture,28
+CheXpert,Lung Opacity | Lung Lesion | Pleural Effusion | Pleural Other,28
+CheXpert,Edema | Pneumonia | Pleural Effusion,28
+CheXpert,Consolidation | Pleural Effusion | Pleural Other,28
+CheXpert,Atelectasis | Pleural Effusion | Pleural Other,28
+CheXpert,Uncertain: Lung Opacity | Atelectasis | Pleural Effusion,27
+CheXpert,Lung Opacity | Lung Lesion | Edema | Atelectasis | Pleural Effusion,27
+CheXpert,Lung Opacity | Consolidation | Fracture,27
+CheXpert,Enlarged Cardiomediastinum | Lung Lesion | Pleural Effusion,27
+CheXpert,Cardiomegaly | Consolidation | Atelectasis | Pleural Effusion,27
+CheXpert,Cardiomegaly | Atelectasis | Pneumothorax,27
+CheXpert,Lung Opacity | Pneumonia | Fracture,26
+CheXpert,Lung Opacity | Atelectasis | Pleural Effusion | Pleural Other,26
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Pneumothorax,26
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Atelectasis | Pleural Effusion,26
+CheXpert,Cardiomegaly | Lung Opacity | Consolidation | Atelectasis | Pleural Effusion,26
+CheXpert,Uncertain: Lung Opacity | Edema | Pleural Effusion,25
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Atelectasis,25
+CheXpert,Cardiomegaly | Edema | Pneumothorax,25
+CheXpert,Cardiomegaly | Edema | Consolidation | Atelectasis | Pleural Effusion,25
+CheXpert,Uncertain: Cardiomegaly | Edema | Pneumonia,24
+CheXpert,Enlarged Cardiomediastinum | Edema | Consolidation | Pleural Effusion,24
+CheXpert,Consolidation | Atelectasis | Pneumothorax | Pleural Effusion,24
+CheXpert,Cardiomegaly | Edema | Pleural Effusion | Fracture,24
+CheXpert,Uncertain: Pneumothorax | Pleural Effusion,23
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Pleural Effusion | Pleural Other,23
+CheXpert,Pneumonia | Atelectasis | Pleural Effusion,23
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Pneumothorax | Fracture,23
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Atelectasis | Pneumothorax,23
+CheXpert,Uncertain: Pleural Other,22
+CheXpert,Uncertain: Lung Opacity | Edema | Pneumonia,22
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Pleural Effusion,22
+CheXpert,Lung Opacity | Pneumonia | Pleural Other,22
+CheXpert,Lung Opacity | Lung Lesion | Edema | Atelectasis,22
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Pneumothorax | Pleural Effusion,22
+CheXpert,Uncertain: Edema | Consolidation | Atelectasis | Pleural Effusion,21
+CheXpert,Uncertain: Consolidation | Pneumonia | Atelectasis,21
+CheXpert,Lung Opacity | Edema | Consolidation | Pneumonia,21
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Pleural Other,21
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Consolidation | Atelectasis | Pleural Effusion,21
+CheXpert,Edema | Consolidation | Pneumonia,21
+CheXpert,Consolidation | Atelectasis | Pneumothorax,21
+CheXpert,Cardiomegaly | Pleural Effusion | Fracture,21
+CheXpert,Cardiomegaly | Lung Opacity | Pleural Effusion | Pleural Other,21
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Consolidation | Atelectasis | Pleural Effusion,21
+CheXpert,Uncertain: Lung Opacity | Lung Lesion,20
+CheXpert,Lung Opacity | Pneumothorax | Pleural Effusion | Pleural Other,20
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Atelectasis,20
+CheXpert,Edema | Consolidation | Pneumothorax,20
+CheXpert,Edema | Consolidation | Pleural Effusion | Fracture,20
+CheXpert,Cardiomegaly | Edema | Pneumothorax | Pleural Effusion,20
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Lung Opacity | Pleural Effusion,19
+CheXpert,Lung Opacity | Lung Lesion | Consolidation | Atelectasis | Pleural Effusion,19
+CheXpert,Lung Opacity | Consolidation | Pleural Effusion | Fracture,19
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Consolidation | Pleural Effusion,19
+CheXpert,Cardiomegaly | Lung Opacity | Atelectasis | Pneumothorax,19
+CheXpert,Cardiomegaly | Atelectasis | Fracture,19
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Lung Opacity | Atelectasis,18
+CheXpert,Lung Opacity | Pleural Effusion | Pleural Other | Fracture,18
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Consolidation | Atelectasis,18
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Consolidation | Atelectasis,18
+CheXpert,Uncertain: Lung Lesion | Consolidation,17
+CheXpert,Uncertain: Edema | Atelectasis,17
+CheXpert,Uncertain: Cardiomegaly | Edema | Consolidation | Atelectasis,17
+CheXpert,Lung Opacity | Pneumonia | Pneumothorax | Pleural Effusion,17
+CheXpert,Lung Opacity | Consolidation | Pneumonia | Atelectasis,17
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Edema | Atelectasis | Pleural Effusion,17
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Fracture,17
+CheXpert,Cardiomegaly | Atelectasis | Pneumothorax | Pleural Effusion,17
+CheXpert,Uncertain: Edema | Consolidation | Pleural Effusion,16
+CheXpert,Lung Opacity | Lung Lesion | Pleural Effusion | Fracture,16
+CheXpert,Lung Opacity | Lung Lesion | Atelectasis | Pneumothorax | Pleural Effusion,16
+CheXpert,Lung Opacity | Edema | Atelectasis | Fracture,16
+CheXpert,Enlarged Cardiomediastinum | Pleural Effusion | Fracture,16
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Edema | Pneumonia,16
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Atelectasis | Pleural Effusion,16
+CheXpert,Edema | Consolidation | Pneumonia | Pleural Effusion,16
+CheXpert,Cardiomegaly | Lung Opacity | Consolidation | Atelectasis,16
+CheXpert,Cardiomegaly | Consolidation | Atelectasis,16
+CheXpert,Uncertain: Edema | Consolidation,15
+CheXpert,Pneumonia | Pleural Other,15
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Pneumonia,15
+CheXpert,Enlarged Cardiomediastinum | Edema | Pneumothorax,15
+CheXpert,Enlarged Cardiomediastinum | Atelectasis | Pneumothorax | Pleural Effusion,15
+CheXpert,Enlarged Cardiomediastinum | Atelectasis | Fracture,15
+CheXpert,Lung Opacity | Lung Lesion | Consolidation | Pneumonia,14
+CheXpert,Lung Opacity | Edema | Atelectasis | Pleural Effusion | Fracture,14
+CheXpert,Lung Opacity | Consolidation | Pleural Effusion | Pleural Other,14
+CheXpert,Lung Opacity | Consolidation | Atelectasis | Pneumothorax,14
+CheXpert,Lung Lesion | Edema | Consolidation | Pleural Effusion,14
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Pleural Effusion | Pleural Other,14
+CheXpert,Edema | Consolidation | Pneumothorax | Pleural Effusion,14
+CheXpert,Consolidation | Pneumonia | Atelectasis,14
+CheXpert,Cardiomegaly | Lung Lesion | Pleural Effusion,14
+CheXpert,Cardiomegaly | Atelectasis | Pleural Effusion | Fracture,14
+CheXpert,Atelectasis | Pneumothorax | Pleural Effusion | Fracture,14
+CheXpert,Uncertain: Cardiomegaly | Pleural Effusion | Pleural Other,13
+CheXpert,Uncertain: Cardiomegaly | Consolidation,13
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Edema | Consolidation | Pleural Effusion,13
+CheXpert,Enlarged Cardiomediastinum | Lung Lesion | Atelectasis,13
+CheXpert,Enlarged Cardiomediastinum | Consolidation | Atelectasis,13
+CheXpert,Uncertain: Lung Opacity | Edema | Consolidation | Atelectasis,12
+CheXpert,Uncertain: Cardiomegaly | Consolidation | Atelectasis | Pleural Effusion,12
+CheXpert,Lung Opacity | Edema | Consolidation | Pneumothorax | Pleural Effusion,12
+CheXpert,Lung Opacity | Consolidation | Atelectasis | Pneumothorax | Pleural Effusion,12
+CheXpert,Lung Opacity | Atelectasis | Pneumothorax | Pleural Effusion | Fracture,12
+CheXpert,Enlarged Cardiomediastinum | Pneumonia,12
+CheXpert,Enlarged Cardiomediastinum | Edema | Consolidation,12
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Edema | Atelectasis | Pleural Effusion,12
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Edema | Atelectasis,12
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Pleural Other,12
+CheXpert,Uncertain: Lung Opacity | Atelectasis | Pleural Effusion | Pleural Other,11
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Consolidation | Pleural Effusion,11
+CheXpert,Pneumonia | Fracture,11
+CheXpert,Lung Opacity | Lung Lesion | Consolidation | Pneumonia | Pleural Effusion,11
+CheXpert,Lung Opacity | Lung Lesion | Consolidation | Atelectasis,11
+CheXpert,Lung Lesion | Edema | Consolidation,11
+CheXpert,Lung Lesion | Edema | Atelectasis | Pleural Effusion,11
+CheXpert,Lung Lesion | Edema | Atelectasis,11
+CheXpert,Lung Lesion | Consolidation | Pneumonia,11
+CheXpert,Lung Lesion | Consolidation | Atelectasis | Pleural Effusion,11
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion | Edema | Pleural Effusion,11
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Edema | Fracture,11
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Edema | Consolidation | Atelectasis | Pleural Effusion,11
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Lung Lesion,11
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Edema | Atelectasis,11
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Lesion,11
+CheXpert,Edema | Pleural Effusion | Pleural Other,11
+CheXpert,Cardiomegaly | Lung Opacity | Atelectasis | Pneumothorax | Pleural Effusion,11
+CheXpert,Cardiomegaly | Lung Lesion | Edema,11
+CheXpert,Cardiomegaly | Edema | Pleural Other,11
+CheXpert,Cardiomegaly | Edema | Pleural Effusion | Pleural Other,11
+CheXpert,Cardiomegaly | Edema | Atelectasis | Pneumothorax | Pleural Effusion,11
+CheXpert,Uncertain: Lung Opacity | Pneumothorax | Pleural Effusion,10
+CheXpert,Uncertain: Lung Opacity | Pleural Effusion | Pleural Other,10
+CheXpert,Uncertain: Lung Opacity | Edema | Atelectasis,10
+CheXpert,Uncertain: Cardiomegaly | Lung Opacity | Atelectasis,10
+CheXpert,Lung Opacity | Lung Lesion | Edema | Pneumonia | Pleural Effusion,10
+CheXpert,Lung Opacity | Edema | Consolidation | Pneumothorax,10
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Pneumonia | Pleural Effusion,10
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Edema | Pneumothorax | Pleural Effusion,10
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Atelectasis | Pneumothorax | Pleural Effusion,10
+CheXpert,Enlarged Cardiomediastinum | Lung Lesion | Edema,10
+CheXpert,Enlarged Cardiomediastinum | Lung Lesion | Atelectasis | Pleural Effusion,10
+CheXpert,Enlarged Cardiomediastinum | Edema | Fracture,10
+CheXpert,Edema | Pneumonia | Atelectasis,10
+CheXpert,Cardiomegaly | Pneumothorax | Fracture,10
+CheXpert,Cardiomegaly | Pleural Effusion | Pleural Other,10
+CheXpert,Cardiomegaly | Lung Lesion | Edema | Pleural Effusion,10
+CheXpert,Cardiomegaly | Edema | Pneumonia,10
+CheXpert,Cardiomegaly | Edema | Atelectasis | Pleural Effusion | Fracture,10
+CheXpert,Cardiomegaly | Consolidation | Pneumonia,10
+CheXpert,Uncertain: Pneumonia | Pleural Effusion,9
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Lung Lesion,9
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Atelectasis | Pleural Effusion,9
+CheXpert,Uncertain: Cardiomegaly | Lung Opacity | Consolidation | Atelectasis,9
+CheXpert,Uncertain: Cardiomegaly | Lung Opacity,9
+CheXpert,Uncertain: Cardiomegaly | Consolidation | Pneumothorax | Pleural Effusion,9
+CheXpert,Lung Opacity | Pneumonia | Atelectasis | Pneumothorax | Pleural Effusion,9
+CheXpert,Lung Opacity | Edema | Consolidation | Pleural Effusion | Fracture,9
+CheXpert,Lung Opacity | Consolidation | Pneumonia | Atelectasis | Pleural Effusion,9
+CheXpert,Lung Opacity | Atelectasis | Pleural Other | Fracture,9
+CheXpert,Lung Lesion | Pleural Effusion | Pleural Other,9
+CheXpert,Enlarged Cardiomediastinum | Lung Lesion | Pneumothorax,9
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Edema | Consolidation | Pleural Effusion,9
+CheXpert,Consolidation | Atelectasis | Pleural Effusion | Fracture,9
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Pleural Effusion | Pleural Other,9
+CheXpert,Uncertain: Lung Lesion | Pleural Effusion,8
+CheXpert,Uncertain: Lung Lesion | Edema,8
+CheXpert,Uncertain: Edema | Pneumonia | Atelectasis,8
+CheXpert,Uncertain: Edema | Atelectasis | Pleural Effusion,8
+CheXpert,Uncertain: Consolidation | Pneumothorax,8
+CheXpert,Uncertain: Consolidation | Atelectasis | Pneumothorax,8
+CheXpert,Uncertain: Cardiomegaly | Lung Opacity | Pleural Effusion,8
+CheXpert,Pneumonia | Pneumothorax,8
+CheXpert,Lung Opacity | Pneumonia | Pleural Effusion | Fracture,8
+CheXpert,Lung Opacity | Lung Lesion | Pneumothorax | Fracture,8
+CheXpert,Lung Opacity | Lung Lesion | Pneumonia | Atelectasis | Pleural Effusion,8
+CheXpert,Lung Opacity | Lung Lesion | Edema | Pneumothorax | Pleural Effusion,8
+CheXpert,Lung Opacity | Lung Lesion | Edema | Pneumonia,8
+CheXpert,Lung Opacity | Lung Lesion | Edema | Consolidation | Pleural Effusion,8
+CheXpert,Lung Opacity | Lung Lesion | Consolidation | Pneumothorax,8
+CheXpert,Lung Opacity | Edema | Pneumothorax | Pleural Effusion | Fracture,8
+CheXpert,Lung Opacity | Atelectasis | Pneumothorax | Pleural Other,8
+CheXpert,Lung Lesion | Pneumonia | Pleural Effusion,8
+CheXpert,Lung Lesion | Consolidation | Atelectasis,8
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion | Atelectasis,8
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Atelectasis | Pleural Effusion | Fracture,8
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Atelectasis | Fracture,8
+CheXpert,Enlarged Cardiomediastinum | Edema | Consolidation | Atelectasis | Pleural Effusion,8
+CheXpert,Enlarged Cardiomediastinum | Consolidation | Atelectasis | Pleural Effusion,8
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Fracture,8
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Consolidation,8
+CheXpert,Enlarged Cardiomediastinum | Atelectasis | Pleural Effusion | Fracture,8
+CheXpert,Consolidation | Atelectasis | Fracture,8
+CheXpert,Cardiomegaly | Pneumonia | Pleural Effusion,8
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Atelectasis | Pleural Effusion,8
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Atelectasis | Pleural Effusion | Fracture,8
+CheXpert,Atelectasis | Pleural Other | Fracture,8
+CheXpert,Uncertain: Lung Opacity | Pleural Other,7
+CheXpert,Uncertain: Lung Opacity | Consolidation | Pleural Effusion,7
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Lung Opacity | Consolidation | Atelectasis,7
+CheXpert,Uncertain: Consolidation | Pneumonia,7
+CheXpert,Uncertain: Consolidation | Atelectasis | Pleural Effusion | Pleural Other,7
+CheXpert,Uncertain: Cardiomegaly | Edema | Consolidation | Atelectasis | Pleural Effusion,7
+CheXpert,Pleural Effusion | Pleural Other | Fracture,7
+CheXpert,Lung Opacity | Pneumonia | Pleural Effusion | Pleural Other,7
+CheXpert,Lung Opacity | Lung Lesion | Edema | Pneumothorax,7
+CheXpert,Lung Opacity | Lung Lesion | Edema | Consolidation,7
+CheXpert,Lung Opacity | Consolidation | Atelectasis | Fracture,7
+CheXpert,Lung Lesion | Pleural Effusion | Fracture,7
+CheXpert,Lung Lesion | Consolidation | Pneumonia | Pleural Effusion,7
+CheXpert,Enlarged Cardiomediastinum | Consolidation | Pneumothorax,7
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Consolidation,7
+CheXpert,Enlarged Cardiomediastinum | Atelectasis | Pneumothorax | Fracture,7
+CheXpert,Edema | Consolidation | Pleural Effusion | Pleural Other,7
+CheXpert,Edema | Consolidation | Fracture,7
+CheXpert,Consolidation | Pneumonia | Atelectasis | Pleural Effusion,7
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Atelectasis,7
+CheXpert,Cardiomegaly | Lung Opacity | Consolidation | Pneumonia,7
+CheXpert,Cardiomegaly | Lung Opacity | Atelectasis | Pleural Other,7
+CheXpert,Cardiomegaly | Lung Lesion | Atelectasis | Pleural Effusion,7
+CheXpert,Cardiomegaly | Edema | Consolidation | Pneumonia,7
+CheXpert,Cardiomegaly | Edema | Consolidation | Atelectasis,7
+CheXpert,Cardiomegaly | Consolidation | Pneumothorax,7
+CheXpert,Atelectasis | Pneumothorax | Pleural Other,7
+CheXpert,Uncertain: Pneumonia | Atelectasis | Pleural Effusion,6
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Edema | Pneumonia,6
+CheXpert,Uncertain: Cardiomegaly | Lung Lesion,6
+CheXpert,Lung Opacity | Lung Lesion | Pneumonia | Atelectasis,6
+CheXpert,Lung Opacity | Edema | Pneumonia | Pneumothorax | Pleural Effusion,6
+CheXpert,Lung Opacity | Edema | Consolidation | Fracture,6
+CheXpert,Lung Opacity | Consolidation | Pneumonia | Fracture,6
+CheXpert,Lung Lesion | Consolidation | Pneumothorax,6
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion | Atelectasis | Pleural Effusion,6
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Edema | Pleural Effusion | Fracture,6
+CheXpert,Enlarged Cardiomediastinum | Consolidation | Pneumothorax | Pleural Effusion,6
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Pneumonia,6
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Edema | Consolidation | Pleural Effusion,6
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Consolidation | Atelectasis | Pleural Effusion,6
+CheXpert,Edema | Consolidation | Pneumonia | Atelectasis | Pleural Effusion,6
+CheXpert,Edema | Consolidation | Atelectasis | Pneumothorax,6
+CheXpert,Edema | Atelectasis | Pleural Effusion | Pleural Other,6
+CheXpert,Consolidation | Pneumothorax | Pleural Effusion | Fracture,6
+CheXpert,Cardiomegaly | Lung Opacity | Pneumonia | Atelectasis | Pleural Effusion,6
+CheXpert,Cardiomegaly | Lung Opacity | Pneumonia | Atelectasis,6
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Pneumothorax,6
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Consolidation | Pleural Effusion,6
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Pneumonia | Atelectasis,6
+CheXpert,Cardiomegaly | Lung Opacity | Atelectasis | Pleural Effusion | Fracture,6
+CheXpert,Cardiomegaly | Lung Opacity | Atelectasis | Fracture,6
+CheXpert,Cardiomegaly | Lung Lesion | Consolidation | Pleural Effusion,6
+CheXpert,Cardiomegaly | Edema | Consolidation | Pleural Effusion | Fracture,6
+CheXpert,Cardiomegaly | Consolidation | Fracture,6
+CheXpert,Uncertain: Lung Opacity | Edema | Consolidation,5
+CheXpert,Uncertain: Lung Opacity | Edema | Atelectasis | Pleural Effusion,5
+CheXpert,Uncertain: Lung Opacity | Consolidation | Atelectasis | Pneumothorax | Pleural Effusion,5
+CheXpert,Uncertain: Lung Lesion | Fracture,5
+CheXpert,Uncertain: Lung Lesion | Consolidation | Pleural Effusion,5
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Lung Opacity | Pneumonia | Atelectasis,5
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Lung Opacity | Edema | Pleural Effusion,5
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Atelectasis,5
+CheXpert,Uncertain: Edema | Consolidation | Pneumonia,5
+CheXpert,Uncertain: Cardiomegaly | Pneumothorax,5
+CheXpert,Lung Opacity | Lung Lesion | Pleural Other | Fracture,5
+CheXpert,Lung Opacity | Lung Lesion | Edema | Pleural Effusion | Fracture,5
+CheXpert,Lung Opacity | Lung Lesion | Consolidation | Pneumothorax | Pleural Effusion,5
+CheXpert,Lung Opacity | Lung Lesion | Consolidation | Pleural Other,5
+CheXpert,Lung Opacity | Lung Lesion | Atelectasis | Pleural Effusion | Fracture,5
+CheXpert,Lung Opacity | Edema | Pneumonia | Pneumothorax,5
+CheXpert,Lung Opacity | Edema | Pneumonia | Pleural Other,5
+CheXpert,Lung Opacity | Edema | Pleural Effusion | Pleural Other | Fracture,5
+CheXpert,Lung Opacity | Edema | Atelectasis | Pleural Effusion | Pleural Other,5
+CheXpert,Lung Opacity | Consolidation | Atelectasis | Pleural Effusion | Pleural Other,5
+CheXpert,Lung Opacity | Consolidation | Atelectasis | Pleural Effusion | Fracture,5
+CheXpert,Lung Lesion | Edema | Pneumothorax | Pleural Effusion,5
+CheXpert,Lung Lesion | Consolidation | Pneumothorax | Pleural Effusion,5
+CheXpert,Lung Lesion | Consolidation | Fracture,5
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Pneumonia | Atelectasis,5
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion | Pneumothorax,5
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion | Edema,5
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion | Consolidation | Pleural Effusion,5
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion | Consolidation,5
+CheXpert,Enlarged Cardiomediastinum | Lung Lesion | Atelectasis | Pneumothorax | Pleural Effusion,5
+CheXpert,Enlarged Cardiomediastinum | Edema | Pneumothorax | Pleural Effusion,5
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Pneumonia | Pleural Effusion,5
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Edema | Pneumonia,5
+CheXpert,Edema | Pneumonia | Atelectasis | Pleural Effusion,5
+CheXpert,Consolidation | Pneumonia | Pleural Other,5
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Consolidation | Pneumonia | Pleural Effusion,5
+CheXpert,Cardiomegaly | Lung Lesion | Consolidation,5
+CheXpert,Cardiomegaly | Lung Lesion | Atelectasis,5
+CheXpert,Cardiomegaly | Edema | Consolidation | Pneumonia | Pleural Effusion,5
+CheXpert,Cardiomegaly | Consolidation | Pneumothorax | Pleural Effusion,5
+CheXpert,Uncertain: Lung Opacity | Pneumonia | Pleural Effusion,4
+CheXpert,Uncertain: Lung Opacity | Lung Lesion | Atelectasis,4
+CheXpert,Uncertain: Lung Opacity | Consolidation | Atelectasis | Pneumothorax,4
+CheXpert,Uncertain: Lung Opacity | Atelectasis | Pleural Other,4
+CheXpert,Uncertain: Lung Lesion | Pneumonia,4
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Pneumothorax | Pleural Effusion,4
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion,4
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Fracture,4
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Edema | Consolidation | Atelectasis,4
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Consolidation | Atelectasis | Pleural Effusion,4
+CheXpert,Uncertain: Edema | Pneumothorax | Pleural Effusion,4
+CheXpert,Uncertain: Edema | Pneumothorax,4
+CheXpert,Uncertain: Edema | Pleural Effusion | Pleural Other,4
+CheXpert,Uncertain: Edema | Consolidation | Pneumonia | Atelectasis,4
+CheXpert,Uncertain: Cardiomegaly | Lung Opacity | Edema | Pleural Effusion,4
+CheXpert,Uncertain: Cardiomegaly | Lung Opacity | Edema,4
+CheXpert,Uncertain: Cardiomegaly | Consolidation | Pleural Effusion,4
+CheXpert,Uncertain: Cardiomegaly | Atelectasis,4
+CheXpert,Uncertain: Atelectasis | Pneumothorax,4
+CheXpert,Pneumothorax | Pleural Effusion | Pleural Other,4
+CheXpert,Lung Opacity | Pneumothorax | Pleural Other | Fracture,4
+CheXpert,Lung Opacity | Pneumonia | Atelectasis | Pleural Effusion | Fracture,4
+CheXpert,Lung Opacity | Lung Lesion | Pneumonia | Pneumothorax,4
+CheXpert,Lung Opacity | Lung Lesion | Atelectasis | Pleural Other,4
+CheXpert,Lung Opacity | Lung Lesion | Atelectasis | Pleural Effusion | Pleural Other,4
+CheXpert,Lung Opacity | Lung Lesion | Atelectasis | Fracture,4
+CheXpert,Lung Opacity | Edema | Pneumonia | Fracture,4
+CheXpert,Lung Opacity | Consolidation | Pneumothorax | Pleural Effusion | Pleural Other,4
+CheXpert,Lung Opacity | Consolidation | Pneumonia | Pleural Other,4
+CheXpert,Lung Opacity | Atelectasis | Pleural Effusion | Pleural Other | Fracture,4
+CheXpert,Lung Lesion | Pneumothorax | Pleural Other,4
+CheXpert,Lung Lesion | Edema | Pleural Other,4
+CheXpert,Lung Lesion | Atelectasis | Pleural Effusion | Fracture,4
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion | Fracture,4
+CheXpert,Enlarged Cardiomediastinum | Lung Lesion | Edema | Atelectasis | Pleural Effusion,4
+CheXpert,Enlarged Cardiomediastinum | Lung Lesion | Consolidation | Pleural Effusion,4
+CheXpert,Enlarged Cardiomediastinum | Consolidation | Pneumonia,4
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Pleural Other,4
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Pleural Effusion | Fracture,4
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Lung Lesion | Edema | Pleural Effusion,4
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Consolidation | Pleural Effusion,4
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Edema | Fracture,4
+CheXpert,Edema | Pneumothorax | Fracture,4
+CheXpert,Edema | Atelectasis | Pleural Other,4
+CheXpert,Consolidation | Pneumothorax | Pleural Other,4
+CheXpert,Consolidation | Pneumothorax | Fracture,4
+CheXpert,Cardiomegaly | Lung Opacity | Pneumothorax | Fracture,4
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Fracture,4
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Edema | Atelectasis | Pleural Effusion,4
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Pneumonia | Atelectasis | Pleural Effusion,4
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Consolidation | Pleural Effusion | Fracture,4
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Atelectasis | Pneumothorax | Pleural Effusion,4
+CheXpert,Cardiomegaly | Lung Lesion | Fracture,4
+CheXpert,Cardiomegaly | Edema | Atelectasis | Pneumothorax,4
+CheXpert,Atelectasis | Pneumothorax | Pleural Effusion | Pleural Other,4
+CheXpert,Uncertain: Pneumothorax | Pleural Effusion | Fracture,3
+CheXpert,Uncertain: Pleural Effusion | Pleural Other | Fracture,3
+CheXpert,Uncertain: Lung Opacity | Pneumothorax | Pleural Effusion | Pleural Other,3
+CheXpert,Uncertain: Lung Opacity | Pneumonia | Atelectasis | Pleural Effusion,3
+CheXpert,Uncertain: Lung Opacity | Lung Lesion | Pleural Effusion | Pleural Other,3
+CheXpert,Uncertain: Lung Opacity | Edema | Pneumothorax,3
+CheXpert,Uncertain: Lung Opacity | Edema | Pneumonia | Atelectasis,3
+CheXpert,Uncertain: Lung Opacity | Atelectasis | Pneumothorax,3
+CheXpert,Uncertain: Lung Lesion | Pleural Effusion | Pleural Other,3
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Pneumonia,3
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Pleural Other,3
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Lung Opacity | Pleural Effusion | Pleural Other,3
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Lung Opacity | Consolidation | Atelectasis | Pneumothorax | Pleural Effusion,3
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Consolidation | Atelectasis,3
+CheXpert,Uncertain: Edema | Pneumonia | Pleural Effusion,3
+CheXpert,Uncertain: Edema | Pleural Other,3
+CheXpert,Uncertain: Edema | Consolidation | Pneumothorax | Pleural Effusion,3
+CheXpert,Uncertain: Consolidation | Pneumonia | Pleural Effusion,3
+CheXpert,Uncertain: Cardiomegaly | Pneumonia | Atelectasis,3
+CheXpert,Uncertain: Cardiomegaly | Lung Opacity | Edema | Atelectasis,3
+CheXpert,Pneumothorax | Pleural Other | Fracture,3
+CheXpert,Lung Opacity | Pneumothorax | Pleural Effusion | Pleural Other | Fracture,3
+CheXpert,Lung Opacity | Lung Lesion | Edema | Fracture,3
+CheXpert,Lung Opacity | Edema | Pneumothorax | Fracture,3
+CheXpert,Lung Opacity | Edema | Pleural Other | Fracture,3
+CheXpert,Lung Opacity | Consolidation | Pneumothorax | Fracture,3
+CheXpert,Lung Opacity | Consolidation | Pneumonia | Pneumothorax,3
+CheXpert,Lung Opacity | Consolidation | Atelectasis | Pleural Other,3
+CheXpert,Lung Opacity | Atelectasis | Pneumothorax | Pleural Effusion | Pleural Other,3
+CheXpert,Lung Lesion | Pneumothorax | Pleural Effusion | Fracture,3
+CheXpert,Lung Lesion | Edema | Pneumonia,3
+CheXpert,Lung Lesion | Consolidation | Pleural Other,3
+CheXpert,Lung Lesion | Consolidation | Atelectasis | Pneumothorax,3
+CheXpert,Lung Lesion | Atelectasis | Pneumothorax | Pleural Effusion,3
+CheXpert,Enlarged Cardiomediastinum | Pleural Other | Fracture,3
+CheXpert,Enlarged Cardiomediastinum | Pleural Effusion | Pleural Other,3
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Pneumothorax | Pleural Other,3
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Pneumothorax | Pleural Effusion | Fracture,3
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Pleural Other | Fracture,3
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion | Pneumothorax | Pleural Effusion,3
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion | Consolidation | Pneumothorax,3
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Edema | Pleural Other,3
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Consolidation | Pneumothorax,3
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Atelectasis | Pneumothorax | Fracture,3
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Atelectasis | Pleural Other,3
+CheXpert,Enlarged Cardiomediastinum | Lung Lesion | Fracture,3
+CheXpert,Enlarged Cardiomediastinum | Lung Lesion | Edema | Pleural Effusion,3
+CheXpert,Enlarged Cardiomediastinum | Edema | Atelectasis | Pneumothorax,3
+CheXpert,Enlarged Cardiomediastinum | Consolidation | Pleural Effusion | Pleural Other,3
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Lung Lesion | Pleural Effusion,3
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Edema | Pneumothorax,3
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Edema | Pneumonia | Pleural Effusion,3
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Edema | Consolidation | Atelectasis | Pleural Effusion,3
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Edema | Consolidation,3
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Edema | Atelectasis | Pneumothorax | Pleural Effusion,3
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Consolidation | Pneumonia | Atelectasis | Pleural Effusion,3
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Edema | Pneumothorax | Pleural Effusion,3
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Edema | Consolidation,3
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Consolidation | Atelectasis | Pleural Effusion,3
+CheXpert,Enlarged Cardiomediastinum | Atelectasis | Pleural Effusion | Pleural Other,3
+CheXpert,Edema | Pneumothorax | Pleural Effusion | Fracture,3
+CheXpert,Edema | Consolidation | Pneumonia | Atelectasis,3
+CheXpert,Edema | Consolidation | Pleural Other,3
+CheXpert,Edema | Consolidation | Atelectasis | Pneumothorax | Pleural Effusion,3
+CheXpert,Edema | Consolidation | Atelectasis | Pleural Effusion | Fracture,3
+CheXpert,Consolidation | Pneumonia | Pneumothorax,3
+CheXpert,Consolidation | Pneumonia | Pleural Effusion | Fracture,3
+CheXpert,Consolidation | Pneumonia | Fracture,3
+CheXpert,Consolidation | Pleural Other | Fracture,3
+CheXpert,Consolidation | Atelectasis | Pleural Effusion | Pleural Other,3
+CheXpert,Cardiomegaly | Pneumothorax | Pleural Effusion | Fracture,3
+CheXpert,Cardiomegaly | Pleural Other | Fracture,3
+CheXpert,Cardiomegaly | Lung Opacity | Pneumothorax | Pleural Effusion | Fracture,3
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Pneumonia | Pleural Effusion,3
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Pneumonia,3
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Edema | Pneumonia | Pleural Effusion,3
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Pneumonia | Pleural Other,3
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Consolidation | Pneumothorax | Pleural Effusion,3
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Consolidation | Pneumonia,3
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Consolidation | Pleural Effusion | Pleural Other,3
+CheXpert,Cardiomegaly | Lung Opacity | Consolidation | Pneumothorax,3
+CheXpert,Cardiomegaly | Lung Opacity | Consolidation | Pneumonia | Pleural Effusion,3
+CheXpert,Cardiomegaly | Lung Opacity | Consolidation | Pleural Other,3
+CheXpert,Cardiomegaly | Lung Opacity | Consolidation | Atelectasis | Pleural Effusion | Fracture,3
+CheXpert,Cardiomegaly | Lung Opacity | Atelectasis | Pleural Effusion | Pleural Other,3
+CheXpert,Cardiomegaly | Lung Lesion | Pneumonia,3
+CheXpert,Cardiomegaly | Edema | Atelectasis | Fracture,3
+CheXpert,Cardiomegaly | Atelectasis | Pleural Other,3
+CheXpert,Cardiomegaly | Atelectasis | Pleural Effusion | Pleural Other | Fracture,3
+CheXpert,Uncertain: Pneumonia | Atelectasis | Pneumothorax,2
+CheXpert,Uncertain: Lung Opacity | Pleural Effusion | Fracture,2
+CheXpert,Uncertain: Lung Opacity | Edema | Consolidation | Atelectasis | Pleural Effusion,2
+CheXpert,Uncertain: Lung Opacity | Consolidation | Pneumothorax,2
+CheXpert,Uncertain: Lung Opacity | Consolidation | Pneumonia | Atelectasis,2
+CheXpert,Uncertain: Lung Opacity | Consolidation | Pneumonia,2
+CheXpert,Uncertain: Lung Opacity | Consolidation | Fracture,2
+CheXpert,Uncertain: Lung Opacity | Consolidation | Atelectasis | Pleural Effusion | Pleural Other,2
+CheXpert,Uncertain: Lung Lesion | Consolidation | Pneumothorax | Pleural Effusion,2
+CheXpert,Uncertain: Lung Lesion | Consolidation | Atelectasis,2
+CheXpert,Uncertain: Lung Lesion | Atelectasis | Pleural Effusion,2
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Pneumothorax,2
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Pneumonia | Atelectasis,2
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Lung Opacity | Pneumothorax | Pleural Effusion,2
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Lung Opacity | Edema | Pneumonia,2
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Lung Opacity | Edema,2
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Lung Opacity | Consolidation | Pneumothorax | Pleural Effusion,2
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Lung Opacity | Consolidation,2
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Lung Lesion | Pneumonia,2
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Edema | Consolidation | Pneumothorax | Pleural Effusion,2
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Edema | Consolidation | Atelectasis | Pleural Effusion,2
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Consolidation | Atelectasis | Pleural Effusion | Pleural Other,2
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Cardiomegaly | Pleural Effusion | Pleural Other,2
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Pleural Effusion,2
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Cardiomegaly | Consolidation | Pneumothorax | Pleural Effusion,2
+CheXpert,Uncertain: Edema | Pneumonia | Fracture,2
+CheXpert,Uncertain: Edema | Pneumonia | Atelectasis | Pleural Effusion,2
+CheXpert,Uncertain: Edema | Consolidation | Pneumonia | Atelectasis | Pleural Effusion,2
+CheXpert,Uncertain: Consolidation | Pleural Effusion | Pleural Other,2
+CheXpert,Uncertain: Consolidation | Atelectasis | Fracture,2
+CheXpert,Uncertain: Cardiomegaly | Lung Opacity | Edema | Pneumonia,2
+CheXpert,Uncertain: Cardiomegaly | Lung Opacity | Atelectasis | Pleural Effusion,2
+CheXpert,Uncertain: Cardiomegaly | Lung Lesion | Consolidation,2
+CheXpert,Uncertain: Cardiomegaly | Fracture,2
+CheXpert,Uncertain: Cardiomegaly | Edema | Pleural Effusion,2
+CheXpert,Uncertain: Cardiomegaly | Edema | Consolidation | Pneumothorax | Pleural Effusion,2
+CheXpert,Uncertain: Cardiomegaly | Edema | Atelectasis | Pleural Effusion,2
+CheXpert,Uncertain: Cardiomegaly | Consolidation | Atelectasis | Pleural Other,2
+CheXpert,Uncertain: Atelectasis | Pleural Other,2
+CheXpert,Pneumonia | Pneumothorax | Pleural Effusion,2
+CheXpert,Pneumonia | Atelectasis | Fracture,2
+CheXpert,Lung Opacity | Pneumonia | Pneumothorax | Fracture,2
+CheXpert,Lung Opacity | Pneumonia | Pleural Other | Fracture,2
+CheXpert,Lung Opacity | Pneumonia | Atelectasis | Pneumothorax,2
+CheXpert,Lung Opacity | Lung Lesion | Pneumothorax | Pleural Other,2
+CheXpert,Lung Opacity | Lung Lesion | Pneumonia | Pleural Other,2
+CheXpert,Lung Opacity | Lung Lesion | Pneumonia | Pleural Effusion | Pleural Other,2
+CheXpert,Lung Opacity | Lung Lesion | Pneumonia | Fracture,2
+CheXpert,Lung Opacity | Lung Lesion | Edema | Pneumonia | Atelectasis | Pleural Effusion,2
+CheXpert,Lung Opacity | Lung Lesion | Edema | Pleural Effusion | Pleural Other,2
+CheXpert,Lung Opacity | Lung Lesion | Edema | Consolidation | Atelectasis | Pleural Effusion,2
+CheXpert,Lung Opacity | Lung Lesion | Consolidation | Pneumothorax | Fracture,2
+CheXpert,Lung Opacity | Lung Lesion | Consolidation | Pneumonia | Atelectasis,2
+CheXpert,Lung Opacity | Lung Lesion | Consolidation | Fracture,2
+CheXpert,Lung Opacity | Lung Lesion | Consolidation | Atelectasis | Pneumothorax | Pleural Effusion,2
+CheXpert,Lung Opacity | Lung Lesion | Consolidation | Atelectasis | Pleural Effusion | Pleural Other,2
+CheXpert,Lung Opacity | Edema | Pneumonia | Pleural Effusion | Fracture,2
+CheXpert,Lung Opacity | Edema | Pneumonia | Atelectasis | Pleural Other,2
+CheXpert,Lung Opacity | Edema | Pneumonia | Atelectasis | Pleural Effusion | Fracture,2
+CheXpert,Lung Opacity | Edema | Consolidation | Pneumonia | Atelectasis | Pleural Effusion,2
+CheXpert,Lung Opacity | Edema | Consolidation | Pneumonia | Atelectasis,2
+CheXpert,Lung Opacity | Edema | Consolidation | Pleural Other,2
+CheXpert,Lung Opacity | Edema | Consolidation | Atelectasis | Pleural Effusion | Fracture,2
+CheXpert,Lung Opacity | Edema | Atelectasis | Pleural Other,2
+CheXpert,Lung Opacity | Consolidation | Pneumonia | Pleural Effusion | Fracture,2
+CheXpert,Lung Opacity | Consolidation | Pleural Other | Fracture,2
+CheXpert,Lung Opacity | Consolidation | Pleural Effusion | Pleural Other | Fracture,2
+CheXpert,Lung Lesion | Pneumothorax | Pleural Effusion | Pleural Other,2
+CheXpert,Lung Lesion | Pneumonia | Fracture,2
+CheXpert,Lung Lesion | Pneumonia | Atelectasis,2
+CheXpert,Lung Lesion | Pleural Other | Fracture,2
+CheXpert,Lung Lesion | Edema | Pneumothorax,2
+CheXpert,Lung Lesion | Edema | Consolidation | Pleural Other,2
+CheXpert,Lung Lesion | Consolidation | Pleural Effusion | Pleural Other,2
+CheXpert,Lung Lesion | Consolidation | Pleural Effusion | Fracture,2
+CheXpert,Lung Lesion | Atelectasis | Pleural Other,2
+CheXpert,Lung Lesion | Atelectasis | Fracture,2
+CheXpert,Enlarged Cardiomediastinum | Pneumothorax | Pleural Other,2
+CheXpert,Enlarged Cardiomediastinum | Pneumonia | Fracture,2
+CheXpert,Enlarged Cardiomediastinum | Pleural Effusion | Pleural Other | Fracture,2
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Pneumothorax | Pleural Effusion | Pleural Other,2
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Pneumonia | Pleural Other,2
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Pneumonia | Atelectasis | Pleural Effusion,2
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Pleural Effusion | Pleural Other | Fracture,2
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion | Pneumonia,2
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion | Pleural Other | Fracture,2
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion | Pleural Effusion | Pleural Other,2
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion | Consolidation | Atelectasis | Pleural Effusion,2
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion | Atelectasis | Pleural Other,2
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Edema | Pneumothorax,2
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Edema | Pneumonia | Pleural Effusion,2
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Edema | Pneumonia | Atelectasis | Pleural Effusion,2
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Edema | Consolidation | Atelectasis,2
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Edema | Atelectasis | Pleural Effusion | Fracture,2
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Consolidation | Pneumothorax | Pleural Effusion,2
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Consolidation | Pneumonia | Pleural Effusion,2
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Consolidation | Fracture,2
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Atelectasis | Pneumothorax | Pleural Effusion | Fracture,2
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Atelectasis | Pleural Effusion | Pleural Other,2
+CheXpert,Enlarged Cardiomediastinum | Lung Lesion | Consolidation | Atelectasis | Pleural Effusion,2
+CheXpert,Enlarged Cardiomediastinum | Edema | Pneumothorax | Fracture,2
+CheXpert,Enlarged Cardiomediastinum | Edema | Pneumonia | Pleural Effusion,2
+CheXpert,Enlarged Cardiomediastinum | Edema | Pneumonia,2
+CheXpert,Enlarged Cardiomediastinum | Edema | Pleural Effusion | Fracture,2
+CheXpert,Enlarged Cardiomediastinum | Edema | Consolidation | Pleural Effusion | Pleural Other,2
+CheXpert,Enlarged Cardiomediastinum | Edema | Atelectasis | Pneumothorax | Pleural Effusion,2
+CheXpert,Enlarged Cardiomediastinum | Consolidation | Pleural Other,2
+CheXpert,Enlarged Cardiomediastinum | Consolidation | Pleural Effusion | Fracture,2
+CheXpert,Enlarged Cardiomediastinum | Consolidation | Fracture,2
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Pleural Effusion | Fracture,2
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Lung Lesion | Atelectasis | Pleural Effusion,2
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Lung Lesion | Atelectasis,2
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Edema | Pleural Effusion | Fracture,2
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Edema | Fracture,2
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Consolidation | Pneumonia | Pleural Effusion,2
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Consolidation | Atelectasis,2
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Atelectasis | Pneumothorax,2
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Lesion | Pleural Effusion,2
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Lesion | Edema,2
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Edema | Pneumothorax,2
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Edema | Consolidation | Atelectasis,2
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Consolidation | Pleural Effusion | Fracture,2
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Consolidation | Atelectasis,2
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Atelectasis | Pneumothorax,2
+CheXpert,Enlarged Cardiomediastinum | Atelectasis | Pleural Other,2
+CheXpert,Edema | Consolidation | Atelectasis | Fracture,2
+CheXpert,Edema | Atelectasis | Pleural Effusion | Pleural Other | Fracture,2
+CheXpert,Consolidation | Pneumothorax | Pleural Effusion | Pleural Other,2
+CheXpert,Consolidation | Atelectasis | Pneumothorax | Fracture,2
+CheXpert,Consolidation | Atelectasis | Pleural Other | Fracture,2
+CheXpert,Consolidation | Atelectasis | Pleural Other,2
+CheXpert,Cardiomegaly | Pneumonia | Atelectasis,2
+CheXpert,Cardiomegaly | Lung Opacity | Pneumonia | Pleural Effusion | Fracture,2
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Pneumonia | Pleural Other,2
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Pleural Other,2
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Edema | Pneumonia,2
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Consolidation | Pneumonia,2
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Pneumothorax | Pleural Effusion | Pleural Other,2
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Consolidation | Fracture,2
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Atelectasis | Fracture,2
+CheXpert,Cardiomegaly | Lung Opacity | Consolidation | Pneumothorax | Pleural Effusion,2
+CheXpert,Cardiomegaly | Lung Opacity | Consolidation | Pneumonia | Atelectasis | Pleural Effusion,2
+CheXpert,Cardiomegaly | Lung Opacity | Consolidation | Pleural Effusion | Fracture,2
+CheXpert,Cardiomegaly | Lung Opacity | Consolidation | Fracture,2
+CheXpert,Cardiomegaly | Lung Opacity | Atelectasis | Pleural Effusion | Pleural Other | Fracture,2
+CheXpert,Cardiomegaly | Lung Lesion | Pleural Effusion | Fracture,2
+CheXpert,Cardiomegaly | Lung Lesion | Atelectasis | Pneumothorax,2
+CheXpert,Cardiomegaly | Edema | Pneumonia | Pleural Effusion,2
+CheXpert,Cardiomegaly | Edema | Pneumonia | Atelectasis,2
+CheXpert,Cardiomegaly | Edema | Consolidation | Pneumothorax | Pleural Effusion,2
+CheXpert,Cardiomegaly | Consolidation | Pleural Other,2
+CheXpert,Cardiomegaly | Consolidation | Pleural Effusion | Pleural Other,2
+CheXpert,Cardiomegaly | Consolidation | Pleural Effusion | Fracture,2
+CheXpert,Cardiomegaly | Consolidation | Atelectasis | Fracture,2
+CheXpert,Cardiomegaly | Atelectasis | Pneumothorax | Fracture,2
+CheXpert,Atelectasis | Pneumothorax | Pleural Other | Fracture,2
+CheXpert,Atelectasis | Pleural Effusion | Pleural Other | Fracture,2
+CheXpert,Uncertain: Pneumothorax | Pleural Other,1
+CheXpert,Uncertain: Pneumothorax | Pleural Effusion | Pleural Other,1
+CheXpert,Uncertain: Pneumonia | Pleural Other,1
+CheXpert,Uncertain: Pneumonia | Atelectasis | Pneumothorax | Pleural Effusion,1
+CheXpert,Uncertain: Pneumonia | Atelectasis | Pleural Effusion | Pleural Other,1
+CheXpert,Uncertain: Pleural Effusion | Fracture,1
+CheXpert,Uncertain: Lung Opacity | Pneumothorax | Fracture,1
+CheXpert,Uncertain: Lung Opacity | Pneumonia | Pneumothorax | Pleural Effusion,1
+CheXpert,Uncertain: Lung Opacity | Pneumonia | Pleural Effusion | Pleural Other,1
+CheXpert,Uncertain: Lung Opacity | Lung Lesion | Pneumonia | Atelectasis,1
+CheXpert,Uncertain: Lung Opacity | Lung Lesion | Pneumonia,1
+CheXpert,Uncertain: Lung Opacity | Lung Lesion | Pleural Effusion,1
+CheXpert,Uncertain: Lung Opacity | Lung Lesion | Consolidation | Atelectasis | Pneumothorax,1
+CheXpert,Uncertain: Lung Opacity | Lung Lesion | Consolidation | Atelectasis,1
+CheXpert,Uncertain: Lung Opacity | Lung Lesion | Consolidation,1
+CheXpert,Uncertain: Lung Opacity | Lung Lesion | Atelectasis | Pleural Other,1
+CheXpert,Uncertain: Lung Opacity | Fracture,1
+CheXpert,Uncertain: Lung Opacity | Edema | Pneumothorax | Pleural Effusion,1
+CheXpert,Uncertain: Lung Opacity | Edema | Pneumonia | Pneumothorax,1
+CheXpert,Uncertain: Lung Opacity | Edema | Pleural Effusion | Pleural Other,1
+CheXpert,Uncertain: Lung Opacity | Edema | Consolidation | Pneumonia,1
+CheXpert,Uncertain: Lung Opacity | Edema | Consolidation | Pleural Effusion,1
+CheXpert,Uncertain: Lung Opacity | Consolidation | Pneumothorax | Pleural Effusion | Pleural Other,1
+CheXpert,Uncertain: Lung Opacity | Consolidation | Pneumonia | Pneumothorax | Pleural Effusion,1
+CheXpert,Uncertain: Lung Opacity | Consolidation | Pneumonia | Pleural Effusion,1
+CheXpert,Uncertain: Lung Opacity | Consolidation | Pleural Effusion | Pleural Other,1
+CheXpert,Uncertain: Lung Opacity | Atelectasis | Pneumothorax | Pleural Effusion,1
+CheXpert,Uncertain: Lung Lesion | Pneumonia | Atelectasis,1
+CheXpert,Uncertain: Lung Lesion | Edema | Consolidation | Atelectasis,1
+CheXpert,Uncertain: Lung Lesion | Consolidation | Pneumonia | Pleural Effusion,1
+CheXpert,Uncertain: Lung Lesion | Consolidation | Pneumonia | Atelectasis,1
+CheXpert,Uncertain: Lung Lesion | Consolidation | Pleural Effusion | Pleural Other,1
+CheXpert,Uncertain: Lung Lesion | Consolidation | Atelectasis | Pleural Effusion,1
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Lung Opacity | Pneumothorax,1
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Lung Opacity | Pneumonia,1
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Lung Opacity | Edema | Pneumothorax | Pleural Effusion,1
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Lung Opacity | Edema | Consolidation | Pleural Effusion | Pleural Other,1
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Lung Opacity | Consolidation | Pleural Effusion | Pleural Other,1
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Lung Lesion | Pleural Effusion,1
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Lung Lesion | Consolidation | Pneumothorax | Pleural Effusion,1
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Lung Lesion | Consolidation | Pleural Effusion,1
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Edema | Pneumothorax | Pleural Effusion,1
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Edema | Pleural Effusion,1
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Edema | Consolidation | Pleural Effusion | Pleural Other,1
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Edema | Consolidation | Pleural Effusion,1
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Edema | Consolidation | Atelectasis | Pneumothorax | Pleural Effusion,1
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Edema | Consolidation,1
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Consolidation | Pneumonia,1
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Consolidation | Pleural Effusion | Pleural Other,1
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Consolidation | Atelectasis | Pneumothorax | Pleural Effusion,1
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Consolidation,1
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Atelectasis,1
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Cardiomegaly | Consolidation | Atelectasis,1
+CheXpert,Uncertain: Enlarged Cardiomediastinum | Cardiomegaly | Consolidation,1
+CheXpert,Uncertain: Edema | Pneumothorax | Pleural Effusion | Pleural Other,1
+CheXpert,Uncertain: Edema | Pneumonia | Pneumothorax,1
+CheXpert,Uncertain: Edema | Pleural Effusion | Fracture,1
+CheXpert,Uncertain: Edema | Fracture,1
+CheXpert,Uncertain: Edema | Consolidation | Pneumothorax,1
+CheXpert,Uncertain: Consolidation | Pneumonia | Atelectasis | Pleural Effusion | Pleural Other,1
+CheXpert,Uncertain: Consolidation | Pneumonia | Atelectasis | Pleural Effusion,1
+CheXpert,Uncertain: Consolidation | Atelectasis | Pneumothorax | Pleural Effusion,1
+CheXpert,Uncertain: Consolidation | Atelectasis | Pleural Other,1
+CheXpert,Uncertain: Cardiomegaly | Pneumonia,1
+CheXpert,Uncertain: Cardiomegaly | Pleural Other,1
+CheXpert,Uncertain: Cardiomegaly | Lung Opacity | Pneumothorax | Pleural Effusion,1
+CheXpert,Uncertain: Cardiomegaly | Lung Opacity | Pneumothorax,1
+CheXpert,Uncertain: Cardiomegaly | Lung Opacity | Pleural Other,1
+CheXpert,Uncertain: Cardiomegaly | Lung Opacity | Lung Lesion | Pleural Effusion,1
+CheXpert,Uncertain: Cardiomegaly | Lung Opacity | Lung Lesion | Consolidation | Atelectasis | Pleural Effusion,1
+CheXpert,Uncertain: Cardiomegaly | Lung Opacity | Consolidation | Pneumonia | Atelectasis,1
+CheXpert,Uncertain: Cardiomegaly | Lung Opacity | Consolidation | Pleural Effusion,1
+CheXpert,Uncertain: Cardiomegaly | Lung Opacity | Consolidation | Atelectasis | Pleural Effusion,1
+CheXpert,Uncertain: Cardiomegaly | Lung Opacity | Atelectasis | Pleural Effusion | Pleural Other,1
+CheXpert,Uncertain: Cardiomegaly | Edema | Pleural Effusion | Pleural Other,1
+CheXpert,Uncertain: Cardiomegaly | Edema | Consolidation | Pneumonia | Atelectasis,1
+CheXpert,Uncertain: Cardiomegaly | Edema | Consolidation,1
+CheXpert,Uncertain: Cardiomegaly | Edema | Atelectasis,1
+CheXpert,Uncertain: Cardiomegaly | Consolidation | Pneumothorax,1
+CheXpert,Uncertain: Cardiomegaly | Consolidation | Pneumonia,1
+CheXpert,Uncertain: Cardiomegaly | Consolidation | Atelectasis | Pleural Effusion | Pleural Other,1
+CheXpert,Uncertain: Cardiomegaly | Atelectasis | Pleural Other,1
+CheXpert,Uncertain: Atelectasis | Pneumothorax | Pleural Effusion | Pleural Other,1
+CheXpert,Uncertain: Atelectasis | Pleural Effusion | Pleural Other,1
+CheXpert,Uncertain: Atelectasis | Fracture,1
+CheXpert,Pneumothorax | Pleural Effusion | Pleural Other | Fracture,1
+CheXpert,Pneumonia | Pneumothorax | Fracture,1
+CheXpert,Pneumonia | Atelectasis | Pneumothorax | Pleural Effusion,1
+CheXpert,Lung Opacity | Pneumonia | Atelectasis | Fracture,1
+CheXpert,Lung Opacity | Lung Lesion | Pneumothorax | Pleural Effusion | Pleural Other,1
+CheXpert,Lung Opacity | Lung Lesion | Pneumonia | Pneumothorax | Pleural Other,1
+CheXpert,Lung Opacity | Lung Lesion | Pneumonia | Pneumothorax | Pleural Effusion,1
+CheXpert,Lung Opacity | Lung Lesion | Pneumonia | Atelectasis | Pleural Effusion | Fracture,1
+CheXpert,Lung Opacity | Lung Lesion | Pneumonia | Atelectasis | Fracture,1
+CheXpert,Lung Opacity | Lung Lesion | Pleural Effusion | Pleural Other | Fracture,1
+CheXpert,Lung Opacity | Lung Lesion | Edema | Pneumonia | Pneumothorax,1
+CheXpert,Lung Opacity | Lung Lesion | Edema | Pneumonia | Fracture,1
+CheXpert,Lung Opacity | Lung Lesion | Edema | Pneumonia | Atelectasis,1
+CheXpert,Lung Opacity | Lung Lesion | Edema | Pleural Other,1
+CheXpert,Lung Opacity | Lung Lesion | Edema | Consolidation | Pneumothorax | Pleural Effusion,1
+CheXpert,Lung Opacity | Lung Lesion | Edema | Consolidation | Fracture,1
+CheXpert,Lung Opacity | Lung Lesion | Edema | Atelectasis | Pneumothorax | Pleural Effusion,1
+CheXpert,Lung Opacity | Lung Lesion | Edema | Atelectasis | Pleural Other,1
+CheXpert,Lung Opacity | Lung Lesion | Edema | Atelectasis | Pleural Effusion | Pleural Other,1
+CheXpert,Lung Opacity | Lung Lesion | Consolidation | Pneumonia | Atelectasis | Pleural Effusion,1
+CheXpert,Lung Opacity | Lung Lesion | Consolidation | Pleural Effusion | Pleural Other | Fracture,1
+CheXpert,Lung Opacity | Lung Lesion | Consolidation | Atelectasis | Pneumothorax,1
+CheXpert,Lung Opacity | Lung Lesion | Consolidation | Atelectasis | Pleural Effusion | Fracture,1
+CheXpert,Lung Opacity | Lung Lesion | Atelectasis | Pneumothorax | Pleural Other,1
+CheXpert,Lung Opacity | Edema | Pneumothorax | Pleural Effusion | Pleural Other,1
+CheXpert,Lung Opacity | Edema | Pneumonia | Pneumothorax | Fracture,1
+CheXpert,Lung Opacity | Edema | Pneumonia | Pleural Effusion | Pleural Other,1
+CheXpert,Lung Opacity | Edema | Pneumonia | Atelectasis | Pneumothorax | Pleural Effusion,1
+CheXpert,Lung Opacity | Edema | Pneumonia | Atelectasis | Fracture,1
+CheXpert,Lung Opacity | Edema | Consolidation | Pneumonia | Pneumothorax | Pleural Effusion,1
+CheXpert,Lung Opacity | Edema | Consolidation | Pneumonia | Pleural Effusion | Fracture,1
+CheXpert,Lung Opacity | Edema | Consolidation | Pneumonia | Fracture,1
+CheXpert,Lung Opacity | Edema | Consolidation | Pneumonia | Atelectasis | Pneumothorax,1
+CheXpert,Lung Opacity | Edema | Consolidation | Pneumonia | Atelectasis | Pleural Effusion | Pleural Other,1
+CheXpert,Lung Opacity | Edema | Consolidation | Pleural Effusion | Pleural Other,1
+CheXpert,Lung Opacity | Edema | Consolidation | Atelectasis | Pneumothorax | Pleural Effusion,1
+CheXpert,Lung Opacity | Edema | Consolidation | Atelectasis | Pneumothorax,1
+CheXpert,Lung Opacity | Edema | Atelectasis | Pneumothorax | Pleural Other,1
+CheXpert,Lung Opacity | Edema | Atelectasis | Pneumothorax | Pleural Effusion | Fracture,1
+CheXpert,Lung Opacity | Consolidation | Pneumothorax | Pleural Effusion | Fracture,1
+CheXpert,Lung Opacity | Consolidation | Pneumonia | Pneumothorax | Pleural Effusion,1
+CheXpert,Lung Opacity | Consolidation | Pneumonia | Pleural Effusion | Pleural Other,1
+CheXpert,Lung Opacity | Consolidation | Pneumonia | Atelectasis | Pleural Effusion | Pleural Other,1
+CheXpert,Lung Opacity | Consolidation | Atelectasis | Pneumothorax | Fracture,1
+CheXpert,Lung Opacity | Atelectasis | Pneumothorax | Pleural Other | Fracture,1
+CheXpert,Lung Lesion | Pneumothorax | Fracture,1
+CheXpert,Lung Lesion | Pleural Effusion | Pleural Other | Fracture,1
+CheXpert,Lung Lesion | Edema | Pneumonia | Atelectasis,1
+CheXpert,Lung Lesion | Edema | Pleural Effusion | Pleural Other,1
+CheXpert,Lung Lesion | Edema | Pleural Effusion | Fracture,1
+CheXpert,Lung Lesion | Edema | Consolidation | Pneumothorax,1
+CheXpert,Lung Lesion | Edema | Consolidation | Pneumonia | Atelectasis | Pleural Effusion,1
+CheXpert,Lung Lesion | Edema | Atelectasis | Pneumothorax | Pleural Effusion,1
+CheXpert,Lung Lesion | Consolidation | Pneumonia | Pneumothorax,1
+CheXpert,Lung Lesion | Consolidation | Atelectasis | Pleural Other,1
+CheXpert,Lung Lesion | Consolidation | Atelectasis | Fracture,1
+CheXpert,Lung Lesion | Atelectasis | Pneumothorax | Fracture,1
+CheXpert,Lung Lesion | Atelectasis | Pleural Effusion | Pleural Other,1
+CheXpert,Enlarged Cardiomediastinum | Pneumonia | Pneumothorax,1
+CheXpert,Enlarged Cardiomediastinum | Pneumonia | Pleural Effusion,1
+CheXpert,Enlarged Cardiomediastinum | Pneumonia | Atelectasis,1
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Pneumonia | Fracture,1
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Pneumonia | Atelectasis | Pleural Effusion | Pleural Other,1
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion | Pneumothorax | Fracture,1
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion | Pneumonia | Pleural Effusion | Pleural Other,1
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion | Pneumonia | Atelectasis | Pleural Effusion,1
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion | Pleural Other,1
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion | Pleural Effusion | Fracture,1
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion | Edema | Pneumonia | Pleural Effusion,1
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion | Edema | Pleural Other,1
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion | Edema | Atelectasis | Pleural Effusion,1
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion | Edema | Atelectasis,1
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion | Consolidation | Pneumonia | Pleural Effusion,1
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion | Consolidation | Pleural Other,1
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion | Consolidation | Atelectasis,1
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Lung Lesion | Atelectasis | Pleural Effusion | Fracture,1
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Edema | Pneumonia | Pleural Effusion | Fracture,1
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Edema | Pleural Effusion | Pleural Other,1
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Edema | Consolidation | Pneumonia | Atelectasis | Pleural Effusion,1
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Edema | Consolidation | Pneumonia,1
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Edema | Consolidation,1
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Edema | Atelectasis | Pleural Other,1
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Edema | Atelectasis | Fracture,1
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Consolidation | Pneumonia,1
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Consolidation | Pleural Other,1
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Consolidation | Pleural Effusion | Pleural Other,1
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Consolidation | Atelectasis | Pneumothorax | Pleural Effusion,1
+CheXpert,Enlarged Cardiomediastinum | Lung Opacity | Consolidation | Atelectasis | Pneumothorax,1
+CheXpert,Enlarged Cardiomediastinum | Lung Lesion | Pneumonia,1
+CheXpert,Enlarged Cardiomediastinum | Lung Lesion | Pleural Other,1
+CheXpert,Enlarged Cardiomediastinum | Lung Lesion | Pleural Effusion | Pleural Other,1
+CheXpert,Enlarged Cardiomediastinum | Lung Lesion | Edema | Pneumothorax,1
+CheXpert,Enlarged Cardiomediastinum | Lung Lesion | Edema | Pneumonia | Atelectasis | Pleural Effusion,1
+CheXpert,Enlarged Cardiomediastinum | Lung Lesion | Edema | Fracture,1
+CheXpert,Enlarged Cardiomediastinum | Lung Lesion | Consolidation | Pneumonia | Pleural Effusion,1
+CheXpert,Enlarged Cardiomediastinum | Lung Lesion | Consolidation,1
+CheXpert,Enlarged Cardiomediastinum | Lung Lesion | Atelectasis | Pneumothorax,1
+CheXpert,Enlarged Cardiomediastinum | Edema | Pneumothorax | Pleural Effusion | Fracture,1
+CheXpert,Enlarged Cardiomediastinum | Edema | Pleural Other | Fracture,1
+CheXpert,Enlarged Cardiomediastinum | Edema | Pleural Other,1
+CheXpert,Enlarged Cardiomediastinum | Edema | Pleural Effusion | Pleural Other,1
+CheXpert,Enlarged Cardiomediastinum | Edema | Consolidation | Pneumothorax | Pleural Effusion,1
+CheXpert,Enlarged Cardiomediastinum | Edema | Consolidation | Pneumothorax,1
+CheXpert,Enlarged Cardiomediastinum | Edema | Consolidation | Pleural Other,1
+CheXpert,Enlarged Cardiomediastinum | Edema | Consolidation | Pleural Effusion | Fracture,1
+CheXpert,Enlarged Cardiomediastinum | Edema | Consolidation | Atelectasis,1
+CheXpert,Enlarged Cardiomediastinum | Edema | Atelectasis | Pleural Effusion | Fracture,1
+CheXpert,Enlarged Cardiomediastinum | Edema | Atelectasis | Fracture,1
+CheXpert,Enlarged Cardiomediastinum | Consolidation | Pneumothorax | Pleural Effusion | Fracture,1
+CheXpert,Enlarged Cardiomediastinum | Consolidation | Pneumonia | Atelectasis | Pleural Effusion,1
+CheXpert,Enlarged Cardiomediastinum | Consolidation | Atelectasis | Pneumothorax | Fracture,1
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Pneumothorax | Pleural Other,1
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Pneumothorax | Pleural Effusion | Fracture,1
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Pneumonia,1
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Pleural Other,1
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Pleural Effusion | Pleural Other,1
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Pneumothorax | Pleural Effusion | Fracture,1
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Pneumothorax | Fracture,1
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Lung Lesion | Pneumothorax | Pleural Effusion,1
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Lung Lesion | Pneumonia | Atelectasis | Pleural Effusion,1
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Lung Lesion | Edema | Pneumonia | Pleural Effusion,1
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Lung Lesion | Consolidation | Pleural Effusion,1
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Edema | Consolidation | Pneumonia | Atelectasis | Pleural Effusion,1
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Edema | Consolidation | Pneumonia | Atelectasis,1
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Edema | Consolidation | Atelectasis,1
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Atelectasis | Pneumothorax | Pleural Effusion | Fracture,1
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Opacity | Atelectasis | Pneumothorax | Pleural Effusion,1
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Lesion | Pneumothorax | Pleural Effusion,1
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Lesion | Pneumothorax,1
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Lesion | Consolidation | Pleural Effusion,1
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Lesion | Consolidation | Fracture,1
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Lung Lesion | Atelectasis | Fracture,1
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Edema | Pneumothorax | Fracture,1
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Edema | Pneumonia | Pleural Effusion | Fracture,1
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Edema | Consolidation | Atelectasis | Pleural Effusion,1
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Edema | Atelectasis | Pleural Other,1
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Consolidation | Pneumothorax,1
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Consolidation | Pneumonia,1
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Consolidation | Pleural Other | Fracture,1
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Consolidation | Pleural Effusion | Pleural Other,1
+CheXpert,Enlarged Cardiomediastinum | Cardiomegaly | Atelectasis | Pleural Effusion | Fracture,1
+CheXpert,Enlarged Cardiomediastinum | Atelectasis | Pleural Other | Fracture,1
+CheXpert,Edema | Pneumonia | Fracture,1
+CheXpert,Edema | Pneumonia | Atelectasis | Pleural Effusion | Fracture,1
+CheXpert,Edema | Pleural Other | Fracture,1
+CheXpert,Edema | Consolidation | Pneumonia | Pneumothorax,1
+CheXpert,Edema | Consolidation | Pneumonia | Pleural Effusion | Fracture,1
+CheXpert,Edema | Atelectasis | Pneumothorax | Pleural Other,1
+CheXpert,Edema | Atelectasis | Pneumothorax | Pleural Effusion | Fracture,1
+CheXpert,Edema | Atelectasis | Pneumothorax | Fracture,1
+CheXpert,Consolidation | Pneumonia | Pneumothorax | Pleural Effusion,1
+CheXpert,Consolidation | Pneumonia | Pneumothorax | Fracture,1
+CheXpert,Consolidation | Pneumonia | Atelectasis | Pneumothorax,1
+CheXpert,Consolidation | Pneumonia | Atelectasis | Fracture,1
+CheXpert,Consolidation | Pleural Effusion | Pleural Other | Fracture,1
+CheXpert,Consolidation | Atelectasis | Pneumothorax | Pleural Effusion | Fracture,1
+CheXpert,Cardiomegaly | Pneumonia | Pleural Other | Fracture,1
+CheXpert,Cardiomegaly | Pneumonia | Pleural Other,1
+CheXpert,Cardiomegaly | Pneumonia | Pleural Effusion | Fracture,1
+CheXpert,Cardiomegaly | Pneumonia | Fracture,1
+CheXpert,Cardiomegaly | Pneumonia | Atelectasis | Pleural Effusion,1
+CheXpert,Cardiomegaly | Pleural Effusion | Pleural Other | Fracture,1
+CheXpert,Cardiomegaly | Lung Opacity | Pneumothorax | Pleural Effusion | Pleural Other,1
+CheXpert,Cardiomegaly | Lung Opacity | Pneumonia | Pleural Other,1
+CheXpert,Cardiomegaly | Lung Opacity | Pneumonia | Pleural Effusion | Pleural Other,1
+CheXpert,Cardiomegaly | Lung Opacity | Pneumonia | Fracture,1
+CheXpert,Cardiomegaly | Lung Opacity | Pleural Other | Fracture,1
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Pneumonia | Fracture,1
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Pleural Other | Fracture,1
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Pleural Effusion | Pleural Other,1
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Edema | Pneumothorax,1
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Edema | Pleural Other,1
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Edema | Pleural Effusion | Fracture,1
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Edema | Fracture,1
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Edema | Consolidation | Atelectasis | Pneumothorax,1
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Edema | Consolidation,1
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Edema | Atelectasis,1
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Consolidation | Pneumothorax,1
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Consolidation | Pneumonia | Atelectasis | Pleural Effusion,1
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Consolidation,1
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Atelectasis | Pneumothorax | Pleural Effusion,1
+CheXpert,Cardiomegaly | Lung Opacity | Lung Lesion | Atelectasis | Pleural Other,1
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Pneumonia | Pneumothorax | Pleural Effusion,1
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Pneumonia | Pneumothorax,1
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Pneumonia | Atelectasis | Pleural Other,1
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Pneumonia | Atelectasis | Pleural Effusion | Fracture,1
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Consolidation | Pneumothorax,1
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Consolidation | Pneumonia | Atelectasis,1
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Consolidation | Atelectasis | Pneumothorax | Pleural Effusion,1
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Atelectasis | Pneumothorax | Pleural Effusion | Fracture,1
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Atelectasis | Pneumothorax | Fracture,1
+CheXpert,Cardiomegaly | Lung Opacity | Edema | Atelectasis | Pneumothorax,1
+CheXpert,Cardiomegaly | Lung Opacity | Consolidation | Pneumonia | Fracture,1
+CheXpert,Cardiomegaly | Lung Opacity | Consolidation | Pneumonia | Atelectasis,1
+CheXpert,Cardiomegaly | Lung Opacity | Consolidation | Pleural Effusion | Pleural Other,1
+CheXpert,Cardiomegaly | Lung Opacity | Consolidation | Atelectasis | Pneumothorax | Pleural Effusion,1
+CheXpert,Cardiomegaly | Lung Opacity | Consolidation | Atelectasis | Pneumothorax,1
+CheXpert,Cardiomegaly | Lung Opacity | Atelectasis | Pleural Other | Fracture,1
+CheXpert,Cardiomegaly | Lung Lesion | Pneumothorax | Pleural Effusion,1
+CheXpert,Cardiomegaly | Lung Lesion | Pneumothorax,1
+CheXpert,Cardiomegaly | Lung Lesion | Pneumonia | Atelectasis,1
+CheXpert,Cardiomegaly | Lung Lesion | Pleural Other,1
+CheXpert,Cardiomegaly | Lung Lesion | Pleural Effusion | Pleural Other,1
+CheXpert,Cardiomegaly | Lung Lesion | Edema | Pneumothorax | Pleural Effusion,1
+CheXpert,Cardiomegaly | Lung Lesion | Edema | Pleural Effusion | Pleural Other,1
+CheXpert,Cardiomegaly | Lung Lesion | Edema | Fracture,1
+CheXpert,Cardiomegaly | Lung Lesion | Edema | Consolidation | Pneumonia,1
+CheXpert,Cardiomegaly | Lung Lesion | Edema | Consolidation | Atelectasis | Pleural Effusion,1
+CheXpert,Cardiomegaly | Lung Lesion | Edema | Consolidation,1
+CheXpert,Cardiomegaly | Lung Lesion | Edema | Atelectasis | Pneumothorax,1
+CheXpert,Cardiomegaly | Lung Lesion | Edema | Atelectasis | Pleural Effusion,1
+CheXpert,Cardiomegaly | Lung Lesion | Edema | Atelectasis,1
+CheXpert,Cardiomegaly | Lung Lesion | Consolidation | Pneumonia | Pleural Effusion,1
+CheXpert,Cardiomegaly | Lung Lesion | Consolidation | Pleural Effusion | Fracture,1
+CheXpert,Cardiomegaly | Lung Lesion | Consolidation | Atelectasis,1
+CheXpert,Cardiomegaly | Edema | Pneumonia | Atelectasis | Pleural Effusion,1
+CheXpert,Cardiomegaly | Edema | Pleural Effusion | Pleural Other | Fracture,1
+CheXpert,Cardiomegaly | Edema | Consolidation | Pneumothorax,1
+CheXpert,Cardiomegaly | Edema | Consolidation | Fracture,1
+CheXpert,Cardiomegaly | Edema | Consolidation | Atelectasis | Pneumothorax,1
+CheXpert,Cardiomegaly | Edema | Atelectasis | Pleural Other,1
+CheXpert,Cardiomegaly | Edema | Atelectasis | Pleural Effusion | Pleural Other,1
+CheXpert,Cardiomegaly | Consolidation | Pneumonia | Pleural Effusion,1
+CheXpert,Cardiomegaly | Consolidation | Pneumonia | Atelectasis,1
+CheXpert,Cardiomegaly | Consolidation | Atelectasis | Pneumothorax | Pleural Effusion,1
+CheXpert,Cardiomegaly | Consolidation | Atelectasis | Pneumothorax,1
+CheXpert,Cardiomegaly | Consolidation | Atelectasis | Pleural Effusion | Pleural Other | Fracture,1
+CheXpert,Cardiomegaly | Consolidation | Atelectasis | Pleural Effusion | Pleural Other,1
+CheXpert,Cardiomegaly | Atelectasis | Pleural Effusion | Pleural Other,1
+NIH,No Finding,60361
+NIH,Lung Opacity,9547
+NIH,Atelectasis,4215
+NIH,Pleural Effusion,3955
+NIH,Nodule,2705
+NIH,Pneumothorax,2194
+NIH,Mass,2139
+NIH,Pleural Effusion | Lung Opacity,1603
+NIH,Atelectasis | Lung Opacity,1350
+NIH,Consolidation,1310
+NIH,Atelectasis | Pleural Effusion,1165
+NIH,Pleural Thickening,1126
+NIH,Cardiomegaly,1093
+NIH,Emphysema,892
+NIH,Lung Opacity | Nodule,829
+NIH,Atelectasis | Pleural Effusion | Lung Opacity,737
+NIH,Fibrosis,727
+NIH,Edema,628
+NIH,Cardiomegaly | Pleural Effusion,484
+NIH,Consolidation | Lung Opacity,441
+NIH,Lung Opacity | Mass,420
+NIH,Pleural Effusion | Pneumothorax,403
+NIH,Pleural Effusion | Mass,402
+NIH,Atelectasis | Consolidation,398
+NIH,Mass | Nodule,394
+NIH,Edema | Lung Opacity,392
+NIH,Lung Opacity | Pneumothorax,345
+NIH,Emphysema | Pneumothorax,337
+NIH,Consolidation | Pleural Effusion,337
+NIH,Pneumonia,322
+NIH,Pleural Effusion | Pleural Thickening,251
+NIH,Pleural Effusion | Nodule,249
+NIH,Atelectasis | Pneumothorax,240
+NIH,Lung Opacity | Pleural Thickening,210
+NIH,Cardiomegaly | Lung Opacity,200
+NIH,Atelectasis | Consolidation | Pleural Effusion,200
+NIH,Lung Opacity | Pneumonia,199
+NIH,Atelectasis | Nodule,199
+NIH,Edema | Pleural Effusion,189
+NIH,Fibrosis | Lung Opacity,185
+NIH,Mass | Pneumothorax,178
+NIH,Atelectasis | Mass,175
+NIH,Consolidation | Mass,151
+NIH,Nodule | Pleural Thickening,140
+NIH,Edema | Lung Opacity | Pneumonia,137
+NIH,Consolidation | Pleural Effusion | Lung Opacity,134
+NIH,Mass | Pleural Thickening,132
+NIH,Nodule | Pneumothorax,130
+NIH,Consolidation | Nodule,128
+NIH,Edema | Pleural Effusion | Lung Opacity,127
+NIH,Emphysema | Lung Opacity,126
+NIH,Cardiomegaly | Pleural Effusion | Lung Opacity,120
+NIH,Atelectasis | Pleural Thickening,117
+NIH,Atelectasis | Emphysema,117
+NIH,Hernia,110
+NIH,Atelectasis | Pneumonia,108
+NIH,Pleural Effusion | Lung Opacity | Nodule,106
+NIH,Atelectasis | Fibrosis,104
+NIH,Atelectasis | Consolidation | Lung Opacity,104
+NIH,Pleural Effusion | Lung Opacity | Mass,99
+NIH,Atelectasis | Pleural Effusion | Pneumothorax,99
+NIH,Pleural Effusion | Emphysema,96
+NIH,Pleural Effusion | Lung Opacity | Pneumothorax,88
+NIH,Atelectasis | Cardiomegaly,88
+NIH,Edema | Pneumonia,83
+NIH,Atelectasis | Consolidation | Pleural Effusion | Lung Opacity,81
+NIH,Pleural Thickening | Pneumothorax,79
+NIH,Emphysema | Lung Opacity | Pneumothorax,72
+NIH,Atelectasis | Pleural Effusion | Mass,72
+NIH,Pleural Effusion | Lung Opacity | Pleural Thickening,71
+NIH,Atelectasis | Lung Opacity | Pneumothorax,71
+NIH,Fibrosis | Pleural Thickening,70
+NIH,Atelectasis | Cardiomegaly | Pleural Effusion,68
+NIH,Lung Opacity | Mass | Nodule,67
+NIH,Atelectasis | Lung Opacity | Mass,67
+NIH,Fibrosis | Nodule,66
+NIH,Emphysema | Mass,66
+NIH,Pleural Effusion | Mass | Nodule,65
+NIH,Consolidation | Pleural Effusion | Mass,65
+NIH,Pleural Effusion | Fibrosis,59
+NIH,Atelectasis | Lung Opacity | Nodule,57
+NIH,Pleural Effusion | Pneumonia,54
+NIH,Atelectasis | Emphysema | Pneumothorax,54
+NIH,Atelectasis | Cardiomegaly | Pleural Effusion | Lung Opacity,54
+NIH,Consolidation | Pneumothorax,49
+NIH,Consolidation | Edema,49
+NIH,Atelectasis | Edema,48
+NIH,Pleural Effusion | Emphysema | Pneumothorax,47
+NIH,Consolidation | Lung Opacity | Nodule,47
+NIH,Atelectasis | Pleural Effusion | Pleural Thickening,47
+NIH,Emphysema | Pleural Thickening,46
+NIH,Consolidation | Pleural Thickening,46
+NIH,Atelectasis | Lung Opacity | Pleural Thickening,45
+NIH,Atelectasis | Pleural Effusion | Lung Opacity | Pneumothorax,44
+NIH,Atelectasis | Pleural Effusion | Nodule,43
+NIH,Pleural Effusion | Lung Opacity | Pneumonia,42
+NIH,Consolidation | Lung Opacity | Mass,42
+NIH,Atelectasis | Pleural Effusion | Lung Opacity | Pleural Thickening,41
+NIH,Cardiomegaly | Consolidation,40
+NIH,Atelectasis | Emphysema | Lung Opacity,39
+NIH,Pleural Effusion | Mass | Pleural Thickening,38
+NIH,Atelectasis | Pleural Effusion | Lung Opacity | Mass,38
+NIH,Atelectasis | Consolidation | Pleural Effusion | Mass,37
+NIH,Consolidation | Pneumonia,36
+NIH,Cardiomegaly | Edema,35
+NIH,Atelectasis | Edema | Lung Opacity,35
+NIH,Pleural Effusion | Pleural Thickening | Pneumothorax,34
+NIH,Fibrosis | Mass,34
+NIH,Cardiomegaly | Pleural Effusion | Pleural Thickening,34
+NIH,Atelectasis | Lung Opacity | Pneumonia,34
+NIH,Atelectasis | Consolidation | Mass,34
+NIH,Pleural Effusion | Nodule | Pleural Thickening,31
+NIH,Lung Opacity | Nodule | Pneumothorax,31
+NIH,Edema | Lung Opacity | Nodule,31
+NIH,Atelectasis | Cardiomegaly | Lung Opacity,31
+NIH,Lung Opacity | Nodule | Pleural Thickening,29
+NIH,Emphysema | Nodule,29
+NIH,Mass | Nodule | Pleural Thickening,28
+NIH,Emphysema | Mass | Pneumothorax,28
+NIH,Edema | Nodule,28
+NIH,Consolidation | Pleural Effusion | Nodule,28
+NIH,Atelectasis | Emphysema | Lung Opacity | Pneumothorax,27
+NIH,Atelectasis | Pleural Effusion | Emphysema,26
+NIH,Lung Opacity | Mass | Pleural Thickening,25
+NIH,Consolidation | Edema | Lung Opacity,25
+NIH,Pleural Effusion | Emphysema | Lung Opacity,24
+NIH,Consolidation | Mass | Nodule,24
+NIH,Consolidation | Fibrosis,24
+NIH,Atelectasis | Edema | Pleural Effusion | Lung Opacity,24
+NIH,Pleural Effusion | Mass | Pneumothorax,23
+NIH,Fibrosis | Pneumothorax,23
+NIH,Edema | Lung Opacity | Mass,23
+NIH,Atelectasis | Pleural Effusion | Pneumonia,23
+NIH,Atelectasis | Consolidation | Pneumothorax,23
+NIH,Pleural Effusion | Lung Opacity | Mass | Nodule,22
+NIH,Lung Opacity | Pleural Thickening | Pneumothorax,22
+NIH,Consolidation | Pleural Effusion | Pneumothorax,22
+NIH,Cardiomegaly | Nodule,22
+NIH,Cardiomegaly | Consolidation | Pleural Effusion,22
+NIH,Atelectasis | Edema | Pleural Effusion,22
+NIH,Edema | Pleural Effusion | Lung Opacity | Pneumonia,21
+NIH,Atelectasis | Pleural Effusion | Lung Opacity | Nodule,21
+NIH,Atelectasis | Mass | Nodule,21
+NIH,Atelectasis | Hernia,21
+NIH,Atelectasis | Fibrosis | Lung Opacity,21
+NIH,Emphysema | Nodule | Pneumothorax,20
+NIH,Consolidation | Lung Opacity | Pneumothorax,20
+NIH,Consolidation | Emphysema,20
+NIH,Nodule | Pneumonia,19
+NIH,Edema | Pleural Effusion | Pneumonia,19
+NIH,Consolidation | Lung Opacity | Pleural Thickening,19
+NIH,Cardiomegaly | Emphysema,19
+NIH,Mass | Nodule | Pneumothorax,18
+NIH,Edema | Mass,18
+NIH,Cardiomegaly | Mass,18
+NIH,Cardiomegaly | Edema | Pleural Effusion,18
+NIH,Atelectasis | Pleural Thickening | Pneumothorax,18
+NIH,Atelectasis | Pleural Effusion | Lung Opacity | Pneumonia,18
+NIH,Atelectasis | Pleural Effusion | Emphysema | Lung Opacity,18
+NIH,Pleural Effusion | Lung Opacity | Nodule | Pleural Thickening,17
+NIH,Pleural Effusion | Lung Opacity | Mass | Pleural Thickening,16
+NIH,Pleural Effusion | Fibrosis | Lung Opacity,16
+NIH,Fibrosis | Nodule | Pleural Thickening,16
+NIH,Fibrosis | Lung Opacity | Pleural Thickening,16
+NIH,Fibrosis | Lung Opacity | Nodule,16
+NIH,Emphysema | Lung Opacity | Mass,16
+NIH,Atelectasis | Mass | Pneumothorax,16
+NIH,Atelectasis | Consolidation | Pleural Thickening,16
+NIH,Atelectasis | Consolidation | Pleural Effusion | Mass | Nodule,16
+NIH,Atelectasis | Consolidation | Nodule,16
+NIH,Pleural Effusion | Nodule | Pneumothorax,15
+NIH,Mass | Pleural Thickening | Pneumothorax,15
+NIH,Lung Opacity | Mass | Pneumothorax,15
+NIH,Hernia | Mass,15
+NIH,Hernia | Lung Opacity,15
+NIH,Edema | Pleural Thickening,15
+NIH,Edema | Pleural Effusion | Mass,15
+NIH,Consolidation | Pleural Effusion | Lung Opacity | Nodule,15
+NIH,Consolidation | Pleural Effusion | Lung Opacity | Mass,15
+NIH,Cardiomegaly | Pleural Effusion | Nodule,15
+NIH,Atelectasis | Pleural Effusion | Mass | Nodule,15
+NIH,Atelectasis | Pleural Effusion | Fibrosis,15
+NIH,Atelectasis | Pleural Effusion | Emphysema | Pneumothorax,15
+NIH,Atelectasis | Emphysema | Mass,15
+NIH,Atelectasis | Consolidation | Pneumonia,15
+NIH,Cardiomegaly | Pleural Thickening,14
+NIH,Cardiomegaly | Pleural Effusion | Mass,14
+NIH,Pleural Effusion | Emphysema | Pleural Thickening,13
+NIH,Emphysema | Pleural Thickening | Pneumothorax,13
+NIH,Emphysema | Fibrosis,13
+NIH,Edema | Emphysema,13
+NIH,Consolidation | Lung Opacity | Pneumonia,13
+NIH,Consolidation | Lung Opacity | Mass | Nodule,13
+NIH,Atelectasis | Consolidation | Pleural Effusion | Lung Opacity | Mass | Nodule,13
+NIH,Pleural Effusion | Emphysema | Lung Opacity | Pneumothorax,12
+NIH,Cardiomegaly | Consolidation | Lung Opacity,12
+NIH,Atelectasis | Nodule | Pleural Thickening,12
+NIH,Atelectasis | Cardiomegaly | Consolidation | Pleural Effusion | Lung Opacity,12
+NIH,Pleural Thickening | Pneumonia,11
+NIH,Mass | Pneumonia,11
+NIH,Lung Opacity | Nodule | Pneumonia,11
+NIH,Fibrosis | Mass | Nodule,11
+NIH,Consolidation | Pleural Effusion | Pleural Thickening,11
+NIH,Consolidation | Pleural Effusion | Mass | Nodule,11
+NIH,Consolidation | Edema | Pleural Effusion,11
+NIH,Atelectasis | Consolidation | Pleural Effusion | Mass | Pleural Thickening,11
+NIH,Pleural Effusion | Lung Opacity | Nodule | Pneumothorax,10
+NIH,Pleural Effusion | Fibrosis | Pneumothorax,10
+NIH,Pleural Effusion | Emphysema | Mass,10
+NIH,Edema | Pleural Effusion | Nodule,10
+NIH,Edema | Pleural Effusion | Lung Opacity | Pleural Thickening,10
+NIH,Consolidation | Pleural Effusion | Lung Opacity | Pleural Thickening,10
+NIH,Consolidation | Mass | Pleural Thickening,10
+NIH,Consolidation | Emphysema | Pneumothorax,10
+NIH,Cardiomegaly | Pleural Effusion | Lung Opacity | Nodule,10
+NIH,Cardiomegaly | Pleural Effusion | Fibrosis,10
+NIH,Cardiomegaly | Edema | Pleural Effusion | Lung Opacity,10
+NIH,Cardiomegaly | Edema | Lung Opacity,10
+NIH,Atelectasis | Lung Opacity | Mass | Pleural Thickening,10
+NIH,Atelectasis | Consolidation | Lung Opacity | Mass,10
+NIH,Atelectasis | Consolidation | Emphysema,10
+NIH,Atelectasis | Cardiomegaly | Consolidation,10
+NIH,Pleural Effusion | Mass | Nodule | Pneumothorax,9
+NIH,Pleural Effusion | Lung Opacity | Mass | Pneumothorax,9
+NIH,Fibrosis | Lung Opacity | Pneumothorax,9
+NIH,Edema | Pleural Effusion | Lung Opacity | Nodule,9
+NIH,Consolidation | Fibrosis | Lung Opacity,9
+NIH,Cardiomegaly | Pneumothorax,9
+NIH,Cardiomegaly | Pleural Effusion | Emphysema,9
+NIH,Atelectasis | Pleural Effusion | Lung Opacity | Mass | Nodule,9
+NIH,Atelectasis | Nodule | Pneumothorax,9
+NIH,Atelectasis | Consolidation | Pleural Effusion | Pleural Thickening,9
+NIH,Atelectasis | Consolidation | Pleural Effusion | Nodule,9
+NIH,Atelectasis | Consolidation | Edema | Pleural Effusion,9
+NIH,Atelectasis | Cardiomegaly | Consolidation | Pleural Effusion,9
+NIH,Pleural Effusion | Mass | Nodule | Pleural Thickening,8
+NIH,Pleural Effusion | Lung Opacity | Mass | Nodule | Pleural Thickening,8
+NIH,Pleural Effusion | Fibrosis | Pleural Thickening,8
+NIH,Pleural Effusion | Fibrosis | Mass,8
+NIH,Lung Opacity | Mass | Pneumonia,8
+NIH,Lung Opacity | Mass | Nodule | Pneumothorax,8
+NIH,Lung Opacity | Mass | Nodule | Pleural Thickening,8
+NIH,Emphysema | Lung Opacity | Nodule,8
+NIH,Edema | Mass | Nodule,8
+NIH,Consolidation | Pleural Effusion | Pneumonia,8
+NIH,Cardiomegaly | Pneumonia,8
+NIH,Cardiomegaly | Consolidation | Pleural Effusion | Lung Opacity,8
+NIH,Atelectasis | Lung Opacity | Mass | Nodule,8
+NIH,Atelectasis | Fibrosis | Pleural Thickening,8
+NIH,Atelectasis | Fibrosis | Nodule,8
+NIH,Atelectasis | Consolidation | Emphysema | Pneumothorax,8
+NIH,Fibrosis | Pleural Thickening | Pneumothorax,7
+NIH,Emphysema | Lung Opacity | Pleural Thickening,7
+NIH,Consolidation | Pleural Effusion | Lung Opacity | Mass | Nodule,7
+NIH,Consolidation | Mass | Pneumothorax,7
+NIH,Consolidation | Fibrosis | Pleural Thickening,7
+NIH,Cardiomegaly | Pleural Effusion | Pneumonia,7
+NIH,Cardiomegaly | Lung Opacity | Nodule,7
+NIH,Cardiomegaly | Fibrosis,7
+NIH,Atelectasis | Mass | Pleural Thickening,7
+NIH,Atelectasis | Lung Opacity | Nodule | Pneumothorax,7
+NIH,Atelectasis | Fibrosis | Lung Opacity | Mass,7
+NIH,Atelectasis | Consolidation | Pleural Effusion | Pneumothorax,7
+NIH,Atelectasis | Consolidation | Pleural Effusion | Lung Opacity | Mass | Pleural Thickening,7
+NIH,Nodule | Pleural Thickening | Pneumothorax,6
+NIH,Hernia | Nodule,6
+NIH,Emphysema | Lung Opacity | Pleural Thickening | Pneumothorax,6
+NIH,Emphysema | Lung Opacity | Mass | Pneumothorax,6
+NIH,Edema | Pneumothorax,6
+NIH,Edema | Lung Opacity | Pleural Thickening | Pneumonia,6
+NIH,Edema | Lung Opacity | Mass | Pneumonia,6
+NIH,Consolidation | Nodule | Pneumothorax,6
+NIH,Consolidation | Nodule | Pleural Thickening,6
+NIH,Consolidation | Mass | Nodule | Pleural Thickening,6
+NIH,Consolidation | Lung Opacity | Mass | Pleural Thickening,6
+NIH,Consolidation | Fibrosis | Nodule,6
+NIH,Cardiomegaly | Lung Opacity | Pleural Thickening,6
+NIH,Cardiomegaly | Fibrosis | Lung Opacity,6
+NIH,Atelectasis | Pleural Effusion | Nodule | Pneumothorax,6
+NIH,Atelectasis | Pleural Effusion | Lung Opacity | Mass | Pneumothorax,6
+NIH,Atelectasis | Lung Opacity | Pleural Thickening | Pneumothorax,6
+NIH,Atelectasis | Edema | Lung Opacity | Pneumonia,6
+NIH,Atelectasis | Consolidation | Pleural Effusion | Lung Opacity | Pleural Thickening,6
+NIH,Atelectasis | Consolidation | Edema,6
+NIH,Atelectasis | Cardiomegaly | Pleural Effusion | Lung Opacity | Pleural Thickening,6
+NIH,Atelectasis | Cardiomegaly | Pleural Effusion | Lung Opacity | Nodule,6
+NIH,Atelectasis | Cardiomegaly | Fibrosis,6
+NIH,Pleural Effusion | Mass | Pleural Thickening | Pneumothorax,5
+NIH,Pleural Effusion | Hernia,5
+NIH,Pleural Effusion | Emphysema | Nodule,5
+NIH,Pleural Effusion | Emphysema | Lung Opacity | Pleural Thickening,5
+NIH,Mass | Nodule | Pneumonia,5
+NIH,Lung Opacity | Pneumonia | Pneumothorax,5
+NIH,Fibrosis | Pneumonia,5
+NIH,Fibrosis | Lung Opacity | Mass,5
+NIH,Emphysema | Pneumonia,5
+NIH,Emphysema | Mass | Pleural Thickening,5
+NIH,Emphysema | Mass | Nodule,5
+NIH,Consolidation | Pleural Effusion | Lung Opacity | Pneumothorax,5
+NIH,Consolidation | Pleural Effusion | Lung Opacity | Pneumonia,5
+NIH,Consolidation | Emphysema | Lung Opacity,5
+NIH,Consolidation | Edema | Pleural Effusion | Lung Opacity,5
+NIH,Cardiomegaly | Pleural Effusion | Lung Opacity | Pleural Thickening,5
+NIH,Cardiomegaly | Pleural Effusion | Emphysema | Pneumothorax,5
+NIH,Atelectasis | Pleural Effusion | Pleural Thickening | Pneumothorax,5
+NIH,Atelectasis | Pleural Effusion | Nodule | Pleural Thickening,5
+NIH,Atelectasis | Pleural Effusion | Mass | Pleural Thickening,5
+NIH,Atelectasis | Nodule | Pneumonia,5
+NIH,Atelectasis | Lung Opacity | Mass | Pneumothorax,5
+NIH,Atelectasis | Hernia | Pneumothorax,5
+NIH,Atelectasis | Consolidation | Pleural Effusion | Lung Opacity | Pneumothorax,5
+NIH,Atelectasis | Consolidation | Pleural Effusion | Lung Opacity | Mass,5
+NIH,Atelectasis | Consolidation | Pleural Effusion | Emphysema,5
+NIH,Pleural Effusion | Lung Opacity | Pleural Thickening | Pneumonia,4
+NIH,Pleural Effusion | Lung Opacity | Nodule | Pleural Thickening | Pneumothorax,4
+NIH,Lung Opacity | Pleural Thickening | Pneumonia,4
+NIH,Emphysema | Lung Opacity | Nodule | Pneumothorax,4
+NIH,Emphysema | Fibrosis | Pneumothorax,4
+NIH,Edema | Pleural Effusion | Lung Opacity | Mass,4
+NIH,Edema | Mass | Pneumonia,4
+NIH,Edema | Lung Opacity | Pneumonia | Pneumothorax,4
+NIH,Edema | Emphysema | Lung Opacity | Pneumonia,4
+NIH,Consolidation | Pleural Effusion | Mass | Pneumothorax,4
+NIH,Consolidation | Pleural Effusion | Mass | Nodule | Pleural Thickening,4
+NIH,Consolidation | Fibrosis | Mass | Pleural Thickening,4
+NIH,Consolidation | Emphysema | Mass,4
+NIH,Consolidation | Edema | Pleural Effusion | Mass,4
+NIH,Consolidation | Edema | Pleural Effusion | Lung Opacity | Mass,4
+NIH,Cardiomegaly | Pleural Effusion | Lung Opacity | Pneumothorax,4
+NIH,Cardiomegaly | Pleural Effusion | Lung Opacity | Mass,4
+NIH,Cardiomegaly | Lung Opacity | Pneumothorax,4
+NIH,Cardiomegaly | Edema | Lung Opacity | Nodule,4
+NIH,Atelectasis | Pleural Effusion | Mass | Pneumothorax,4
+NIH,Atelectasis | Pleural Effusion | Lung Opacity | Nodule | Pneumothorax,4
+NIH,Atelectasis | Pleural Effusion | Lung Opacity | Mass | Pleural Thickening,4
+NIH,Atelectasis | Pleural Effusion | Hernia,4
+NIH,Atelectasis | Pleural Effusion | Emphysema | Pleural Thickening,4
+NIH,Atelectasis | Lung Opacity | Nodule | Pleural Thickening,4
+NIH,Atelectasis | Emphysema | Pleural Thickening,4
+NIH,Atelectasis | Emphysema | Mass | Pneumothorax,4
+NIH,Atelectasis | Emphysema | Lung Opacity | Pleural Thickening | Pneumothorax,4
+NIH,Atelectasis | Emphysema | Lung Opacity | Nodule | Pneumothorax,4
+NIH,Atelectasis | Consolidation | Pleural Effusion | Fibrosis,4
+NIH,Atelectasis | Consolidation | Pleural Effusion | Emphysema | Lung Opacity | Mass,4
+NIH,Atelectasis | Consolidation | Lung Opacity | Pneumonia,4
+NIH,Atelectasis | Consolidation | Lung Opacity | Nodule,4
+NIH,Atelectasis | Consolidation | Emphysema | Lung Opacity,4
+NIH,Atelectasis | Consolidation | Edema | Pleural Effusion | Lung Opacity,4
+NIH,Atelectasis | Consolidation | Edema | Lung Opacity | Pneumonia,4
+NIH,Atelectasis | Cardiomegaly | Pleural Effusion | Pleural Thickening,4
+NIH,Atelectasis | Cardiomegaly | Pleural Effusion | Nodule,4
+NIH,Atelectasis | Cardiomegaly | Pleural Effusion | Mass,4
+NIH,Atelectasis | Cardiomegaly | Consolidation | Lung Opacity,4
+NIH,Pneumonia | Pneumothorax,3
+NIH,Pleural Effusion | Pneumonia | Pneumothorax,3
+NIH,Pleural Effusion | Nodule | Pleural Thickening | Pneumothorax,3
+NIH,Pleural Effusion | Mass | Pneumonia,3
+NIH,Pleural Effusion | Lung Opacity | Pleural Thickening | Pneumothorax,3
+NIH,Pleural Effusion | Lung Opacity | Nodule | Pneumonia,3
+NIH,Pleural Effusion | Fibrosis | Nodule | Pleural Thickening,3
+NIH,Pleural Effusion | Emphysema | Pleural Thickening | Pneumothorax,3
+NIH,Mass | Atelectasis,3
+NIH,Fibrosis | Mass | Pleural Thickening,3
+NIH,Fibrosis | Lung Opacity | Pleural Thickening | Pneumothorax,3
+NIH,Fibrosis | Lung Opacity | Mass | Pleural Thickening,3
+NIH,Fibrosis | Lung Opacity | Mass | Nodule,3
+NIH,Emphysema | Nodule | Pleural Thickening,3
+NIH,Edema | Nodule | Pneumonia,3
+NIH,Consolidation | Pleural Effusion | Mass | Pleural Thickening,3
+NIH,Consolidation | Pleural Effusion | Emphysema | Nodule | Pneumothorax,3
+NIH,Consolidation | Lung Opacity | Mass | Pneumothorax,3
+NIH,Consolidation | Fibrosis | Lung Opacity | Nodule,3
+NIH,Consolidation | Emphysema | Pleural Thickening,3
+NIH,Consolidation | Edema | Lung Opacity | Pneumonia,3
+NIH,Cardiomegaly | Pleural Effusion | Pneumothorax,3
+NIH,Cardiomegaly | Pleural Effusion | Mass | Nodule,3
+NIH,Cardiomegaly | Pleural Effusion | Fibrosis | Lung Opacity,3
+NIH,Cardiomegaly | Pleural Effusion | Emphysema | Mass,3
+NIH,Cardiomegaly | Mass | Pleural Thickening,3
+NIH,Cardiomegaly | Edema | Pleural Effusion | Lung Opacity | Pneumonia,3
+NIH,Cardiomegaly | Edema | Mass,3
+NIH,Cardiomegaly | Edema | Lung Opacity | Pneumonia,3
+NIH,Cardiomegaly | Consolidation | Pneumonia,3
+NIH,Cardiomegaly | Consolidation | Pleural Effusion | Mass | Nodule,3
+NIH,Cardiomegaly | Consolidation | Edema | Pleural Effusion,3
+NIH,Cardiomegaly | Consolidation | Edema,3
+NIH,Atelectasis | Pleural Effusion | Pneumonia | Pneumothorax,3
+NIH,Atelectasis | Pleural Effusion | Lung Opacity | Pleural Thickening | Pneumothorax,3
+NIH,Atelectasis | Pleural Effusion | Fibrosis | Lung Opacity,3
+NIH,Atelectasis | Pleural Effusion | Emphysema | Mass | Pleural Thickening,3
+NIH,Atelectasis | Mass | Nodule | Pleural Thickening,3
+NIH,Atelectasis | Fibrosis | Mass,3
+NIH,Atelectasis | Emphysema | Lung Opacity | Mass | Pneumothorax,3
+NIH,Atelectasis | Edema | Pleural Effusion | Lung Opacity | Pneumonia,3
+NIH,Atelectasis | Edema | Nodule,3
+NIH,Atelectasis | Edema | Lung Opacity | Nodule,3
+NIH,Atelectasis | Edema | Lung Opacity | Mass,3
+NIH,Atelectasis | Consolidation | Pleural Effusion | Pneumonia,3
+NIH,Atelectasis | Consolidation | Pleural Effusion | Emphysema | Lung Opacity,3
+NIH,Atelectasis | Consolidation | Nodule | Pleural Thickening,3
+NIH,Atelectasis | Consolidation | Lung Opacity | Pneumothorax,3
+NIH,Atelectasis | Consolidation | Lung Opacity | Mass | Pleural Thickening,3
+NIH,Atelectasis | Consolidation | Fibrosis,3
+NIH,Atelectasis | Cardiomegaly | Pneumonia,3
+NIH,Atelectasis | Cardiomegaly | Pleural Thickening,3
+NIH,Atelectasis | Cardiomegaly | Pleural Effusion | Nodule | Pleural Thickening,3
+NIH,Atelectasis | Cardiomegaly | Pleural Effusion | Lung Opacity | Mass,3
+NIH,Atelectasis | Cardiomegaly | Edema | Pleural Effusion,3
+NIH,Atelectasis | Cardiomegaly | Edema,3
+NIH,Atelectasis | Cardiomegaly | Consolidation | Pleural Effusion | Mass,3
+NIH,Pneumothorax | Pneumonia,2
+NIH,Pneumothorax | Lung Opacity,2
+NIH,Pleural Effusion | Lung Opacity | Pneumonia | Pneumothorax,2
+NIH,Pleural Effusion | Lung Opacity | Mass | Pneumonia,2
+NIH,Pleural Effusion | Lung Opacity | Mass | Pleural Thickening | Pneumonia,2
+NIH,Pleural Effusion | Lung Opacity | Atelectasis,2
+NIH,Pleural Effusion | Hernia | Lung Opacity,2
+NIH,Pleural Effusion | Fibrosis | Pneumonia,2
+NIH,Pleural Effusion | Fibrosis | Lung Opacity | Nodule,2
+NIH,Pleural Effusion | Emphysema | Nodule | Pneumothorax,2
+NIH,Pleural Effusion | Emphysema | Mass | Pneumothorax,2
+NIH,Pleural Effusion | Emphysema | Lung Opacity | Pleural Thickening | Pneumothorax,2
+NIH,Pleural Effusion | Atelectasis,2
+NIH,Nodule | Pleural Thickening | Mass,2
+NIH,Nodule | Mass,2
+NIH,Nodule | Atelectasis,2
+NIH,Lung Opacity | Mass | Pleural Thickening | Pneumothorax,2
+NIH,Lung Opacity | Mass | Nodule | Pleural Thickening | Pneumothorax,2
+NIH,Hernia | Pneumothorax,2
+NIH,Hernia | Pleural Thickening,2
+NIH,Hernia | Lung Opacity | Mass,2
+NIH,Fibrosis | Nodule | Pneumothorax,2
+NIH,Fibrosis | Mass | Pneumothorax,2
+NIH,Fibrosis | Mass | Nodule | Pleural Thickening,2
+NIH,Fibrosis | Hernia,2
+NIH,Emphysema | Pneumothorax | Mass,2
+NIH,Edema | Pleural Thickening | Pneumonia,2
+NIH,Edema | Pleural Effusion | Pneumothorax,2
+NIH,Edema | Pleural Effusion | Nodule | Pneumonia,2
+NIH,Edema | Pleural Effusion | Mass | Nodule,2
+NIH,Edema | Pleural Effusion | Lung Opacity | Pleural Thickening | Pneumonia,2
+NIH,Edema | Pleural Effusion | Fibrosis | Lung Opacity | Mass,2
+NIH,Edema | Pleural Effusion | Emphysema,2
+NIH,Edema | Lung Opacity | Pleural Thickening,2
+NIH,Edema | Fibrosis,2
+NIH,Edema | Emphysema | Pneumothorax,2
+NIH,Consolidation | Pleural Effusion | Mass | Pneumonia,2
+NIH,Consolidation | Lung Opacity | Pleural Thickening | Pneumothorax,2
+NIH,Consolidation | Lung Opacity | Pleural Thickening | Pneumonia,2
+NIH,Consolidation | Lung Opacity | Nodule | Pleural Thickening,2
+NIH,Consolidation | Lung Opacity | Mass | Pleural Thickening | Pneumothorax,2
+NIH,Consolidation | Hernia,2
+NIH,Consolidation | Fibrosis | Pneumothorax,2
+NIH,Consolidation | Fibrosis | Mass,2
+NIH,Consolidation | Emphysema | Lung Opacity | Pneumothorax,2
+NIH,Consolidation | Edema | Lung Opacity | Nodule,2
+NIH,Consolidation | Edema | Lung Opacity | Mass,2
+NIH,Cardiomegaly | Pleural Effusion | Nodule | Pleural Thickening,2
+NIH,Cardiomegaly | Pleural Effusion | Mass | Pneumothorax,2
+NIH,Cardiomegaly | Pleural Effusion | Mass | Pleural Thickening,2
+NIH,Cardiomegaly | Pleural Effusion | Hernia,2
+NIH,Cardiomegaly | Pleural Effusion | Fibrosis | Pleural Thickening | Pneumothorax,2
+NIH,Cardiomegaly | Pleural Effusion | Fibrosis | Nodule,2
+NIH,Cardiomegaly | Pleural Effusion | Fibrosis | Lung Opacity | Pleural Thickening,2
+NIH,Cardiomegaly | Pleural Effusion | Emphysema | Lung Opacity | Pneumothorax,2
+NIH,Cardiomegaly | Lung Opacity | Pneumonia,2
+NIH,Cardiomegaly | Lung Opacity | Mass,2
+NIH,Cardiomegaly | Hernia,2
+NIH,Cardiomegaly | Fibrosis | Nodule,2
+NIH,Cardiomegaly | Emphysema | Pneumothorax,2
+NIH,Cardiomegaly | Edema | Pleural Effusion | Mass | Nodule,2
+NIH,Cardiomegaly | Edema | Pleural Effusion | Lung Opacity | Nodule,2
+NIH,Cardiomegaly | Consolidation | Pleural Thickening,2
+NIH,Cardiomegaly | Consolidation | Pleural Effusion | Mass,2
+NIH,Atelectasis | Pleural Effusion | Lung Opacity | Nodule | Pleural Thickening,2
+NIH,Atelectasis | Pleural Effusion | Lung Opacity | Mass | Nodule | Pleural Thickening | Pneumothorax,2
+NIH,Atelectasis | Pleural Effusion | Lung Opacity | Mass | Nodule | Pleural Thickening,2
+NIH,Atelectasis | Pleural Effusion | Fibrosis | Pleural Thickening,2
+NIH,Atelectasis | Pleural Effusion | Fibrosis | Lung Opacity | Mass,2
+NIH,Atelectasis | Pleural Effusion | Emphysema | Mass,2
+NIH,Atelectasis | Pleural Effusion | Emphysema | Lung Opacity | Pneumothorax,2
+NIH,Atelectasis | Nodule | Mass,2
+NIH,Atelectasis | Mass | Pneumonia,2
+NIH,Atelectasis | Mass | Pleural Thickening | Pneumothorax,2
+NIH,Atelectasis | Lung Opacity | Pleural Thickening | Pneumonia,2
+NIH,Atelectasis | Hernia | Nodule,2
+NIH,Atelectasis | Hernia | Lung Opacity,2
+NIH,Atelectasis | Fibrosis | Pneumothorax,2
+NIH,Atelectasis | Emphysema | Pneumonia,2
+NIH,Atelectasis | Emphysema | Pleural Thickening | Pneumothorax,2
+NIH,Atelectasis | Emphysema | Nodule | Pneumothorax,2
+NIH,Atelectasis | Emphysema | Nodule | Pleural Thickening,2
+NIH,Atelectasis | Emphysema | Nodule,2
+NIH,Atelectasis | Emphysema | Lung Opacity | Pneumonia,2
+NIH,Atelectasis | Emphysema | Lung Opacity | Pleural Thickening,2
+NIH,Atelectasis | Emphysema | Lung Opacity | Mass,2
+NIH,Atelectasis | Edema | Pleural Effusion | Pneumonia | Pneumothorax,2
+NIH,Atelectasis | Edema | Pleural Effusion | Nodule,2
+NIH,Atelectasis | Edema | Pleural Effusion | Lung Opacity | Mass,2
+NIH,Atelectasis | Edema | Lung Opacity | Pleural Thickening,2
+NIH,Atelectasis | Consolidation | Pleural Effusion | Lung Opacity | Nodule,2
+NIH,Atelectasis | Consolidation | Pleural Effusion | Emphysema | Mass,2
+NIH,Atelectasis | Consolidation | Mass | Pneumothorax,2
+NIH,Atelectasis | Consolidation | Mass | Nodule,2
+NIH,Atelectasis | Consolidation | Lung Opacity | Mass | Pneumonia,2
+NIH,Atelectasis | Consolidation | Lung Opacity | Mass | Nodule,2
+NIH,Atelectasis | Consolidation | Fibrosis | Nodule,2
+NIH,Atelectasis | Consolidation | Edema | Pneumonia,2
+NIH,Atelectasis | Cardiomegaly | Pleural Effusion | Pneumothorax,2
+NIH,Atelectasis | Cardiomegaly | Pleural Effusion | Pneumonia,2
+NIH,Atelectasis | Cardiomegaly | Consolidation | Pleural Effusion | Lung Opacity | Mass | Pleural Thickening,2
+NIH,Atelectasis | Cardiomegaly | Consolidation | Edema | Pleural Effusion | Pleural Thickening,2
+NIH,Atelectasis | Cardiomegaly | Consolidation | Edema | Pleural Effusion | Lung Opacity,2
+NIH,Pneumothorax | Mass,1
+NIH,Pneumothorax | Atelectasis,1
+NIH,Pleural Thickening | Nodule,1
+NIH,Pleural Effusion | Pneumothorax | Pneumonia,1
+NIH,Pleural Effusion | Pneumothorax | Mass,1
+NIH,Pleural Effusion | Pleural Thickening | Pneumonia,1
+NIH,Pleural Effusion | Nodule | Pneumothorax | Mass,1
+NIH,Pleural Effusion | Nodule | Pneumonia,1
+NIH,Pleural Effusion | Nodule | Pleural Thickening | Mass,1
+NIH,Pleural Effusion | Mass | Pneumonia | Pneumothorax,1
+NIH,Pleural Effusion | Mass | Nodule | Pneumonia,1
+NIH,Pleural Effusion | Mass | Nodule | Pleural Thickening | Pneumothorax,1
+NIH,Pleural Effusion | Lung Opacity | Nodule | Mass | Pneumothorax,1
+NIH,Pleural Effusion | Lung Opacity | Mass | Pleural Thickening | Pneumothorax,1
+NIH,Pleural Effusion | Lung Opacity | Mass | Nodule | Pneumonia,1
+NIH,Pleural Effusion | Hernia | Pneumonia,1
+NIH,Pleural Effusion | Hernia | Pleural Thickening,1
+NIH,Pleural Effusion | Hernia | Mass | Pleural Thickening,1
+NIH,Pleural Effusion | Hernia | Mass,1
+NIH,Pleural Effusion | Fibrosis | Pleural Thickening | Pneumothorax,1
+NIH,Pleural Effusion | Fibrosis | Nodule,1
+NIH,Pleural Effusion | Fibrosis | Mass | Pleural Thickening,1
+NIH,Pleural Effusion | Fibrosis | Mass | Nodule | Pleural Thickening,1
+NIH,Pleural Effusion | Fibrosis | Mass | Nodule,1
+NIH,Pleural Effusion | Fibrosis | Mass | Cardiomegaly,1
+NIH,Pleural Effusion | Fibrosis | Lung Opacity | Pleural Thickening | Pneumonia,1
+NIH,Pleural Effusion | Fibrosis | Lung Opacity | Pleural Thickening,1
+NIH,Pleural Effusion | Fibrosis | Lung Opacity | Nodule | Pleural Thickening | Pneumothorax,1
+NIH,Pleural Effusion | Fibrosis | Lung Opacity | Mass,1
+NIH,Pleural Effusion | Emphysema | Nodule | Pleural Thickening,1
+NIH,Pleural Effusion | Emphysema | Mass | Pleural Thickening,1
+NIH,Pleural Effusion | Emphysema | Mass | Nodule,1
+NIH,Pleural Effusion | Emphysema | Lung Opacity | Pneumonia,1
+NIH,Pleural Effusion | Emphysema | Lung Opacity | Nodule | Pneumothorax,1
+NIH,Pleural Effusion | Emphysema | Lung Opacity | Nodule | Pleural Thickening,1
+NIH,Pleural Effusion | Emphysema | Lung Opacity | Nodule,1
+NIH,Pleural Effusion | Emphysema | Lung Opacity | Mass | Nodule,1
+NIH,Pleural Effusion | Emphysema | Lung Opacity | Mass,1
+NIH,Pleural Effusion | Emphysema | Fibrosis | Nodule | Pneumothorax,1
+NIH,Pleural Effusion | Emphysema | Fibrosis | Mass | Pneumothorax,1
+NIH,Pleural Effusion | Emphysema | Fibrosis | Mass | Nodule,1
+NIH,Nodule | Pneumonia | Mass,1
+NIH,Nodule | Pleural Thickening | Pneumonia,1
+NIH,Nodule | Pleural Effusion,1
+NIH,Mass | Nodule | Pneumonia | Pneumothorax,1
+NIH,Mass | Nodule | Atelectasis,1
+NIH,Mass | Lung Opacity | Pneumonia,1
+NIH,Lung Opacity | Pneumothorax | Pneumonia,1
+NIH,Lung Opacity | Pneumothorax | Atelectasis,1
+NIH,Lung Opacity | Pleural Effusion,1
+NIH,Lung Opacity | Nodule | Pleural Thickening | Pneumothorax,1
+NIH,Lung Opacity | Mass | Pleural Thickening | Pneumonia,1
+NIH,Lung Opacity | Mass | Nodule | Pneumonia,1
+NIH,Lung Opacity | Mass | Nodule | Pleural Thickening | Pleural Effusion | Pneumonia,1
+NIH,Lung Opacity | Cardiomegaly,1
+NIH,Hernia | Lung Opacity | Pneumothorax,1
+NIH,Hernia | Lung Opacity | Pneumonia,1
+NIH,Hernia | Lung Opacity | Pleural Thickening,1
+NIH,Hernia | Lung Opacity | Nodule,1
+NIH,Fibrosis | Lung Opacity | Pneumonia,1
+NIH,Fibrosis | Lung Opacity | Nodule | Pneumonia,1
+NIH,Fibrosis | Lung Opacity | Nodule | Pleural Thickening,1
+NIH,Fibrosis | Hernia | Mass,1
+NIH,Fibrosis | Hernia | Lung Opacity,1
+NIH,Emphysema | Pneumothorax | Pneumonia,1
+NIH,Emphysema | Pneumonia | Pneumothorax,1
+NIH,Emphysema | Nodule | Pleural Thickening | Pneumothorax,1
+NIH,Emphysema | Mass | Pneumonia | Pneumothorax,1
+NIH,Emphysema | Mass | Nodule | Pneumothorax,1
+NIH,Emphysema | Mass | Nodule | Pleural Thickening | Pneumothorax,1
+NIH,Emphysema | Mass | Nodule | Pleural Thickening,1
+NIH,Emphysema | Lung Opacity | Pneumonia,1
+NIH,Emphysema | Lung Opacity | Pleural Thickening | Pneumonia,1
+NIH,Emphysema | Lung Opacity | Nodule | Pleural Thickening | Pneumothorax,1
+NIH,Emphysema | Lung Opacity | Mass | Pleural Thickening,1
+NIH,Emphysema | Lung Opacity | Mass | Nodule | Pleural Thickening,1
+NIH,Emphysema | Lung Opacity | Atelectasis,1
+NIH,Emphysema | Hernia | Pleural Thickening,1
+NIH,Emphysema | Hernia,1
+NIH,Emphysema | Fibrosis | Mass | Pleural Thickening | Pneumothorax,1
+NIH,Emphysema | Fibrosis | Mass,1
+NIH,Emphysema | Fibrosis | Lung Opacity | Pneumothorax,1
+NIH,Emphysema | Fibrosis | Lung Opacity,1
+NIH,Emphysema | Fibrosis | Hernia | Mass,1
+NIH,Emphysema | Fibrosis | Hernia | Lung Opacity | Pleural Thickening,1
+NIH,Edema | Pneumonia | Pneumothorax,1
+NIH,Edema | Pneumonia | Lung Opacity,1
+NIH,Edema | Pleural Effusion | Pleural Thickening | Pneumonia | Pneumothorax,1
+NIH,Edema | Pleural Effusion | Pleural Thickening | Pneumonia,1
+NIH,Edema | Pleural Effusion | Pleural Thickening,1
+NIH,Edema | Pleural Effusion | Nodule | Mass,1
+NIH,Edema | Pleural Effusion | Mass | Pneumothorax,1
+NIH,Edema | Pleural Effusion | Lung Opacity | Pneumothorax,1
+NIH,Edema | Pleural Effusion | Lung Opacity | Mass | Pneumonia,1
+NIH,Edema | Pleural Effusion | Hernia | Lung Opacity,1
+NIH,Edema | Pleural Effusion | Emphysema | Lung Opacity | Mass,1
+NIH,Edema | Pleural Effusion | Emphysema | Lung Opacity,1
+NIH,Edema | Nodule | Pneumothorax,1
+NIH,Edema | Mass | Pleural Thickening,1
+NIH,Edema | Lung Opacity | Pneumothorax,1
+NIH,Edema | Lung Opacity | Pleural Thickening | Pneumonia | Pneumothorax,1
+NIH,Edema | Lung Opacity | Nodule | Pneumonia,1
+NIH,Edema | Lung Opacity | Nodule | Pleural Thickening,1
+NIH,Edema | Lung Opacity | Mass | Pneumothorax,1
+NIH,Edema | Lung Opacity | Mass | Pneumonia | Pneumothorax,1
+NIH,Edema | Lung Opacity | Mass | Nodule | Pneumonia,1
+NIH,Edema | Lung Opacity | Mass | Nodule | Pleural Thickening,1
+NIH,Edema | Lung Opacity | Mass | Nodule,1
+NIH,Edema | Fibrosis | Lung Opacity | Mass | Nodule,1
+NIH,Edema | Fibrosis | Lung Opacity | Mass,1
+NIH,Edema | Fibrosis | Lung Opacity,1
+NIH,Edema | Emphysema | Mass | Pneumothorax,1
+NIH,Edema | Emphysema | Lung Opacity | Pneumothorax,1
+NIH,Edema | Emphysema | Lung Opacity | Mass | Pneumonia,1
+NIH,Consolidation | Pneumonia | Pneumothorax,1
+NIH,Consolidation | Pneumonia | Mass,1
+NIH,Consolidation | Pleural Thickening | Pneumothorax,1
+NIH,Consolidation | Pleural Thickening | Lung Opacity,1
+NIH,Consolidation | Pleural Effusion | Pleural Thickening | Pneumothorax,1
+NIH,Consolidation | Pleural Effusion | Mass | Nodule | Pneumothorax,1
+NIH,Consolidation | Pleural Effusion | Mass | Nodule | Pleural Thickening | Atelectasis,1
+NIH,Consolidation | Pleural Effusion | Lung Opacity | Pleural Thickening | Pneumothorax,1
+NIH,Consolidation | Pleural Effusion | Lung Opacity | Mass | Pneumothorax,1
+NIH,Consolidation | Pleural Effusion | Lung Opacity | Mass | Pleural Thickening,1
+NIH,Consolidation | Pleural Effusion | Lung Opacity | Mass | Nodule | Pleural Thickening | Pneumothorax,1
+NIH,Consolidation | Pleural Effusion | Lung Opacity | Mass | Nodule | Pleural Thickening | Pneumonia,1
+NIH,Consolidation | Pleural Effusion | Fibrosis | Mass | Nodule | Pleural Thickening,1
+NIH,Consolidation | Pleural Effusion | Fibrosis | Mass,1
+NIH,Consolidation | Pleural Effusion | Emphysema | Pneumothorax,1
+NIH,Consolidation | Pleural Effusion | Emphysema | Mass,1
+NIH,Consolidation | Pleural Effusion | Emphysema | Lung Opacity,1
+NIH,Consolidation | Pleural Effusion | Emphysema,1
+NIH,Consolidation | Nodule | Pneumonia,1
+NIH,Consolidation | Mass | Pneumonia | Pneumothorax,1
+NIH,Consolidation | Mass | Pleural Thickening | Pneumothorax,1
+NIH,Consolidation | Mass | Nodule | Pneumothorax,1
+NIH,Consolidation | Mass | Nodule | Pneumonia,1
+NIH,Consolidation | Lung Opacity | Nodule | Pneumothorax,1
+NIH,Consolidation | Lung Opacity | Nodule | Pneumonia,1
+NIH,Consolidation | Lung Opacity | Mass | Nodule | Pleural Thickening,1
+NIH,Consolidation | Hernia | Mass,1
+NIH,Consolidation | Hernia | Lung Opacity | Pneumonia,1
+NIH,Consolidation | Fibrosis | Nodule | Pneumonia,1
+NIH,Consolidation | Fibrosis | Lung Opacity | Pleural Thickening | Mass,1
+NIH,Consolidation | Emphysema | Pneumonia,1
+NIH,Consolidation | Emphysema | Mass | Pneumothorax,1
+NIH,Consolidation | Emphysema | Lung Opacity | Nodule | Pleural Thickening | Pneumothorax,1
+NIH,Consolidation | Emphysema | Lung Opacity | Nodule | Pleural Thickening,1
+NIH,Consolidation | Emphysema | Lung Opacity | Nodule,1
+NIH,Consolidation | Emphysema | Lung Opacity | Mass | Nodule,1
+NIH,Consolidation | Edema | Pneumothorax,1
+NIH,Consolidation | Edema | Pleural Thickening,1
+NIH,Consolidation | Edema | Pleural Effusion | Pneumothorax,1
+NIH,Consolidation | Edema | Pleural Effusion | Pneumonia,1
+NIH,Consolidation | Edema | Pleural Effusion | Mass | Nodule,1
+NIH,Consolidation | Edema | Nodule,1
+NIH,Consolidation | Edema | Lung Opacity | Pleural Thickening | Pneumonia,1
+NIH,Cardiomegaly | Pleural Effusion | Pleural Thickening | Pneumothorax,1
+NIH,Cardiomegaly | Pleural Effusion | Nodule | Lung Opacity,1
+NIH,Cardiomegaly | Pleural Effusion | Lung Opacity | Pneumonia,1
+NIH,Cardiomegaly | Pleural Effusion | Lung Opacity | Mass | Pneumonia,1
+NIH,Cardiomegaly | Pleural Effusion | Lung Opacity | Mass | Nodule | Pleural Thickening,1
+NIH,Cardiomegaly | Pleural Effusion | Fibrosis | Mass,1
+NIH,Cardiomegaly | Pleural Effusion | Emphysema | Lung Opacity,1
+NIH,Cardiomegaly | Pleural Effusion | Emphysema | Fibrosis,1
+NIH,Cardiomegaly | Nodule | Pneumonia,1
+NIH,Cardiomegaly | Mass | Nodule,1
+NIH,Cardiomegaly | Lung Opacity | Nodule | Pneumothorax,1
+NIH,Cardiomegaly | Lung Opacity | Nodule | Pneumonia,1
+NIH,Cardiomegaly | Lung Opacity | Nodule | Mass,1
+NIH,Cardiomegaly | Lung Opacity | Mass | Nodule,1
+NIH,Cardiomegaly | Hernia | Mass,1
+NIH,Cardiomegaly | Hernia | Lung Opacity,1
+NIH,Cardiomegaly | Fibrosis | Pneumothorax,1
+NIH,Cardiomegaly | Edema | Pleural Thickening,1
+NIH,Cardiomegaly | Edema | Pleural Effusion | Pneumonia,1
+NIH,Cardiomegaly | Edema | Pleural Effusion | Pleural Thickening,1
+NIH,Cardiomegaly | Edema | Pleural Effusion | Nodule,1
+NIH,Cardiomegaly | Edema | Pleural Effusion | Lung Opacity | Mass | Pleural Thickening | Pneumonia,1
+NIH,Cardiomegaly | Edema | Pleural Effusion | Fibrosis | Lung Opacity,1
+NIH,Cardiomegaly | Edema | Pleural Effusion | Fibrosis | Hernia,1
+NIH,Cardiomegaly | Edema | Nodule,1
+NIH,Cardiomegaly | Consolidation | Pleural Effusion | Pneumonia,1
+NIH,Cardiomegaly | Consolidation | Pleural Effusion | Pleural Thickening,1
+NIH,Cardiomegaly | Consolidation | Pleural Effusion | Mass | Pneumothorax,1
+NIH,Cardiomegaly | Consolidation | Pleural Effusion | Mass | Nodule | Pleural Thickening,1
+NIH,Cardiomegaly | Consolidation | Pleural Effusion | Lung Opacity | Pleural Thickening,1
+NIH,Cardiomegaly | Consolidation | Pleural Effusion | Lung Opacity | Nodule,1
+NIH,Cardiomegaly | Consolidation | Pleural Effusion | Lung Opacity | Mass | Pleural Thickening,1
+NIH,Cardiomegaly | Consolidation | Pleural Effusion | Lung Opacity | Mass | Nodule,1
+NIH,Cardiomegaly | Consolidation | Pleural Effusion | Lung Opacity | Mass,1
+NIH,Cardiomegaly | Consolidation | Nodule,1
+NIH,Cardiomegaly | Consolidation | Mass,1
+NIH,Cardiomegaly | Consolidation | Emphysema | Pneumothorax,1
+NIH,Cardiomegaly | Consolidation | Edema | Pleural Effusion | Pleural Thickening,1
+NIH,Cardiomegaly | Consolidation | Edema | Pleural Effusion | Mass | Nodule | Pleural Thickening,1
+NIH,Cardiomegaly | Consolidation | Edema | Pleural Effusion | Lung Opacity,1
+NIH,Cardiomegaly | Consolidation | Edema | Lung Opacity,1
+NIH,Atelectasis | Pleural Effusion | Lung Opacity | Pneumothorax | Cardiomegaly,1
+NIH,Atelectasis | Pleural Effusion | Lung Opacity | Pneumonia | Pneumothorax,1
+NIH,Atelectasis | Pleural Effusion | Hernia | Lung Opacity,1
+NIH,Atelectasis | Pleural Effusion | Fibrosis | Pneumothorax,1
+NIH,Atelectasis | Pleural Effusion | Fibrosis | Lung Opacity | Nodule,1
+NIH,Atelectasis | Pleural Effusion | Emphysema | Pleural Thickening | Pneumothorax,1
+NIH,Atelectasis | Pleural Effusion | Emphysema | Mass | Pneumothorax,1
+NIH,Atelectasis | Pleural Effusion | Emphysema | Lung Opacity | Pleural Thickening | Pneumothorax,1
+NIH,Atelectasis | Pleural Effusion | Emphysema | Lung Opacity | Pleural Thickening,1
+NIH,Atelectasis | Nodule | Pleural Thickening | Pneumothorax,1
+NIH,Atelectasis | Mass | Nodule | Pneumothorax,1
+NIH,Atelectasis | Mass | Nodule | Pneumonia,1
+NIH,Atelectasis | Lung Opacity | Mass | Pneumonia,1
+NIH,Atelectasis | Hernia | Pleural Thickening,1
+NIH,Atelectasis | Hernia | Mass,1
+NIH,Atelectasis | Hernia | Lung Opacity | Mass | Nodule | Pneumothorax,1
+NIH,Atelectasis | Fibrosis | Lung Opacity | Pleural Thickening,1
+NIH,Atelectasis | Fibrosis | Lung Opacity | Nodule | Pneumothorax,1
+NIH,Atelectasis | Fibrosis | Lung Opacity | Nodule,1
+NIH,Atelectasis | Fibrosis | Lung Opacity | Mass | Nodule,1
+NIH,Atelectasis | Fibrosis | Hernia,1
+NIH,Atelectasis | Emphysema | Pneumonia | Pneumothorax,1
+NIH,Atelectasis | Emphysema | Mass | Pleural Thickening | Pneumothorax,1
+NIH,Atelectasis | Emphysema | Lung Opacity | Pneumothorax | Pneumonia,1
+NIH,Atelectasis | Emphysema | Lung Opacity | Mass | Pleural Thickening | Pneumothorax,1
+NIH,Atelectasis | Emphysema | Fibrosis | Pleural Thickening,1
+NIH,Atelectasis | Emphysema | Fibrosis | Nodule | Pleural Thickening | Pneumothorax,1
+NIH,Atelectasis | Emphysema | Fibrosis | Nodule,1
+NIH,Atelectasis | Emphysema | Fibrosis | Mass | Pneumothorax,1
+NIH,Atelectasis | Emphysema | Fibrosis | Mass,1
+NIH,Atelectasis | Emphysema | Fibrosis | Lung Opacity | Nodule | Pneumothorax,1
+NIH,Atelectasis | Emphysema | Fibrosis | Lung Opacity,1
+NIH,Atelectasis | Emphysema | Fibrosis,1
+NIH,Atelectasis | Edema | Pneumonia,1
+NIH,Atelectasis | Edema | Pleural Thickening,1
+NIH,Atelectasis | Edema | Pleural Effusion | Pneumonia,1
+NIH,Atelectasis | Edema | Pleural Effusion | Mass | Pneumothorax,1
+NIH,Atelectasis | Edema | Pleural Effusion | Mass | Nodule,1
+NIH,Atelectasis | Edema | Pleural Effusion | Lung Opacity | Pleural Thickening,1
+NIH,Atelectasis | Edema | Pleural Effusion | Lung Opacity | Nodule | Pleural Thickening,1
+NIH,Atelectasis | Edema | Pleural Effusion | Hernia | Lung Opacity,1
+NIH,Atelectasis | Edema | Pleural Effusion | Emphysema | Lung Opacity | Mass,1
+NIH,Atelectasis | Edema | Mass | Pleural Thickening,1
+NIH,Atelectasis | Edema | Mass,1
+NIH,Atelectasis | Edema | Lung Opacity | Nodule | Pleural Thickening,1
+NIH,Atelectasis | Edema | Emphysema | Pneumothorax,1
+NIH,Atelectasis | Edema | Emphysema | Nodule,1
+NIH,Atelectasis | Edema | Emphysema,1
+NIH,Atelectasis | Consolidation | Pleural Thickening | Pneumothorax,1
+NIH,Atelectasis | Consolidation | Pleural Effusion | Nodule | Pneumothorax,1
+NIH,Atelectasis | Consolidation | Pleural Effusion | Mass | Nodule | Pneumothorax,1
+NIH,Atelectasis | Consolidation | Pleural Effusion | Mass | Nodule | Pleural Thickening,1
+NIH,Atelectasis | Consolidation | Pleural Effusion | Lung Opacity | Pneumonia,1
+NIH,Atelectasis | Consolidation | Pleural Effusion | Lung Opacity | Pleural Thickening | Pneumothorax,1
+NIH,Atelectasis | Consolidation | Pleural Effusion | Lung Opacity | Nodule | Pleural Thickening,1
+NIH,Atelectasis | Consolidation | Pleural Effusion | Lung Opacity | Mass | Pneumothorax,1
+NIH,Atelectasis | Consolidation | Pleural Effusion | Lung Opacity | Mass | Nodule | Pneumothorax,1
+NIH,Atelectasis | Consolidation | Pleural Effusion | Lung Opacity | Mass | Nodule | Pleural Thickening,1
+NIH,Atelectasis | Consolidation | Pleural Effusion | Fibrosis | Pleural Thickening,1
+NIH,Atelectasis | Consolidation | Pleural Effusion | Fibrosis | Nodule,1
+NIH,Atelectasis | Consolidation | Pleural Effusion | Fibrosis | Mass,1
+NIH,Atelectasis | Consolidation | Pleural Effusion | Fibrosis | Lung Opacity | Pleural Thickening,1
+NIH,Atelectasis | Consolidation | Pleural Effusion | Fibrosis | Lung Opacity | Mass | Pleural Thickening,1
+NIH,Atelectasis | Consolidation | Pleural Effusion | Fibrosis | Lung Opacity | Mass | Nodule | Pleural Thickening | Pneumothorax,1
+NIH,Atelectasis | Consolidation | Pleural Effusion | Fibrosis | Lung Opacity | Mass,1
+NIH,Atelectasis | Consolidation | Pleural Effusion | Emphysema | Pneumothorax,1
+NIH,Atelectasis | Consolidation | Pleural Effusion | Emphysema | Nodule | Pneumothorax,1
+NIH,Atelectasis | Consolidation | Pleural Effusion | Emphysema | Mass | Pneumothorax,1
+NIH,Atelectasis | Consolidation | Pleural Effusion | Emphysema | Lung Opacity | Nodule,1
+NIH,Atelectasis | Consolidation | Pleural Effusion | Emphysema | Fibrosis | Mass | Nodule,1
+NIH,Atelectasis | Consolidation | Nodule | Pneumonia,1
+NIH,Atelectasis | Consolidation | Nodule | Pleural Thickening | Pneumothorax,1
+NIH,Atelectasis | Consolidation | Mass | Pneumonia,1
+NIH,Atelectasis | Consolidation | Mass | Pleural Thickening | Pneumothorax,1
+NIH,Atelectasis | Consolidation | Mass | Pleural Thickening,1
+NIH,Atelectasis | Consolidation | Mass | Nodule | Pneumothorax,1
+NIH,Atelectasis | Consolidation | Mass | Nodule | Pleural Thickening | Pneumothorax,1
+NIH,Atelectasis | Consolidation | Mass | Nodule | Pleural Thickening,1
+NIH,Atelectasis | Consolidation | Lung Opacity | Pleural Thickening | Pneumothorax,1
+NIH,Atelectasis | Consolidation | Lung Opacity | Pleural Thickening,1
+NIH,Atelectasis | Consolidation | Lung Opacity | Nodule | Pleural Thickening,1
+NIH,Atelectasis | Consolidation | Fibrosis | Lung Opacity,1
+NIH,Atelectasis | Consolidation | Emphysema | Mass | Pneumothorax,1
+NIH,Atelectasis | Consolidation | Emphysema | Mass | Pleural Thickening,1
+NIH,Atelectasis | Consolidation | Emphysema | Mass | Nodule | Pleural Thickening | Pneumothorax,1
+NIH,Atelectasis | Consolidation | Emphysema | Lung Opacity | Pneumothorax,1
+NIH,Atelectasis | Consolidation | Edema | Pneumonia | Pneumothorax,1
+NIH,Atelectasis | Consolidation | Edema | Pleural Effusion | Pneumonia,1
+NIH,Atelectasis | Consolidation | Edema | Pleural Effusion | Pleural Thickening,1
+NIH,Atelectasis | Consolidation | Edema | Pleural Effusion | Lung Opacity | Pneumonia,1
+NIH,Atelectasis | Consolidation | Edema | Pleural Effusion | Lung Opacity | Mass | Nodule | Pleural Thickening | Pneumonia,1
+NIH,Atelectasis | Consolidation | Edema | Mass | Pleural Thickening,1
+NIH,Atelectasis | Consolidation | Edema | Lung Opacity,1
+NIH,Atelectasis | Cardiomegaly | Pneumothorax,1
+NIH,Atelectasis | Cardiomegaly | Pleural Effusion | Mass | Pleural Thickening,1
+NIH,Atelectasis | Cardiomegaly | Pleural Effusion | Mass | Nodule,1
+NIH,Atelectasis | Cardiomegaly | Pleural Effusion | Lung Opacity | Pneumothorax,1
+NIH,Atelectasis | Cardiomegaly | Pleural Effusion | Lung Opacity | Pneumonia,1
+NIH,Atelectasis | Cardiomegaly | Pleural Effusion | Lung Opacity | Mass | Pneumothorax,1
+NIH,Atelectasis | Cardiomegaly | Pleural Effusion | Lung Opacity | Mass | Pleural Thickening,1
+NIH,Atelectasis | Cardiomegaly | Pleural Effusion | Fibrosis | Pleural Thickening,1
+NIH,Atelectasis | Cardiomegaly | Pleural Effusion | Fibrosis | Nodule,1
+NIH,Atelectasis | Cardiomegaly | Pleural Effusion | Fibrosis | Lung Opacity,1
+NIH,Atelectasis | Cardiomegaly | Pleural Effusion | Fibrosis,1
+NIH,Atelectasis | Cardiomegaly | Lung Opacity | Pneumothorax,1
+NIH,Atelectasis | Cardiomegaly | Lung Opacity | Mass,1
+NIH,Atelectasis | Cardiomegaly | Fibrosis | Pleural Thickening,1
+NIH,Atelectasis | Cardiomegaly | Fibrosis | Mass | Pneumothorax,1
+NIH,Atelectasis | Cardiomegaly | Emphysema | Mass | Pneumothorax,1
+NIH,Atelectasis | Cardiomegaly | Edema | Pleural Effusion | Lung Opacity | Pneumothorax,1
+NIH,Atelectasis | Cardiomegaly | Edema | Pleural Effusion | Lung Opacity | Pleural Thickening,1
+NIH,Atelectasis | Cardiomegaly | Edema | Pleural Effusion | Lung Opacity | Nodule | Pneumonia,1
+NIH,Atelectasis | Cardiomegaly | Edema | Pleural Effusion | Lung Opacity,1
+NIH,Atelectasis | Cardiomegaly | Edema | Lung Opacity,1
+NIH,Atelectasis | Cardiomegaly | Consolidation | Pleural Effusion | Pneumothorax,1
+NIH,Atelectasis | Cardiomegaly | Consolidation | Pleural Effusion | Pleural Thickening,1
+NIH,Atelectasis | Cardiomegaly | Consolidation | Pleural Effusion | Mass | Pleural Thickening,1
+NIH,Atelectasis | Cardiomegaly | Consolidation | Pleural Effusion | Mass | Nodule,1
+NIH,Atelectasis | Cardiomegaly | Consolidation | Pleural Effusion | Lung Opacity | Pneumonia,1
+NIH,Atelectasis | Cardiomegaly | Consolidation | Pleural Effusion | Lung Opacity | Nodule | Pleural Thickening,1
+NIH,Atelectasis | Cardiomegaly | Consolidation | Pleural Effusion | Lung Opacity | Mass,1
+NIH,Atelectasis | Cardiomegaly | Consolidation | Edema | Pleural Effusion | Mass,1
+NIH,Atelectasis | Cardiomegaly | Consolidation | Edema | Pleural Effusion | Lung Opacity | Mass | Nodule,1
+NIH,Atelectasis | Cardiomegaly | Consolidation | Edema | Pleural Effusion | Lung Opacity | Mass,1
+NIH,Atelectasis | Cardiomegaly | Consolidation | Edema,1

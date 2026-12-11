@@ -1,0 +1,20 @@
+label,Female,Male
+Atelectasis,0.4,0.6
+Cardiomegaly,0.405,0.595
+Consolidation,0.419,0.581
+Edema,0.426,0.574
+Emphysema,0.36,0.64
+Enlarged Cardiomediastinum,0.375,0.625
+Fibrosis,0.457,0.543
+Fracture,0.35,0.65
+Hernia,0.577,0.423
+Lung Lesion,0.431,0.569
+Lung Opacity,0.415,0.585
+Mass,0.39,0.61
+No Finding,0.438,0.562
+Nodule,0.418,0.582
+Pleural Effusion,0.419,0.581
+Pleural Other,0.375,0.625
+Pleural Thickening,0.397,0.603
+Pneumonia,0.416,0.584
+Pneumothorax,0.414,0.586

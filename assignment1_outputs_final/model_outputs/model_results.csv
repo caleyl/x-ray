@@ -1,0 +1,2 @@
+model,task,train_rows,val_rows,test_rows,img_size,epochs,best_val_balanced_accuracy,test_accuracy,test_balanced_accuracy
+BiggerImageMetadataCNN,Binary: No Finding vs Finding,4000,1600,1600,128x128,8,0.681875,0.684375,0.684375
