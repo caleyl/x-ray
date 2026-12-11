@@ -1,0 +1,2 @@
+step,diversity,saturated,median_abs_G_loss,verdict
+25000,0.1663,0.0009,0.5649,HEALTHY: training looks normal

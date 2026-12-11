@@ -1,0 +1,91 @@
+illness,kpi,auc,strength,n_ill,direction
+Cardiomegaly,area_heart_to_lungs,0.8214992438536909,0.3214992438536909,1494,higher than healthy
+Cardiomegaly,anat_cardiothoracic_ratio,0.8137278644589813,0.31372786445898126,1494,higher than healthy
+Cardiomegaly,anat_heart_width_frac,0.7670725710842241,0.2670725710842241,1494,higher than healthy
+Cardiomegaly,area_heart,0.7421024533027129,0.24210245330271285,1494,higher than healthy
+Cardiomegaly,zone_left_lower_minus_upper,0.7242098131598924,0.2242098131598924,1494,higher than healthy
+Hernia,tex_glcm_correlation,0.6848384818218471,0.18483848182184714,98,higher than healthy
+Hernia,lung_intensity_std,0.684673093291633,0.18467309329163295,98,higher than healthy
+Pleural Effusion,shape_compactness_left,0.3240570617288866,0.1759429382711134,1471,lower than healthy
+Hernia,anat_upper_mediastinum_ratio,0.6638313457259452,0.16383134572594515,98,higher than healthy
+Edema,area_heart_to_lungs,0.6598456038502344,0.15984560385023439,1474,higher than healthy
+Pleural Effusion,shape_solidity_left,0.6593803401954614,0.15938034019546143,1471,higher than healthy
+Pleural Effusion,sym_lung_mask_dice,0.34171543717339753,0.15828456282660247,1471,lower than healthy
+Hernia,zone_left_lower_minus_upper,0.654181438770822,0.15418143877082202,98,higher than healthy
+Edema,zone_right_lower_mean,0.6479938717615255,0.14799387176152545,1474,higher than healthy
+Pleural Effusion,zone_right_lower_mean,0.6456763478052322,0.1456763478052322,1471,higher than healthy
+Pleural Effusion,zone_right_lower_minus_upper,0.6424508547168813,0.14245085471688135,1471,higher than healthy
+Emphysema,sym_mirror_corr,0.3585321620482275,0.14146783795177248,877,lower than healthy
+Consolidation,sym_lung_mask_dice,0.3602414511637722,0.1397585488362278,1470,lower than healthy
+Edema,zone_right_lower_minus_upper,0.6382986053516724,0.13829860535167238,1474,higher than healthy
+Pneumothorax,tex_glcm_homogeneity,0.3622503364596783,0.1377496635403217,1490,lower than healthy
+Consolidation,lung_post_frac_soft_tissue,0.635828089764764,0.13582808976476402,1470,higher than healthy
+Pneumothorax,tex_glcm_contrast,0.6329319834021341,0.13293198340213408,1490,higher than healthy
+Pneumothorax,lung_post_outline_density,0.6303128749257146,0.13031287492571464,1490,higher than healthy
+Edema,anat_cardiothoracic_ratio,0.6269486045962255,0.12694860459622548,1474,higher than healthy
+Pneumothorax,post_outline_density,0.6253085085251726,0.1253085085251726,1490,higher than healthy
+Hernia,tex_glcm_energy,0.3752931414027656,0.1247068585972344,98,lower than healthy
+Consolidation,area_lung_left,0.375417590844851,0.12458240915514901,1470,lower than healthy
+Pneumothorax,tex_glcm_energy,0.37871109844473605,0.12128890155526395,1490,lower than healthy
+Edema,lung_post_frac_soft_tissue,0.6209377267058276,0.12093772670582759,1474,higher than healthy
+Consolidation,area_hila,0.38067289842363716,0.11932710157636284,1470,lower than healthy
+Pleural Other,anat_lung_height_to_width,0.615045581343909,0.11504558134390896,432,higher than healthy
+Pleural Thickening,anat_upper_mediastinum_ratio,0.6143593387489036,0.11435933874890358,1117,higher than healthy
+Pleural Other,anat_cp_angle_fill_right,0.6117001228671997,0.11170012286719966,432,higher than healthy
+Emphysema,sym_lung_mask_dice,0.38847753487008896,0.11152246512991104,877,lower than healthy
+Consolidation,zone_right_lower_mean,0.6111070815361828,0.11110708153618276,1470,higher than healthy
+Pleural Other,zone_left_upper_mean,0.6081955779090745,0.10819557790907453,432,higher than healthy
+Pleural Other,zone_right_upper_mean,0.607473583288075,0.10747358328807499,432,higher than healthy
+Pleural Other,lung_intensity_mean,0.6057068700506938,0.10570687005069379,432,higher than healthy
+Atelectasis,anat_lung_height_to_width,0.3973761568816877,0.1026238431183123,1492,lower than healthy
+Atelectasis,area_diaphragm,0.6005087510563374,0.10050875105633739,1492,higher than healthy
+Fibrosis,anat_upper_mediastinum_ratio,0.6002003469550433,0.10020034695504332,723,higher than healthy
+Pleural Thickening,sym_lung_mask_dice,0.40179885558630374,0.09820114441369626,1117,lower than healthy
+Atelectasis,shape_compactness_left,0.40214758940579926,0.09785241059420074,1492,lower than healthy
+Atelectasis,area_lung_right,0.40327167314773027,0.09672832685226973,1492,lower than healthy
+Atelectasis,area_lungs_total,0.4036028112369817,0.09639718876301828,1492,lower than healthy
+Emphysema,post_ncomp_lung,0.5963668194124666,0.09636681941246661,877,higher than healthy
+Fracture,zone_right_lower_minus_upper,0.40423155365133184,0.09576844634866816,1491,lower than healthy
+Emphysema,anat_upper_mediastinum_ratio,0.5956255045400053,0.09562550454000529,877,higher than healthy
+Pleural Thickening,shape_solidity_right,0.5947254079630444,0.0947254079630444,1117,higher than healthy
+Pleural Thickening,sym_mirror_corr,0.40633202145864494,0.09366797854135506,1117,lower than healthy
+Emphysema,lung_post_frac_lung,0.41099765424840046,0.08900234575159954,877,lower than healthy
+Enlarged Cardiomediastinum,area_heart_to_lungs,0.5834052426749952,0.08340524267499516,1485,higher than healthy
+Fibrosis,shape_solidity_right,0.5785817338711521,0.07858173387115208,723,higher than healthy
+Pleural Thickening,lung_post_frac_lung,0.4227696663724647,0.07723033362753529,1117,lower than healthy
+Mass,lung_post_frac_lung,0.4246315420027777,0.0753684579972223,1491,lower than healthy
+Fibrosis,anat_cp_angle_fill_left,0.572533157886441,0.07253315788644099,723,higher than healthy
+Nodule,area_mediastinum,0.571844987029647,0.07184498702964703,1484,higher than healthy
+Lung Opacity,shape_compactness_left,0.43024384835612195,0.06975615164387805,1480,lower than healthy
+Fibrosis,shape_solidity_left,0.5682891012131652,0.06828910121316523,723,higher than healthy
+Mass,sym_mirror_corr,0.4319458128803839,0.06805418711961608,1491,lower than healthy
+Lung Opacity,post_ncomp_air,0.5680127581422076,0.06801275814220764,1480,higher than healthy
+Fracture,zone_left_lower_minus_upper,0.43286721313909576,0.06713278686090424,1491,lower than healthy
+Lung Opacity,area_lung_left,0.4337581350983123,0.06624186490168771,1480,lower than healthy
+Mass,lung_intensity_std,0.5658712791474814,0.06587127914748137,1491,higher than healthy
+Fibrosis,anat_cp_angle_fill_right,0.565557642272762,0.06555764227276195,723,higher than healthy
+Lung Opacity,post_frac_lung,0.56555691204037,0.06555691204036995,1480,higher than healthy
+Mass,tex_glcm_correlation,0.5654835553202066,0.06548355532020655,1491,higher than healthy
+Fracture,zone_right_lower_mean,0.434979429198727,0.06502057080127299,1491,lower than healthy
+Mass,area_mediastinum,0.5649171694746526,0.06491716947465265,1491,higher than healthy
+Lung Opacity,lung_post_frac_soft_tissue,0.5622591686495612,0.06225916864956116,1480,higher than healthy
+Enlarged Cardiomediastinum,anat_heart_width_frac,0.5603992355740495,0.06039923557404947,1485,higher than healthy
+Pneumonia,int_mean,0.4403125580805508,0.05968744191944919,849,lower than healthy
+Fracture,sym_mirror_corr,0.44255980690821944,0.057440193091780556,1491,lower than healthy
+Enlarged Cardiomediastinum,int_mean,0.5571315250010617,0.05713152500106167,1485,higher than healthy
+Fracture,area_lung_left,0.5570064056286905,0.057006405628690526,1491,higher than healthy
+Enlarged Cardiomediastinum,area_heart,0.5567780476363521,0.05677804763635208,1485,higher than healthy
+Pneumonia,int_median,0.44441939052103246,0.055580609478967535,849,lower than healthy
+Enlarged Cardiomediastinum,shape_solidity_right,0.44666149616930284,0.05333850383069716,1485,lower than healthy
+Lung Lesion,area_heart_to_lungs,0.4492424274819138,0.050757572518086214,1112,lower than healthy
+Lung Lesion,area_mediastinum,0.5491523514837506,0.049152351483750634,1112,higher than healthy
+Pneumonia,area_lung_left,0.45091498464494173,0.04908501535505827,849,lower than healthy
+Nodule,tex_glcm_energy,0.4511222148724521,0.048877785127547924,1484,lower than healthy
+Nodule,area_trachea,0.5486536130362225,0.04865361303622251,1484,higher than healthy
+Nodule,area_lungs_total,0.5475814967796226,0.047581496779622645,1484,higher than healthy
+Nodule,area_lung_right,0.5463919716159451,0.046391971615945105,1484,higher than healthy
+Pneumonia,int_skew,0.5462198051902687,0.04621980519026869,849,higher than healthy
+Pneumonia,anat_thorax_width_frac,0.4550945183940567,0.04490548160594332,849,lower than healthy
+Lung Lesion,lung_post_frac_lung,0.5423124558810023,0.0423124558810023,1112,higher than healthy
+Lung Lesion,zone_right_upper_mean,0.5406239198461859,0.04062391984618585,1112,higher than healthy
+Lung Lesion,area_hila,0.5405649711182352,0.040564971118235205,1112,higher than healthy

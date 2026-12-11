@@ -1,0 +1,11 @@
+torch>=2.7          # RTX 6000 Blackwell GPUs (fortran, julia) need CUDA 12.8 builds
+torchvision>=0.22
+pandas>=2.0
+numpy
+pyarrow>=14
+huggingface_hub>=0.34
+pillow
+matplotlib
+nbformat
+nbconvert
+ipykernel

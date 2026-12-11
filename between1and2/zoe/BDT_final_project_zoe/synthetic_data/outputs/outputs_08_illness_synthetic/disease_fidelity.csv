@@ -1,0 +1,4 @@
+illness,variant,prob_real ill (test),prob_real healthy (test),prob_synthetic ill,prob_synthetic healthy,auc_real_ill_vs_real_healthy,auc_synth_ill_vs_synth_healthy,ctr_median_real_ill,ctr_median_real_healthy,ctr_median_synth_ill,ctr_median_synth_healthy
+Cardiomegaly,lora,0.45131016,0.0758877,0.66743606,0.05959581,0.929702479338843,0.9838633333333332,0.5595288276672363,0.46609005331993103,0.6064682006835938,0.45998430252075195
+Pleural Effusion,lora,0.57411265,0.1263675,0.79831165,0.06808199,0.900344512195122,0.9928806666666666,,,,
+Pneumothorax,lora,0.443899,0.21704955,0.5089895,0.20700476,0.847172268907563,0.9806543333333334,,,,

@@ -1,0 +1,7 @@
+illness,variant,mean_prob
+Cardiomegaly,zeroshot,0.50736505
+Cardiomegaly,lora,0.6070229
+Pleural Effusion,zeroshot,0.49336013
+Pleural Effusion,lora,0.71855366
+Pneumothorax,zeroshot,0.3490867
+Pneumothorax,lora,0.5081724

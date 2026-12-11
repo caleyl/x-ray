@@ -1,0 +1,691 @@
+record_id,target_illness,source_dataset,hf_original_split,original_index,age,sex,view_position,is_frontal,patient_id,positive_labels,rg_key
+chexpert_0001931,Atelectasis,CheXpert,train,1931,23.0,Female,AP,1,patient00467,Atelectasis,CheXpert|train-00000-of-00023.parquet|19
+chexpert_0117034,Atelectasis,CheXpert,train,117034,66.0,Female,AP,1,patient28017,Atelectasis,CheXpert|train-00012-of-00023.parquet|4
+chexpert_0178334,Atelectasis,CheXpert,train,178334,75.0,Male,AP,1,patient41820,Atelectasis,CheXpert|train-00018-of-00023.parquet|34
+chexpert_0171235,Atelectasis,CheXpert,train,171235,61.0,Male,AP,1,patient39927,Atelectasis,CheXpert|train-00017-of-00023.parquet|60
+nih_0105085,Atelectasis,NIH,test,105085,53.0,Male,AP,1,11522,Atelectasis,NIH|test-00003-of-00010.parquet|8
+nih_0105102,Atelectasis,NIH,test,105102,31.0,Male,AP,1,26818,Atelectasis,NIH|test-00003-of-00010.parquet|8
+chexpert_0050609,Atelectasis,CheXpert,train,50609,64.0,Female,AP,1,patient12324,Atelectasis,CheXpert|train-00005-of-00023.parquet|20
+chexpert_0004223,Atelectasis,CheXpert,train,4223,46.0,Female,PA,1,patient01051,Atelectasis,CheXpert|train-00000-of-00023.parquet|42
+chexpert_0163758,Atelectasis,CheXpert,train,163758,62.0,Female,AP,1,patient38218,Atelectasis,CheXpert|train-00016-of-00023.parquet|83
+chexpert_0050610,Atelectasis,CheXpert,train,50610,64.0,Female,AP,1,patient12324,Atelectasis,CheXpert|train-00005-of-00023.parquet|20
+chexpert_0141855,Atelectasis,CheXpert,train,141855,66.0,Male,AP,1,patient34092,Atelectasis,CheXpert|train-00014-of-00023.parquet|58
+chexpert_0213244,Atelectasis,CheXpert,train,213244,57.0,Male,AP,1,patient57129,Atelectasis,CheXpert|train-00021-of-00023.parquet|92
+nih_0087539,Atelectasis,NIH,train,87539,52.0,Male,AP,1,22416,Atelectasis,NIH|train-00071-of-00073.parquet|2
+chexpert_0098782,Atelectasis,CheXpert,train,98782,55.0,Male,AP,1,patient23809,Atelectasis,CheXpert|train-00010-of-00023.parquet|16
+chexpert_0147603,Atelectasis,CheXpert,train,147603,73.0,Female,AP,1,patient35144,Atelectasis,CheXpert|train-00015-of-00023.parquet|18
+chexpert_0110610,Atelectasis,CheXpert,train,110610,67.0,Male,AP,1,patient26531,Atelectasis,CheXpert|train-00011-of-00023.parquet|37
+chexpert_0092451,Atelectasis,CheXpert,train,92451,44.0,Male,AP,1,patient22185,Atelectasis,CheXpert|train-00009-of-00023.parquet|50
+chexpert_0014250,Atelectasis,CheXpert,train,14250,30.0,Female,AP,1,patient03541,Atelectasis,CheXpert|train-00001-of-00023.parquet|45
+chexpert_0110606,Atelectasis,CheXpert,train,110606,67.0,Male,AP,1,patient26531,Atelectasis,CheXpert|train-00011-of-00023.parquet|37
+chexpert_0141860,Atelectasis,CheXpert,train,141860,66.0,Male,AP,1,patient34092,Atelectasis,CheXpert|train-00014-of-00023.parquet|58
+chexpert_0014248,Atelectasis,CheXpert,train,14248,31.0,Female,AP,1,patient03541,Atelectasis,CheXpert|train-00001-of-00023.parquet|45
+chexpert_0110590,Atelectasis,CheXpert,train,110590,20.0,Female,AP,1,patient26528,Atelectasis,CheXpert|train-00011-of-00023.parquet|37
+chexpert_0213220,Atelectasis,CheXpert,train,213220,60.0,Female,AP,1,patient57117,Atelectasis,CheXpert|train-00021-of-00023.parquet|92
+nih_0087446,Atelectasis,NIH,train,87446,45.0,Male,AP,1,20408,Atelectasis,NIH|train-00071-of-00073.parquet|2
+nih_0087537,Atelectasis,NIH,train,87537,49.0,Female,AP,1,27758,Atelectasis,NIH|train-00071-of-00073.parquet|2
+chexpert_0141853,Atelectasis,CheXpert,train,141853,70.0,Male,PA,1,patient34092,Atelectasis,CheXpert|train-00014-of-00023.parquet|58
+chexpert_0019349,Atelectasis,CheXpert,train,19349,59.0,Male,AP,1,patient04812,Atelectasis,CheXpert|train-00001-of-00023.parquet|96
+chexpert_0110399,Atelectasis,CheXpert,train,110399,63.0,Male,PA,1,patient26505,Atelectasis,CheXpert|train-00011-of-00023.parquet|35
+chexpert_0110401,Atelectasis,CheXpert,train,110401,63.0,Male,PA,1,patient26505,Atelectasis,CheXpert|train-00011-of-00023.parquet|35
+chexpert_0115645,Atelectasis,CheXpert,train,115645,30.0,Male,AP,1,patient27718,Atelectasis,CheXpert|train-00011-of-00023.parquet|87
+chexpert_0037977,Atelectasis,CheXpert,train,37977,90.0,Male,AP,1,patient09315,Atelectasis,CheXpert|train-00003-of-00023.parquet|88
+chexpert_0019350,Atelectasis,CheXpert,train,19350,59.0,Male,AP,1,patient04812,Atelectasis,CheXpert|train-00001-of-00023.parquet|96
+nih_0090058,Atelectasis,NIH,valid,90058,60.0,Female,PA,1,29464,Atelectasis,NIH|valid-00000-of-00010.parquet|3
+chexpert_0017974,Atelectasis,CheXpert,train,17974,53.0,Male,PA,1,patient04466,Atelectasis,CheXpert|train-00001-of-00023.parquet|82
+chexpert_0034098,Atelectasis,CheXpert,train,34098,53.0,Male,AP,1,patient08318,Atelectasis,CheXpert|train-00003-of-00023.parquet|49
+chexpert_0034084,Atelectasis,CheXpert,train,34084,53.0,Male,PA,1,patient08318,Atelectasis,CheXpert|train-00003-of-00023.parquet|49
+chexpert_0180498,Atelectasis,CheXpert,train,180498,66.0,Male,AP,1,patient42459,Atelectasis,CheXpert|train-00018-of-00023.parquet|56
+chexpert_0037980,Atelectasis,CheXpert,train,37980,48.0,Female,AP,1,patient09317,Atelectasis,CheXpert|train-00003-of-00023.parquet|88
+chexpert_0003686,Atelectasis,CheXpert,train,3686,50.0,Male,AP,1,patient00888,Atelectasis,CheXpert|train-00000-of-00023.parquet|36
+nih_0090024,Atelectasis,NIH,valid,90024,45.0,Female,AP,1,2633,Atelectasis,NIH|valid-00000-of-00010.parquet|3
+chexpert_0089993,Cardiomegaly,CheXpert,train,89993,32.0,Female,AP,1,patient21622,Cardiomegaly,CheXpert|train-00009-of-00023.parquet|25
+chexpert_0089968,Cardiomegaly,CheXpert,train,89968,30.0,Female,PA,1,patient21622,Cardiomegaly,CheXpert|train-00009-of-00023.parquet|25
+chexpert_0089937,Cardiomegaly,CheXpert,train,89937,31.0,Female,PA,1,patient21622,Cardiomegaly,CheXpert|train-00009-of-00023.parquet|25
+chexpert_0089943,Cardiomegaly,CheXpert,train,89943,31.0,Female,PA,1,patient21622,Cardiomegaly,CheXpert|train-00009-of-00023.parquet|25
+chexpert_0089990,Cardiomegaly,CheXpert,train,89990,24.0,Female,AP,1,patient21622,Cardiomegaly,CheXpert|train-00009-of-00023.parquet|25
+chexpert_0089966,Cardiomegaly,CheXpert,train,89966,29.0,Female,PA,1,patient21622,Cardiomegaly,CheXpert|train-00009-of-00023.parquet|25
+chexpert_0089945,Cardiomegaly,CheXpert,train,89945,29.0,Female,PA,1,patient21622,Cardiomegaly,CheXpert|train-00009-of-00023.parquet|25
+chexpert_0089941,Cardiomegaly,CheXpert,train,89941,30.0,Female,PA,1,patient21622,Cardiomegaly,CheXpert|train-00009-of-00023.parquet|25
+chexpert_0089976,Cardiomegaly,CheXpert,train,89976,23.0,Female,AP,1,patient21622,Cardiomegaly,CheXpert|train-00009-of-00023.parquet|25
+chexpert_0089984,Cardiomegaly,CheXpert,train,89984,30.0,Female,AP,1,patient21622,Cardiomegaly,CheXpert|train-00009-of-00023.parquet|25
+chexpert_0089960,Cardiomegaly,CheXpert,train,89960,26.0,Female,PA,1,patient21622,Cardiomegaly,CheXpert|train-00009-of-00023.parquet|25
+chexpert_0089939,Cardiomegaly,CheXpert,train,89939,31.0,Female,PA,1,patient21622,Cardiomegaly,CheXpert|train-00009-of-00023.parquet|25
+chexpert_0089987,Cardiomegaly,CheXpert,train,89987,32.0,Female,AP,1,patient21622,Cardiomegaly,CheXpert|train-00009-of-00023.parquet|25
+chexpert_0089959,Cardiomegaly,CheXpert,train,89959,29.0,Female,PA,1,patient21622,Cardiomegaly,CheXpert|train-00009-of-00023.parquet|25
+chexpert_0089953,Cardiomegaly,CheXpert,train,89953,28.0,Female,PA,1,patient21622,Cardiomegaly,CheXpert|train-00009-of-00023.parquet|25
+chexpert_0089935,Cardiomegaly,CheXpert,train,89935,31.0,Female,PA,1,patient21622,Cardiomegaly,CheXpert|train-00009-of-00023.parquet|25
+chexpert_0089964,Cardiomegaly,CheXpert,train,89964,26.0,Female,PA,1,patient21622,Cardiomegaly,CheXpert|train-00009-of-00023.parquet|25
+chexpert_0089947,Cardiomegaly,CheXpert,train,89947,30.0,Female,PA,1,patient21622,Cardiomegaly,CheXpert|train-00009-of-00023.parquet|25
+chexpert_0089974,Cardiomegaly,CheXpert,train,89974,26.0,Female,PA,1,patient21622,Cardiomegaly,CheXpert|train-00009-of-00023.parquet|25
+chexpert_0089951,Cardiomegaly,CheXpert,train,89951,29.0,Female,PA,1,patient21622,Cardiomegaly,CheXpert|train-00009-of-00023.parquet|25
+chexpert_0089988,Cardiomegaly,CheXpert,train,89988,30.0,Female,AP,1,patient21622,Cardiomegaly,CheXpert|train-00009-of-00023.parquet|25
+chexpert_0089949,Cardiomegaly,CheXpert,train,89949,30.0,Female,PA,1,patient21622,Cardiomegaly,CheXpert|train-00009-of-00023.parquet|25
+chexpert_0001992,Cardiomegaly,CheXpert,train,1992,64.0,Female,AP,1,patient00474,Cardiomegaly,CheXpert|train-00000-of-00023.parquet|19
+chexpert_0061130,Cardiomegaly,CheXpert,train,61130,40.0,Male,AP,1,patient14748,Cardiomegaly,CheXpert|train-00006-of-00023.parquet|28
+chexpert_0096295,Cardiomegaly,CheXpert,train,96295,69.0,Male,AP,1,patient23171,Cardiomegaly,CheXpert|train-00009-of-00023.parquet|88
+chexpert_0054330,Cardiomegaly,CheXpert,train,54330,22.0,Male,AP,1,patient13181,Cardiomegaly,CheXpert|train-00005-of-00023.parquet|57
+chexpert_0087913,Cardiomegaly,CheXpert,train,87913,66.0,Male,PA,1,patient21094,Cardiomegaly,CheXpert|train-00009-of-00023.parquet|4
+nih_0087505,Cardiomegaly,NIH,train,87505,26.0,Female,AP,1,27292,Cardiomegaly,NIH|train-00071-of-00073.parquet|2
+chexpert_0163122,Cardiomegaly,CheXpert,train,163122,60.0,Male,AP,1,patient38076,Cardiomegaly,CheXpert|train-00016-of-00023.parquet|76
+chexpert_0213245,Cardiomegaly,CheXpert,train,213245,90.0,Male,AP,1,patient57130,Cardiomegaly,CheXpert|train-00021-of-00023.parquet|92
+chexpert_0141812,Cardiomegaly,CheXpert,train,141812,69.0,Female,AP,1,patient34083,Cardiomegaly,CheXpert|train-00014-of-00023.parquet|58
+chexpert_0037561,Cardiomegaly,CheXpert,train,37561,60.0,Male,PA,1,patient09210,Cardiomegaly,CheXpert|train-00003-of-00023.parquet|84
+chexpert_0014242,Cardiomegaly,CheXpert,train,14242,27.0,Female,AP,1,patient03541,Cardiomegaly,CheXpert|train-00001-of-00023.parquet|45
+chexpert_0037563,Cardiomegaly,CheXpert,train,37563,60.0,Male,AP,1,patient09210,Cardiomegaly,CheXpert|train-00003-of-00023.parquet|84
+chexpert_0213237,Cardiomegaly,CheXpert,train,213237,41.0,Male,AP,1,patient57126,Cardiomegaly,CheXpert|train-00021-of-00023.parquet|92
+chexpert_0018653,Cardiomegaly,CheXpert,train,18653,58.0,Male,AP,1,patient04654,Cardiomegaly,CheXpert|train-00001-of-00023.parquet|89
+chexpert_0037549,Cardiomegaly,CheXpert,train,37549,50.0,Female,PA,1,patient09208,Cardiomegaly,CheXpert|train-00003-of-00023.parquet|84
+chexpert_0003673,Cardiomegaly,CheXpert,train,3673,56.0,Male,AP,1,patient00888,Cardiomegaly,CheXpert|train-00000-of-00023.parquet|36
+chexpert_0033110,Cardiomegaly,CheXpert,train,33110,90.0,Female,AP,1,patient08062,Cardiomegaly,CheXpert|train-00003-of-00023.parquet|39
+chexpert_0022649,Cardiomegaly,CheXpert,train,22649,41.0,Male,AP,1,patient05536,Cardiomegaly,CheXpert|train-00002-of-00023.parquet|32
+chexpert_0117023,Consolidation,CheXpert,train,117023,66.0,Female,AP,1,patient28015,Consolidation,CheXpert|train-00012-of-00023.parquet|4
+chexpert_0114839,Consolidation,CheXpert,train,114839,20.0,Male,AP,1,patient27543,Consolidation,CheXpert|train-00011-of-00023.parquet|79
+chexpert_0114820,Consolidation,CheXpert,train,114820,20.0,Male,AP,1,patient27543,Consolidation,CheXpert|train-00011-of-00023.parquet|79
+chexpert_0061100,Consolidation,CheXpert,train,61100,52.0,Male,AP,1,patient14744,Consolidation,CheXpert|train-00006-of-00023.parquet|28
+chexpert_0061097,Consolidation,CheXpert,train,61097,52.0,Male,AP,1,patient14744,Consolidation,CheXpert|train-00006-of-00023.parquet|28
+chexpert_0061142,Consolidation,CheXpert,train,61142,40.0,Male,AP,1,patient14748,Consolidation,CheXpert|train-00006-of-00023.parquet|28
+chexpert_0061125,Consolidation,CheXpert,train,61125,40.0,Male,AP,1,patient14748,Consolidation,CheXpert|train-00006-of-00023.parquet|28
+chexpert_0061119,Consolidation,CheXpert,train,61119,40.0,Male,AP,1,patient14748,Consolidation,CheXpert|train-00006-of-00023.parquet|28
+chexpert_0171197,Consolidation,CheXpert,train,171197,56.0,Female,AP,1,patient39917,Consolidation,CheXpert|train-00017-of-00023.parquet|60
+chexpert_0171196,Consolidation,CheXpert,train,171196,56.0,Female,AP,1,patient39917,Consolidation,CheXpert|train-00017-of-00023.parquet|60
+chexpert_0111595,Consolidation,CheXpert,train,111595,59.0,Male,AP,1,patient26753,Consolidation,CheXpert|train-00011-of-00023.parquet|47
+chexpert_0178325,Consolidation,CheXpert,train,178325,75.0,Male,AP,1,patient41820,Consolidation,CheXpert|train-00018-of-00023.parquet|34
+chexpert_0171199,Consolidation,CheXpert,train,171199,56.0,Female,AP,1,patient39917,Consolidation,CheXpert|train-00017-of-00023.parquet|60
+chexpert_0110747,Consolidation,CheXpert,train,110747,23.0,Female,AP,1,patient26561,Consolidation,CheXpert|train-00011-of-00023.parquet|38
+chexpert_0110750,Consolidation,CheXpert,train,110750,25.0,Female,AP,1,patient26561,Consolidation,CheXpert|train-00011-of-00023.parquet|38
+chexpert_0054285,Consolidation,CheXpert,train,54285,22.0,Male,AP,1,patient13181,Consolidation,CheXpert|train-00005-of-00023.parquet|57
+chexpert_0186641,Consolidation,CheXpert,train,186641,47.0,Female,AP,1,patient44390,Consolidation,CheXpert|train-00019-of-00023.parquet|20
+chexpert_0096265,Consolidation,CheXpert,train,96265,45.0,Female,AP,1,patient23160,Consolidation,CheXpert|train-00009-of-00023.parquet|88
+chexpert_0163814,Consolidation,CheXpert,train,163814,21.0,Female,AP,1,patient38231,Consolidation,CheXpert|train-00016-of-00023.parquet|83
+chexpert_0163815,Consolidation,CheXpert,train,163815,21.0,Female,AP,1,patient38231,Consolidation,CheXpert|train-00016-of-00023.parquet|83
+chexpert_0098787,Consolidation,CheXpert,train,98787,59.0,Male,AP,1,patient23809,Consolidation,CheXpert|train-00010-of-00023.parquet|16
+chexpert_0147594,Consolidation,CheXpert,train,147594,67.0,Male,AP,1,patient35139,Consolidation,CheXpert|train-00015-of-00023.parquet|18
+chexpert_0110644,Consolidation,CheXpert,train,110644,23.0,Male,AP,1,patient26542,Consolidation,CheXpert|train-00011-of-00023.parquet|37
+chexpert_0037597,Consolidation,CheXpert,train,37597,42.0,Male,AP,1,patient09215,Consolidation,CheXpert|train-00003-of-00023.parquet|84
+chexpert_0110642,Consolidation,CheXpert,train,110642,23.0,Male,AP,1,patient26542,Consolidation,CheXpert|train-00011-of-00023.parquet|37
+chexpert_0078401,Consolidation,CheXpert,train,78401,39.0,Female,AP,1,patient18824,Consolidation,CheXpert|train-00008-of-00023.parquet|6
+chexpert_0033095,Consolidation,CheXpert,train,33095,74.0,Male,AP,1,patient08058,Consolidation,CheXpert|train-00003-of-00023.parquet|39
+nih_0090011,Consolidation,NIH,valid,90011,55.0,Male,PA,1,573,Consolidation,NIH|valid-00000-of-00010.parquet|3
+chexpert_0078400,Consolidation,CheXpert,train,78400,39.0,Female,AP,1,patient18824,Consolidation,CheXpert|train-00008-of-00023.parquet|6
+chexpert_0078407,Consolidation,CheXpert,train,78407,39.0,Female,AP,1,patient18824,Consolidation,CheXpert|train-00008-of-00023.parquet|6
+chexpert_0078398,Consolidation,CheXpert,train,78398,39.0,Female,PA,1,patient18824,Consolidation,CheXpert|train-00008-of-00023.parquet|6
+chexpert_0064361,Consolidation,CheXpert,train,64361,57.0,Male,AP,1,patient15496,Consolidation,CheXpert|train-00006-of-00023.parquet|60
+chexpert_0180547,Consolidation,CheXpert,train,180547,67.0,Male,AP,1,patient42474,Consolidation,CheXpert|train-00018-of-00023.parquet|56
+chexpert_0180474,Consolidation,CheXpert,train,180474,50.0,Male,AP,1,patient42453,Consolidation,CheXpert|train-00018-of-00023.parquet|56
+chexpert_0190512,Consolidation,CheXpert,train,190512,88.0,Female,AP,1,patient45697,Consolidation,CheXpert|train-00019-of-00023.parquet|59
+chexpert_0155636,Consolidation,CheXpert,train,155636,78.0,Male,AP,1,patient36548,Consolidation,CheXpert|train-00016-of-00023.parquet|2
+chexpert_0081024,Consolidation,CheXpert,train,81024,77.0,Female,AP,1,patient19461,Consolidation,CheXpert|train-00008-of-00023.parquet|33
+chexpert_0061458,Consolidation,CheXpert,train,61458,75.0,Male,AP,1,patient14827,Consolidation,CheXpert|train-00006-of-00023.parquet|31
+chexpert_0113667,Consolidation,CheXpert,train,113667,83.0,Male,AP,1,patient27278,Consolidation,CheXpert|train-00011-of-00023.parquet|68
+chexpert_0218323,Consolidation,CheXpert,train,218323,46.0,Male,AP,1,patient60272,Consolidation,CheXpert|train-00022-of-00023.parquet|46
+chexpert_0089983,Edema,CheXpert,train,89983,24.0,Female,AP,1,patient21622,Edema,CheXpert|train-00009-of-00023.parquet|25
+chexpert_0061126,Edema,CheXpert,train,61126,40.0,Male,AP,1,patient14748,Edema,CheXpert|train-00006-of-00023.parquet|28
+chexpert_0061136,Edema,CheXpert,train,61136,40.0,Male,AP,1,patient14748,Edema,CheXpert|train-00006-of-00023.parquet|28
+chexpert_0171221,Edema,CheXpert,train,171221,53.0,Female,AP,1,patient39923,Edema,CheXpert|train-00017-of-00023.parquet|60
+chexpert_0171232,Edema,CheXpert,train,171232,70.0,Male,AP,1,patient39926,Edema,CheXpert|train-00017-of-00023.parquet|60
+chexpert_0111578,Edema,CheXpert,train,111578,62.0,Male,AP,1,patient26753,Edema,CheXpert|train-00011-of-00023.parquet|47
+chexpert_0178338,Edema,CheXpert,train,178338,75.0,Male,AP,1,patient41820,Edema,CheXpert|train-00018-of-00023.parquet|34
+chexpert_0178310,Edema,CheXpert,train,178310,75.0,Male,AP,1,patient41820,Edema,CheXpert|train-00018-of-00023.parquet|34
+chexpert_0178315,Edema,CheXpert,train,178315,75.0,Male,AP,1,patient41820,Edema,CheXpert|train-00018-of-00023.parquet|34
+chexpert_0111604,Edema,CheXpert,train,111604,59.0,Male,AP,1,patient26753,Edema,CheXpert|train-00011-of-00023.parquet|47
+chexpert_0178304,Edema,CheXpert,train,178304,82.0,Female,AP,1,patient41819,Edema,CheXpert|train-00018-of-00023.parquet|34
+chexpert_0111609,Edema,CheXpert,train,111609,59.0,Male,AP,1,patient26753,Edema,CheXpert|train-00011-of-00023.parquet|47
+chexpert_0110740,Edema,CheXpert,train,110740,23.0,Female,AP,1,patient26561,Edema,CheXpert|train-00011-of-00023.parquet|38
+chexpert_0186651,Edema,CheXpert,train,186651,47.0,Female,AP,1,patient44390,Edema,CheXpert|train-00019-of-00023.parquet|20
+chexpert_0163805,Edema,CheXpert,train,163805,71.0,Male,AP,1,patient38228,Edema,CheXpert|train-00016-of-00023.parquet|83
+chexpert_0087883,Edema,CheXpert,train,87883,65.0,Male,AP,1,patient21088,Edema,CheXpert|train-00009-of-00023.parquet|4
+chexpert_0186646,Edema,CheXpert,train,186646,47.0,Female,AP,1,patient44390,Edema,CheXpert|train-00019-of-00023.parquet|20
+chexpert_0096272,Edema,CheXpert,train,96272,70.0,Male,AP,1,patient23162,Edema,CheXpert|train-00009-of-00023.parquet|88
+chexpert_0096256,Edema,CheXpert,train,96256,63.0,Male,AP,1,patient23159,Edema,CheXpert|train-00009-of-00023.parquet|88
+chexpert_0163806,Edema,CheXpert,train,163806,71.0,Male,AP,1,patient38228,Edema,CheXpert|train-00016-of-00023.parquet|83
+chexpert_0186626,Edema,CheXpert,train,186626,78.0,Female,AP,1,patient44386,Edema,CheXpert|train-00019-of-00023.parquet|20
+chexpert_0186647,Edema,CheXpert,train,186647,47.0,Female,AP,1,patient44390,Edema,CheXpert|train-00019-of-00023.parquet|20
+chexpert_0096271,Edema,CheXpert,train,96271,70.0,Male,AP,1,patient23162,Edema,CheXpert|train-00009-of-00023.parquet|88
+chexpert_0186652,Edema,CheXpert,train,186652,47.0,Female,AP,1,patient44390,Edema,CheXpert|train-00019-of-00023.parquet|20
+chexpert_0163802,Edema,CheXpert,train,163802,71.0,Male,AP,1,patient38228,Edema,CheXpert|train-00016-of-00023.parquet|83
+chexpert_0163804,Edema,CheXpert,train,163804,71.0,Male,AP,1,patient38228,Edema,CheXpert|train-00016-of-00023.parquet|83
+chexpert_0163744,Edema,CheXpert,train,163744,51.0,Female,AP,1,patient38212,Edema,CheXpert|train-00016-of-00023.parquet|83
+chexpert_0096255,Edema,CheXpert,train,96255,63.0,Male,AP,1,patient23159,Edema,CheXpert|train-00009-of-00023.parquet|88
+chexpert_0087876,Edema,CheXpert,train,87876,65.0,Male,AP,1,patient21088,Edema,CheXpert|train-00009-of-00023.parquet|4
+chexpert_0186642,Edema,CheXpert,train,186642,47.0,Female,AP,1,patient44390,Edema,CheXpert|train-00019-of-00023.parquet|20
+chexpert_0096259,Edema,CheXpert,train,96259,63.0,Male,AP,1,patient23159,Edema,CheXpert|train-00009-of-00023.parquet|88
+chexpert_0096317,Edema,CheXpert,train,96317,52.0,Female,PA,1,patient23177,Edema,CheXpert|train-00009-of-00023.parquet|88
+chexpert_0172535,Edema,CheXpert,train,172535,84.0,Male,AP,1,patient40269,Edema,CheXpert|train-00017-of-00023.parquet|73
+chexpert_0018643,Edema,CheXpert,train,18643,85.0,Male,AP,1,patient04653,Edema,CheXpert|train-00001-of-00023.parquet|89
+chexpert_0157550,Edema,CheXpert,train,157550,59.0,Male,AP,1,patient36915,Edema,CheXpert|train-00016-of-00023.parquet|21
+chexpert_0147593,Edema,CheXpert,train,147593,67.0,Male,AP,1,patient35139,Edema,CheXpert|train-00015-of-00023.parquet|18
+chexpert_0018669,Edema,CheXpert,train,18669,59.0,Male,AP,1,patient04654,Edema,CheXpert|train-00001-of-00023.parquet|89
+chexpert_0163048,Edema,CheXpert,train,163048,58.0,Female,AP,1,patient38055,Edema,CheXpert|train-00016-of-00023.parquet|76
+chexpert_0147561,Edema,CheXpert,train,147561,90.0,Female,AP,1,patient35134,Edema,CheXpert|train-00015-of-00023.parquet|18
+chexpert_0163069,Edema,CheXpert,train,163069,80.0,Female,AP,1,patient38061,Edema,CheXpert|train-00016-of-00023.parquet|76
+nih_0087498,Emphysema,NIH,train,87498,11.0,Female,PA,1,8468,Emphysema,NIH|train-00071-of-00073.parquet|2
+nih_0098696,Emphysema,NIH,valid,98696,42.0,Male,PA,1,18284,Emphysema,NIH|valid-00008-of-00010.parquet|0
+nih_0025552,Emphysema,NIH,train,25552,32.0,Male,PA,1,25612,Emphysema,NIH|train-00020-of-00073.parquet|9
+nih_0076248,Emphysema,NIH,train,76248,33.0,Male,AP,1,1701,Emphysema,NIH|train-00062-of-00073.parquet|0
+nih_0111659,Emphysema,NIH,test,111659,61.0,Female,PA,1,22431,Emphysema,NIH|test-00009-of-00010.parquet|6
+nih_0012586,Emphysema,NIH,train,12586,61.0,Male,PA,1,12298,Emphysema,NIH|train-00010-of-00073.parquet|2
+nih_0111907,Emphysema,NIH,test,111907,69.0,Female,PA,1,8594,Emphysema,NIH|test-00009-of-00010.parquet|9
+nih_0077074,Emphysema,NIH,train,77074,64.0,Male,PA,1,13684,Emphysema,NIH|train-00062-of-00073.parquet|8
+nih_0102360,Emphysema,NIH,test,102360,33.0,Female,PA,1,1248,Emphysema,NIH|test-00001-of-00010.parquet|3
+nih_0048593,Emphysema,NIH,train,48593,58.0,Male,AP,1,25849,Emphysema,NIH|train-00039-of-00073.parquet|6
+nih_0030445,Emphysema,NIH,train,30445,66.0,Male,PA,1,28180,Emphysema,NIH|train-00024-of-00073.parquet|9
+nih_0103002,Emphysema,NIH,test,103002,65.0,Male,PA,1,2935,Emphysema,NIH|test-00001-of-00010.parquet|9
+nih_0079564,Emphysema,NIH,train,79564,66.0,Male,PA,1,28180,Emphysema,NIH|train-00064-of-00073.parquet|9
+nih_0068573,Emphysema,NIH,train,68573,64.0,Male,AP,1,18055,Emphysema,NIH|train-00055-of-00073.parquet|9
+nih_0086853,Emphysema,NIH,train,86853,37.0,Male,PA,1,12648,Emphysema,NIH|train-00070-of-00073.parquet|8
+nih_0061795,Emphysema,NIH,train,61795,11.0,Female,PA,1,8468,Emphysema,NIH|train-00050-of-00073.parquet|3
+nih_0034300,Emphysema,NIH,train,34300,69.0,Female,AP,1,8594,Emphysema,NIH|train-00027-of-00073.parquet|11
+nih_0044938,Emphysema,NIH,train,44938,66.0,Male,AP,1,21127,Emphysema,NIH|train-00036-of-00073.parquet|6
+nih_0078244,Emphysema,NIH,train,78244,33.0,Male,AP,1,1701,Emphysema,NIH|train-00063-of-00073.parquet|8
+nih_0100272,Emphysema,NIH,valid,100272,67.0,Female,PA,1,29979,Emphysema,NIH|valid-00009-of-00010.parquet|4
+nih_0045589,Emphysema,NIH,train,45589,57.0,Male,PA,1,7750,Emphysema,NIH|train-00037-of-00073.parquet|1
+nih_0102861,Emphysema,NIH,test,102861,73.0,Male,AP,1,118,Emphysema,NIH|test-00001-of-00010.parquet|8
+nih_0072414,Emphysema,NIH,train,72414,50.0,Male,AP,1,27833,Emphysema,NIH|train-00058-of-00073.parquet|11
+nih_0024687,Emphysema,NIH,train,24687,71.0,Male,PA,1,21711,Emphysema,NIH|train-00020-of-00073.parquet|1
+nih_0073024,Emphysema,NIH,train,73024,28.0,Female,AP,1,3434,Emphysema,NIH|train-00059-of-00073.parquet|5
+nih_0027887,Emphysema,NIH,train,27887,86.0,Male,PA,1,312,Emphysema,NIH|train-00022-of-00073.parquet|8
+nih_0034177,Emphysema,NIH,train,34177,52.0,Male,PA,1,2536,Emphysema,NIH|train-00027-of-00073.parquet|9
+nih_0015009,Emphysema,NIH,train,15009,11.0,Female,AP,1,8468,Emphysema,NIH|train-00012-of-00073.parquet|2
+nih_0016133,Emphysema,NIH,train,16133,11.0,Female,PA,1,8468,Emphysema,NIH|train-00013-of-00073.parquet|1
+nih_0027928,Emphysema,NIH,train,27928,53.0,Female,PA,1,6138,Emphysema,NIH|train-00022-of-00073.parquet|8
+nih_0080824,Emphysema,NIH,train,80824,55.0,Male,AP,1,4469,Emphysema,NIH|train-00065-of-00073.parquet|9
+nih_0102212,Emphysema,NIH,test,102212,55.0,Male,PA,1,5523,Emphysema,NIH|test-00001-of-00010.parquet|1
+nih_0004405,Emphysema,NIH,train,4405,11.0,Female,PA,1,8468,Emphysema,NIH|train-00003-of-00073.parquet|7
+nih_0105736,Emphysema,NIH,test,105736,67.0,Male,PA,1,10128,Emphysema,NIH|test-00004-of-00010.parquet|3
+nih_0096131,Emphysema,NIH,valid,96131,63.0,Male,PA,1,14543,Emphysema,NIH|valid-00005-of-00010.parquet|8
+nih_0091248,Emphysema,NIH,valid,91248,73.0,Female,AP,1,27213,Emphysema,NIH|valid-00001-of-00010.parquet|4
+nih_0021509,Emphysema,NIH,train,21509,34.0,Male,AP,1,25612,Emphysema,NIH|train-00017-of-00073.parquet|6
+nih_0088000,Emphysema,NIH,train,88000,10.0,Female,AP,1,8468,Emphysema,NIH|train-00071-of-00073.parquet|7
+nih_0037745,Emphysema,NIH,train,37745,26.0,Female,AP,1,12511,Emphysema,NIH|train-00030-of-00073.parquet|8
+nih_0017812,Emphysema,NIH,train,17812,10.0,Female,AP,1,8468,Emphysema,NIH|train-00014-of-00073.parquet|6
+chexpert_0045010,Enlarged Cardiomediastinum,CheXpert,train,45010,57.0,Male,PA,1,patient10970,Enlarged Cardiomediastinum,CheXpert|train-00004-of-00023.parquet|61
+chexpert_0163798,Enlarged Cardiomediastinum,CheXpert,train,163798,79.0,Male,AP,1,patient38226,Enlarged Cardiomediastinum,CheXpert|train-00016-of-00023.parquet|83
+chexpert_0113932,Enlarged Cardiomediastinum,CheXpert,train,113932,52.0,Female,PA,1,patient27345,Enlarged Cardiomediastinum,CheXpert|train-00011-of-00023.parquet|70
+chexpert_0050631,Enlarged Cardiomediastinum,CheXpert,train,50631,58.0,Male,AP,1,patient12330,Enlarged Cardiomediastinum,CheXpert|train-00005-of-00023.parquet|20
+chexpert_0163119,Enlarged Cardiomediastinum,CheXpert,train,163119,60.0,Male,AP,1,patient38076,Enlarged Cardiomediastinum,CheXpert|train-00016-of-00023.parquet|76
+chexpert_0213262,Enlarged Cardiomediastinum,CheXpert,train,213262,82.0,Female,AP,1,patient57140,Enlarged Cardiomediastinum,CheXpert|train-00021-of-00023.parquet|92
+chexpert_0018630,Enlarged Cardiomediastinum,CheXpert,train,18630,75.0,Male,PA,1,patient04649,Enlarged Cardiomediastinum,CheXpert|train-00001-of-00023.parquet|89
+chexpert_0037974,Enlarged Cardiomediastinum,CheXpert,train,37974,90.0,Male,PA,1,patient09315,Enlarged Cardiomediastinum,CheXpert|train-00003-of-00023.parquet|88
+chexpert_0037976,Enlarged Cardiomediastinum,CheXpert,train,37976,90.0,Male,PA,1,patient09315,Enlarged Cardiomediastinum,CheXpert|train-00003-of-00023.parquet|88
+chexpert_0019354,Enlarged Cardiomediastinum,CheXpert,train,19354,51.0,Female,AP,1,patient04813,Enlarged Cardiomediastinum,CheXpert|train-00001-of-00023.parquet|96
+chexpert_0084467,Enlarged Cardiomediastinum,CheXpert,train,84467,78.0,Male,AP,1,patient20308,Enlarged Cardiomediastinum,CheXpert|train-00008-of-00023.parquet|67
+chexpert_0206116,Enlarged Cardiomediastinum,CheXpert,train,206116,81.0,Male,AP,1,patient52681,Enlarged Cardiomediastinum,CheXpert|train-00021-of-00023.parquet|21
+chexpert_0084469,Enlarged Cardiomediastinum,CheXpert,train,84469,78.0,Male,AP,1,patient20308,Enlarged Cardiomediastinum,CheXpert|train-00008-of-00023.parquet|67
+chexpert_0068348,Enlarged Cardiomediastinum,CheXpert,train,68348,33.0,Female,AP,1,patient16414,Enlarged Cardiomediastinum,CheXpert|train-00007-of-00023.parquet|3
+chexpert_0162053,Enlarged Cardiomediastinum,CheXpert,train,162053,48.0,Male,AP,1,patient37842,Enlarged Cardiomediastinum,CheXpert|train-00016-of-00023.parquet|66
+chexpert_0149369,Enlarged Cardiomediastinum,CheXpert,train,149369,58.0,Male,AP,1,patient35445,Enlarged Cardiomediastinum,CheXpert|train-00015-of-00023.parquet|36
+chexpert_0186400,Enlarged Cardiomediastinum,CheXpert,train,186400,84.0,Female,AP,1,patient44299,Enlarged Cardiomediastinum,CheXpert|train-00019-of-00023.parquet|18
+chexpert_0059567,Enlarged Cardiomediastinum,CheXpert,train,59567,60.0,Male,AP,1,patient14380,Enlarged Cardiomediastinum,CheXpert|train-00006-of-00023.parquet|12
+chexpert_0040753,Enlarged Cardiomediastinum,CheXpert,train,40753,32.0,Male,PA,1,patient10010,Enlarged Cardiomediastinum,CheXpert|train-00004-of-00023.parquet|18
+chexpert_0040715,Enlarged Cardiomediastinum,CheXpert,train,40715,30.0,Female,AP,1,patient10001,Enlarged Cardiomediastinum,CheXpert|train-00004-of-00023.parquet|18
+chexpert_0033977,Enlarged Cardiomediastinum,CheXpert,train,33977,29.0,Female,AP,1,patient08294,Enlarged Cardiomediastinum,CheXpert|train-00003-of-00023.parquet|48
+chexpert_0075085,Enlarged Cardiomediastinum,CheXpert,train,75085,50.0,Male,PA,1,patient18031,Enlarged Cardiomediastinum,CheXpert|train-00007-of-00023.parquet|70
+chexpert_0033978,Enlarged Cardiomediastinum,CheXpert,train,33978,29.0,Female,AP,1,patient08294,Enlarged Cardiomediastinum,CheXpert|train-00003-of-00023.parquet|48
+chexpert_0186399,Enlarged Cardiomediastinum,CheXpert,train,186399,83.0,Female,AP,1,patient44299,Enlarged Cardiomediastinum,CheXpert|train-00019-of-00023.parquet|18
+chexpert_0033979,Enlarged Cardiomediastinum,CheXpert,train,33979,33.0,Female,AP,1,patient08294,Enlarged Cardiomediastinum,CheXpert|train-00003-of-00023.parquet|48
+chexpert_0221050,Enlarged Cardiomediastinum,CheXpert,train,221050,72.0,Female,AP,1,patient62396,Enlarged Cardiomediastinum,CheXpert|train-00022-of-00023.parquet|73
+chexpert_0210155,Enlarged Cardiomediastinum,CheXpert,train,210155,25.0,Male,AP,1,patient55195,Enlarged Cardiomediastinum,CheXpert|train-00021-of-00023.parquet|61
+chexpert_0023091,Enlarged Cardiomediastinum,CheXpert,train,23091,58.0,Female,AP,1,patient05655,Enlarged Cardiomediastinum,CheXpert|train-00002-of-00023.parquet|36
+chexpert_0221500,Enlarged Cardiomediastinum,CheXpert,train,221500,88.0,Male,AP,1,patient62810,Enlarged Cardiomediastinum,CheXpert|train-00022-of-00023.parquet|77
+chexpert_0221021,Enlarged Cardiomediastinum,CheXpert,train,221021,30.0,Male,AP,1,patient62369,Enlarged Cardiomediastinum,CheXpert|train-00022-of-00023.parquet|73
+chexpert_0094960,Enlarged Cardiomediastinum,CheXpert,train,94960,84.0,Male,AP,1,patient22841,Enlarged Cardiomediastinum,CheXpert|train-00009-of-00023.parquet|75
+chexpert_0076634,Enlarged Cardiomediastinum,CheXpert,train,76634,70.0,Female,PA,1,patient18384,Enlarged Cardiomediastinum,CheXpert|train-00007-of-00023.parquet|86
+chexpert_0173673,Enlarged Cardiomediastinum,CheXpert,train,173673,90.0,Female,AP,1,patient40550,Enlarged Cardiomediastinum,CheXpert|train-00017-of-00023.parquet|85
+chexpert_0114209,Enlarged Cardiomediastinum,CheXpert,train,114209,72.0,Female,AP,1,patient27411,Enlarged Cardiomediastinum,CheXpert|train-00011-of-00023.parquet|73
+chexpert_0201883,Enlarged Cardiomediastinum,CheXpert,train,201883,64.0,Female,AP,1,patient50420,Enlarged Cardiomediastinum,CheXpert|train-00020-of-00023.parquet|76
+chexpert_0117594,Enlarged Cardiomediastinum,CheXpert,train,117594,32.0,Female,AP,1,patient28182,Enlarged Cardiomediastinum,CheXpert|train-00012-of-00023.parquet|10
+chexpert_0072904,Enlarged Cardiomediastinum,CheXpert,train,72904,33.0,Male,PA,1,patient17484,Enlarged Cardiomediastinum,CheXpert|train-00007-of-00023.parquet|49
+chexpert_0118889,Enlarged Cardiomediastinum,CheXpert,train,118889,49.0,Male,AP,1,patient28491,Enlarged Cardiomediastinum,CheXpert|train-00012-of-00023.parquet|23
+chexpert_0028023,Enlarged Cardiomediastinum,CheXpert,train,28023,39.0,Male,PA,1,patient06845,Enlarged Cardiomediastinum,CheXpert|train-00002-of-00023.parquet|85
+chexpert_0063411,Enlarged Cardiomediastinum,CheXpert,train,63411,65.0,Male,PA,1,patient15283,Enlarged Cardiomediastinum,CheXpert|train-00006-of-00023.parquet|51
+nih_0105148,Fibrosis,NIH,test,105148,54.0,Female,PA,1,1756,Fibrosis,NIH|test-00003-of-00010.parquet|8
+nih_0090016,Fibrosis,NIH,valid,90016,37.0,Female,PA,1,8806,Fibrosis,NIH|valid-00000-of-00010.parquet|3
+nih_0098681,Fibrosis,NIH,valid,98681,43.0,Male,PA,1,16684,Fibrosis,NIH|valid-00008-of-00010.parquet|0
+nih_0053188,Fibrosis,NIH,train,53188,73.0,Female,AP,1,5646,Fibrosis,NIH|train-00043-of-00073.parquet|3
+nih_0041282,Fibrosis,NIH,train,41282,36.0,Female,PA,1,10652,Fibrosis,NIH|train-00033-of-00073.parquet|7
+nih_0057972,Fibrosis,NIH,train,57972,67.0,Male,AP,1,14022,Fibrosis,NIH|train-00047-of-00073.parquet|2
+nih_0107643,Fibrosis,NIH,test,107643,25.0,Male,PA,1,1170,Fibrosis,NIH|test-00006-of-00010.parquet|0
+nih_0026885,Fibrosis,NIH,train,26885,56.0,Female,PA,1,14016,Fibrosis,NIH|train-00021-of-00073.parquet|10
+nih_0061822,Fibrosis,NIH,train,61822,34.0,Male,AP,1,13648,Fibrosis,NIH|train-00050-of-00073.parquet|3
+nih_0075574,Fibrosis,NIH,train,75574,53.0,Male,PA,1,5341,Fibrosis,NIH|train-00061-of-00073.parquet|6
+nih_0093373,Fibrosis,NIH,valid,93373,27.0,Female,PA,1,13582,Fibrosis,NIH|valid-00003-of-00010.parquet|3
+nih_0079598,Fibrosis,NIH,train,79598,35.0,Male,PA,1,316,Fibrosis,NIH|train-00064-of-00073.parquet|9
+nih_0106477,Fibrosis,NIH,test,106477,53.0,Female,PA,1,12445,Fibrosis,NIH|test-00004-of-00010.parquet|10
+nih_0048621,Fibrosis,NIH,train,48621,60.0,Female,PA,1,2622,Fibrosis,NIH|train-00039-of-00073.parquet|6
+nih_0029959,Fibrosis,NIH,train,29959,53.0,Female,PA,1,8981,Fibrosis,NIH|train-00024-of-00073.parquet|4
+nih_0073312,Fibrosis,NIH,train,73312,28.0,Male,PA,1,16975,Fibrosis,NIH|train-00059-of-00073.parquet|8
+nih_0094597,Fibrosis,NIH,valid,94597,64.0,Male,PA,1,12543,Fibrosis,NIH|valid-00004-of-00010.parquet|4
+nih_0094384,Fibrosis,NIH,valid,94384,65.0,Male,AP,1,14022,Fibrosis,NIH|valid-00004-of-00010.parquet|2
+nih_0079364,Fibrosis,NIH,train,79364,64.0,Male,PA,1,12298,Fibrosis,NIH|train-00064-of-00073.parquet|7
+nih_0006386,Fibrosis,NIH,train,6386,62.0,Male,PA,1,6388,Fibrosis,NIH|train-00005-of-00073.parquet|2
+nih_0016027,Fibrosis,NIH,train,16027,63.0,Male,AP,1,22069,Fibrosis,NIH|train-00013-of-00073.parquet|0
+nih_0016922,Fibrosis,NIH,train,16922,66.0,Male,AP,1,14022,Fibrosis,NIH|train-00013-of-00073.parquet|9
+nih_0050843,Fibrosis,NIH,train,50843,46.0,Female,PA,1,8688,Fibrosis,NIH|train-00041-of-00073.parquet|4
+nih_0053561,Fibrosis,NIH,train,53561,43.0,Female,PA,1,2285,Fibrosis,NIH|train-00043-of-00073.parquet|7
+nih_0090755,Fibrosis,NIH,valid,90755,66.0,Male,PA,1,1229,Fibrosis,NIH|valid-00000-of-00010.parquet|10
+nih_0057378,Fibrosis,NIH,train,57378,44.0,Male,PA,1,10042,Fibrosis,NIH|train-00046-of-00073.parquet|8
+nih_0037900,Fibrosis,NIH,train,37900,33.0,Male,PA,1,13648,Fibrosis,NIH|train-00030-of-00073.parquet|10
+nih_0060890,Fibrosis,NIH,train,60890,49.0,Female,PA,1,9917,Fibrosis,NIH|train-00049-of-00073.parquet|6
+nih_0095011,Fibrosis,NIH,valid,95011,67.0,Male,AP,1,14022,Fibrosis,NIH|valid-00004-of-00010.parquet|8
+nih_0073199,Fibrosis,NIH,train,73199,69.0,Female,PA,1,529,Fibrosis,NIH|train-00059-of-00073.parquet|6
+nih_0014779,Fibrosis,NIH,train,14779,31.0,Male,PA,1,10563,Fibrosis,NIH|train-00012-of-00073.parquet|0
+nih_0056393,Fibrosis,NIH,train,56393,44.0,Male,PA,1,6188,Fibrosis,NIH|train-00045-of-00073.parquet|10
+nih_0103404,Fibrosis,NIH,test,103404,33.0,Male,PA,1,12778,Fibrosis,NIH|test-00002-of-00010.parquet|2
+nih_0077708,Fibrosis,NIH,train,77708,52.0,Male,PA,1,571,Fibrosis,NIH|train-00063-of-00073.parquet|2
+nih_0005648,Fibrosis,NIH,train,5648,54.0,Female,PA,1,5923,Fibrosis,NIH|train-00004-of-00073.parquet|7
+nih_0103041,Fibrosis,NIH,test,103041,44.0,Male,PA,1,10042,Fibrosis,NIH|test-00001-of-00010.parquet|10
+nih_0062693,Fibrosis,NIH,train,62693,75.0,Male,PA,1,11376,Fibrosis,NIH|train-00051-of-00073.parquet|0
+nih_0030690,Fibrosis,NIH,train,30690,85.0,Female,PA,1,6370,Fibrosis,NIH|train-00024-of-00073.parquet|11
+nih_0031291,Fibrosis,NIH,train,31291,78.0,Female,PA,1,17166,Fibrosis,NIH|train-00025-of-00073.parquet|5
+nih_0103446,Fibrosis,NIH,test,103446,63.0,Male,PA,1,8252,Fibrosis,NIH|test-00002-of-00010.parquet|2
+chexpert_0050632,Fracture,CheXpert,train,50632,56.0,Male,AP,1,patient12330,Fracture,CheXpert|train-00005-of-00023.parquet|20
+chexpert_0050629,Fracture,CheXpert,train,50629,52.0,Male,AP,1,patient12330,Fracture,CheXpert|train-00005-of-00023.parquet|20
+chexpert_0050627,Fracture,CheXpert,train,50627,52.0,Male,AP,1,patient12330,Fracture,CheXpert|train-00005-of-00023.parquet|20
+chexpert_0050625,Fracture,CheXpert,train,50625,52.0,Male,PA,1,patient12330,Fracture,CheXpert|train-00005-of-00023.parquet|20
+chexpert_0147602,Fracture,CheXpert,train,147602,47.0,Male,AP,1,patient35143,Fracture,CheXpert|train-00015-of-00023.parquet|18
+chexpert_0110638,Fracture,CheXpert,train,110638,39.0,Male,AP,1,patient26540,Fracture,CheXpert|train-00011-of-00023.parquet|37
+chexpert_0034092,Fracture,CheXpert,train,34092,53.0,Male,AP,1,patient08318,Fracture,CheXpert|train-00003-of-00023.parquet|49
+chexpert_0034106,Fracture,CheXpert,train,34106,53.0,Male,AP,1,patient08318,Fracture,CheXpert|train-00003-of-00023.parquet|49
+chexpert_0034095,Fracture,CheXpert,train,34095,53.0,Male,AP,1,patient08318,Fracture,CheXpert|train-00003-of-00023.parquet|49
+chexpert_0110403,Fracture,CheXpert,train,110403,68.0,Male,PA,1,patient26505,Fracture,CheXpert|train-00011-of-00023.parquet|35
+chexpert_0061456,Fracture,CheXpert,train,61456,75.0,Male,PA,1,patient14827,Fracture,CheXpert|train-00006-of-00023.parquet|31
+chexpert_0049265,Fracture,CheXpert,train,49265,47.0,Male,AP,1,patient11962,Fracture,CheXpert|train-00005-of-00023.parquet|6
+chexpert_0206177,Fracture,CheXpert,train,206177,90.0,Female,AP,1,patient52718,Fracture,CheXpert|train-00021-of-00023.parquet|21
+chexpert_0206361,Fracture,CheXpert,train,206361,39.0,Male,AP,1,patient52834,Fracture,CheXpert|train-00021-of-00023.parquet|23
+chexpert_0206362,Fracture,CheXpert,train,206362,39.0,Male,AP,1,patient52834,Fracture,CheXpert|train-00021-of-00023.parquet|23
+chexpert_0175809,Fracture,CheXpert,train,175809,68.0,Male,AP,1,patient41150,Fracture,CheXpert|train-00018-of-00023.parquet|9
+chexpert_0000662,Fracture,CheXpert,train,662,86.0,Male,PA,1,patient00158,Fracture,CheXpert|train-00000-of-00023.parquet|6
+chexpert_0204951,Fracture,CheXpert,train,204951,90.0,Female,AP,1,patient51953,Fracture,CheXpert|train-00021-of-00023.parquet|9
+chexpert_0000663,Fracture,CheXpert,train,663,86.0,Male,PA,1,patient00158,Fracture,CheXpert|train-00000-of-00023.parquet|6
+chexpert_0217048,Fracture,CheXpert,train,217048,44.0,Female,AP,1,patient59461,Fracture,CheXpert|train-00022-of-00023.parquet|33
+chexpert_0162025,Fracture,CheXpert,train,162025,56.0,Female,AP,1,patient37837,Fracture,CheXpert|train-00016-of-00023.parquet|66
+chexpert_0040728,Fracture,CheXpert,train,40728,59.0,Female,AP,1,patient10005,Fracture,CheXpert|train-00004-of-00023.parquet|18
+chexpert_0162030,Fracture,CheXpert,train,162030,43.0,Male,AP,1,patient37838,Fracture,CheXpert|train-00016-of-00023.parquet|66
+chexpert_0084299,Fracture,CheXpert,train,84299,54.0,Male,AP,1,patient20266,Fracture,CheXpert|train-00008-of-00023.parquet|65
+chexpert_0082589,Fracture,CheXpert,train,82589,75.0,Female,PA,1,patient19896,Fracture,CheXpert|train-00008-of-00023.parquet|48
+chexpert_0206587,Fracture,CheXpert,train,206587,42.0,Female,AP,1,patient52980,Fracture,CheXpert|train-00021-of-00023.parquet|25
+chexpert_0017688,Fracture,CheXpert,train,17688,38.0,Female,PA,1,patient04424,Fracture,CheXpert|train-00001-of-00023.parquet|79
+chexpert_0165121,Fracture,CheXpert,train,165121,55.0,Male,AP,1,patient38517,Fracture,CheXpert|train-00016-of-00023.parquet|96
+chexpert_0084300,Fracture,CheXpert,train,84300,54.0,Male,AP,1,patient20266,Fracture,CheXpert|train-00008-of-00023.parquet|65
+chexpert_0115313,Fracture,CheXpert,train,115313,57.0,Male,PA,1,patient27653,Fracture,CheXpert|train-00011-of-00023.parquet|84
+chexpert_0128994,Fracture,CheXpert,train,128994,55.0,Male,PA,1,patient30896,Fracture,CheXpert|train-00013-of-00023.parquet|27
+chexpert_0206554,Fracture,CheXpert,train,206554,30.0,Male,AP,1,patient52961,Fracture,CheXpert|train-00021-of-00023.parquet|25
+chexpert_0221442,Fracture,CheXpert,train,221442,60.0,Female,AP,1,patient62756,Fracture,CheXpert|train-00022-of-00023.parquet|77
+chexpert_0094929,Fracture,CheXpert,train,94929,45.0,Male,AP,1,patient22834,Fracture,CheXpert|train-00009-of-00023.parquet|75
+chexpert_0117592,Fracture,CheXpert,train,117592,33.0,Female,PA,1,patient28182,Fracture,CheXpert|train-00012-of-00023.parquet|10
+chexpert_0072957,Fracture,CheXpert,train,72957,34.0,Female,AP,1,patient17499,Fracture,CheXpert|train-00007-of-00023.parquet|49
+chexpert_0218136,Fracture,CheXpert,train,218136,72.0,Male,AP,1,patient60158,Fracture,CheXpert|train-00022-of-00023.parquet|44
+chexpert_0095341,Fracture,CheXpert,train,95341,19.0,Male,PA,1,patient22922,Fracture,CheXpert|train-00009-of-00023.parquet|79
+chexpert_0127061,Fracture,CheXpert,train,127061,63.0,Female,PA,1,patient30437,Fracture,CheXpert|train-00013-of-00023.parquet|7
+chexpert_0212787,Fracture,CheXpert,train,212787,86.0,Female,AP,1,patient56840,Fracture,CheXpert|train-00021-of-00023.parquet|87
+nih_0055849,Hernia,NIH,train,55849,42.0,Female,PA,1,11922,Hernia,NIH|train-00045-of-00073.parquet|5
+nih_0035144,Hernia,NIH,train,35144,65.0,Male,PA,1,8508,Hernia,NIH|train-00028-of-00073.parquet|7
+nih_0090604,Hernia,NIH,valid,90604,26.0,Male,PA,1,14125,Hernia,NIH|valid-00000-of-00010.parquet|9
+nih_0015739,Hernia,NIH,train,15739,59.0,Female,PA,1,19850,Hernia,NIH|train-00012-of-00073.parquet|9
+nih_0002486,Hernia,NIH,train,2486,49.0,Male,PA,1,20405,Hernia,NIH|train-00002-of-00073.parquet|0
+nih_0094369,Hernia,NIH,valid,94369,57.0,Male,AP,1,5195,Hernia,NIH|valid-00004-of-00010.parquet|1
+nih_0006461,Hernia,NIH,train,6461,82.0,Male,PA,1,13278,Hernia,NIH|train-00005-of-00073.parquet|3
+nih_0038701,Hernia,NIH,train,38701,60.0,Male,PA,1,27403,Hernia,NIH|train-00031-of-00073.parquet|6
+nih_0003928,Hernia,NIH,train,3928,52.0,Female,PA,1,25599,Hernia,NIH|train-00003-of-00073.parquet|2
+nih_0042629,Hernia,NIH,train,42629,58.0,Male,PA,1,17755,Hernia,NIH|train-00034-of-00073.parquet|8
+chexpert_0116977,Lung Lesion,CheXpert,train,116977,58.0,Male,AP,1,patient28014,Lung Lesion,CheXpert|train-00012-of-00023.parquet|4
+chexpert_0045040,Lung Lesion,CheXpert,train,45040,57.0,Male,AP,1,patient10970,Lung Lesion,CheXpert|train-00004-of-00023.parquet|61
+chexpert_0092441,Lung Lesion,CheXpert,train,92441,47.0,Male,PA,1,patient22185,Lung Lesion,CheXpert|train-00009-of-00023.parquet|50
+chexpert_0190472,Lung Lesion,CheXpert,train,190472,83.0,Male,AP,1,patient45683,Lung Lesion,CheXpert|train-00019-of-00023.parquet|59
+chexpert_0084464,Lung Lesion,CheXpert,train,84464,80.0,Male,AP,1,patient20308,Lung Lesion,CheXpert|train-00008-of-00023.parquet|67
+chexpert_0206128,Lung Lesion,CheXpert,train,206128,84.0,Male,AP,1,patient52690,Lung Lesion,CheXpert|train-00021-of-00023.parquet|21
+chexpert_0200664,Lung Lesion,CheXpert,train,200664,59.0,Male,AP,1,patient49832,Lung Lesion,CheXpert|train-00020-of-00023.parquet|63
+chexpert_0005439,Lung Lesion,CheXpert,train,5439,53.0,Male,PA,1,patient01345,Lung Lesion,CheXpert|train-00000-of-00023.parquet|54
+chexpert_0200663,Lung Lesion,CheXpert,train,200663,58.0,Male,AP,1,patient49832,Lung Lesion,CheXpert|train-00020-of-00023.parquet|63
+chexpert_0109170,Lung Lesion,CheXpert,train,109170,61.0,Female,PA,1,patient26217,Lung Lesion,CheXpert|train-00011-of-00023.parquet|23
+chexpert_0128112,Lung Lesion,CheXpert,train,128112,79.0,Male,PA,1,patient30668,Lung Lesion,CheXpert|train-00013-of-00023.parquet|18
+chexpert_0148855,Lung Lesion,CheXpert,train,148855,69.0,Male,AP,1,patient35358,Lung Lesion,CheXpert|train-00015-of-00023.parquet|31
+chexpert_0206556,Lung Lesion,CheXpert,train,206556,76.0,Male,AP,1,patient52963,Lung Lesion,CheXpert|train-00021-of-00023.parquet|25
+chexpert_0114173,Lung Lesion,CheXpert,train,114173,29.0,Female,PA,1,patient27404,Lung Lesion,CheXpert|train-00011-of-00023.parquet|73
+chexpert_0171320,Lung Lesion,CheXpert,train,171320,69.0,Female,AP,1,patient39951,Lung Lesion,CheXpert|train-00017-of-00023.parquet|61
+chexpert_0061800,Lung Lesion,CheXpert,train,61800,57.0,Male,PA,1,patient14911,Lung Lesion,CheXpert|train-00006-of-00023.parquet|35
+chexpert_0206558,Lung Lesion,CheXpert,train,206558,76.0,Male,AP,1,patient52963,Lung Lesion,CheXpert|train-00021-of-00023.parquet|25
+chexpert_0138749,Lung Lesion,CheXpert,train,138749,82.0,Male,AP,1,patient33317,Lung Lesion,CheXpert|train-00014-of-00023.parquet|27
+chexpert_0017625,Lung Lesion,CheXpert,train,17625,48.0,Female,PA,1,patient04401,Lung Lesion,CheXpert|train-00001-of-00023.parquet|79
+chexpert_0206557,Lung Lesion,CheXpert,train,206557,76.0,Male,AP,1,patient52963,Lung Lesion,CheXpert|train-00021-of-00023.parquet|25
+chexpert_0072903,Lung Lesion,CheXpert,train,72903,33.0,Male,AP,1,patient17484,Lung Lesion,CheXpert|train-00007-of-00023.parquet|49
+chexpert_0219294,Lung Lesion,CheXpert,train,219294,27.0,Female,AP,1,patient60795,Lung Lesion,CheXpert|train-00022-of-00023.parquet|55
+chexpert_0015896,Lung Lesion,CheXpert,train,15896,31.0,Female,AP,1,patient03983,Lung Lesion,CheXpert|train-00001-of-00023.parquet|61
+chexpert_0145056,Lung Lesion,CheXpert,train,145056,49.0,Male,AP,1,patient34760,Lung Lesion,CheXpert|train-00014-of-00023.parquet|90
+chexpert_0197524,Lung Lesion,CheXpert,train,197524,72.0,Female,AP,1,patient48517,Lung Lesion,CheXpert|train-00020-of-00023.parquet|32
+chexpert_0015876,Lung Lesion,CheXpert,train,15876,33.0,Female,PA,1,patient03977,Lung Lesion,CheXpert|train-00001-of-00023.parquet|61
+chexpert_0088476,Lung Lesion,CheXpert,train,88476,82.0,Male,PA,1,patient21238,Lung Lesion,CheXpert|train-00009-of-00023.parquet|10
+chexpert_0088478,Lung Lesion,CheXpert,train,88478,85.0,Male,PA,1,patient21238,Lung Lesion,CheXpert|train-00009-of-00023.parquet|10
+chexpert_0216984,Lung Lesion,CheXpert,train,216984,53.0,Female,AP,1,patient59424,Lung Lesion,CheXpert|train-00022-of-00023.parquet|32
+chexpert_0126186,Lung Lesion,CheXpert,train,126186,37.0,Male,PA,1,patient30236,Lung Lesion,CheXpert|train-00012-of-00023.parquet|96
+chexpert_0141311,Lung Lesion,CheXpert,train,141311,32.0,Male,PA,1,patient33957,Lung Lesion,CheXpert|train-00014-of-00023.parquet|53
+chexpert_0179273,Lung Lesion,CheXpert,train,179273,72.0,Female,AP,1,patient42105,Lung Lesion,CheXpert|train-00018-of-00023.parquet|44
+chexpert_0061218,Lung Lesion,CheXpert,train,61218,28.0,Female,PA,1,patient14766,Lung Lesion,CheXpert|train-00006-of-00023.parquet|29
+chexpert_0061230,Lung Lesion,CheXpert,train,61230,90.0,Male,AP,1,patient14770,Lung Lesion,CheXpert|train-00006-of-00023.parquet|29
+chexpert_0061229,Lung Lesion,CheXpert,train,61229,90.0,Male,AP,1,patient14770,Lung Lesion,CheXpert|train-00006-of-00023.parquet|29
+chexpert_0129206,Lung Lesion,CheXpert,train,129206,58.0,Male,PA,1,patient30946,Lung Lesion,CheXpert|train-00013-of-00023.parquet|29
+chexpert_0078518,Lung Lesion,CheXpert,train,78518,78.0,Male,PA,1,patient18855,Lung Lesion,CheXpert|train-00008-of-00023.parquet|8
+chexpert_0183443,Lung Lesion,CheXpert,train,183443,65.0,Male,AP,1,patient43346,Lung Lesion,CheXpert|train-00018-of-00023.parquet|85
+chexpert_0075701,Lung Lesion,CheXpert,train,75701,51.0,Male,PA,1,patient18167,Lung Lesion,CheXpert|train-00007-of-00023.parquet|77
+chexpert_0043657,Lung Lesion,CheXpert,train,43657,82.0,Female,AP,1,patient10681,Lung Lesion,CheXpert|train-00004-of-00023.parquet|48
+chexpert_0089926,Lung Opacity,CheXpert,train,89926,37.0,Male,PA,1,patient21620,Lung Opacity,CheXpert|train-00009-of-00023.parquet|25
+chexpert_0001917,Lung Opacity,CheXpert,train,1917,29.0,Female,PA,1,patient00467,Lung Opacity,CheXpert|train-00000-of-00023.parquet|19
+chexpert_0117001,Lung Opacity,CheXpert,train,117001,59.0,Female,AP,1,patient28015,Lung Opacity,CheXpert|train-00012-of-00023.parquet|4
+chexpert_0116975,Lung Opacity,CheXpert,train,116975,61.0,Male,AP,1,patient28014,Lung Opacity,CheXpert|train-00012-of-00023.parquet|4
+chexpert_0117012,Lung Opacity,CheXpert,train,117012,62.0,Female,AP,1,patient28015,Lung Opacity,CheXpert|train-00012-of-00023.parquet|4
+chexpert_0116980,Lung Opacity,CheXpert,train,116980,67.0,Female,PA,1,patient28015,Lung Opacity,CheXpert|train-00012-of-00023.parquet|4
+chexpert_0114802,Lung Opacity,CheXpert,train,114802,20.0,Male,AP,1,patient27543,Lung Opacity,CheXpert|train-00011-of-00023.parquet|79
+chexpert_0114830,Lung Opacity,CheXpert,train,114830,20.0,Male,AP,1,patient27543,Lung Opacity,CheXpert|train-00011-of-00023.parquet|79
+chexpert_0061129,Lung Opacity,CheXpert,train,61129,40.0,Male,AP,1,patient14748,Lung Opacity,CheXpert|train-00006-of-00023.parquet|28
+chexpert_0061141,Lung Opacity,CheXpert,train,61141,40.0,Male,AP,1,patient14748,Lung Opacity,CheXpert|train-00006-of-00023.parquet|28
+chexpert_0061138,Lung Opacity,CheXpert,train,61138,40.0,Male,AP,1,patient14748,Lung Opacity,CheXpert|train-00006-of-00023.parquet|28
+chexpert_0061152,Lung Opacity,CheXpert,train,61152,40.0,Male,AP,1,patient14748,Lung Opacity,CheXpert|train-00006-of-00023.parquet|28
+chexpert_0061122,Lung Opacity,CheXpert,train,61122,40.0,Male,AP,1,patient14748,Lung Opacity,CheXpert|train-00006-of-00023.parquet|28
+chexpert_0061131,Lung Opacity,CheXpert,train,61131,40.0,Male,AP,1,patient14748,Lung Opacity,CheXpert|train-00006-of-00023.parquet|28
+chexpert_0178268,Lung Opacity,CheXpert,train,178268,37.0,Male,AP,1,patient41811,Lung Opacity,CheXpert|train-00018-of-00023.parquet|34
+chexpert_0111556,Lung Opacity,CheXpert,train,111556,52.0,Female,AP,1,patient26748,Lung Opacity,CheXpert|train-00011-of-00023.parquet|47
+chexpert_0111592,Lung Opacity,CheXpert,train,111592,59.0,Male,AP,1,patient26753,Lung Opacity,CheXpert|train-00011-of-00023.parquet|47
+chexpert_0111610,Lung Opacity,CheXpert,train,111610,59.0,Male,AP,1,patient26753,Lung Opacity,CheXpert|train-00011-of-00023.parquet|47
+chexpert_0178263,Lung Opacity,CheXpert,train,178263,64.0,Male,AP,1,patient41810,Lung Opacity,CheXpert|train-00018-of-00023.parquet|34
+chexpert_0111560,Lung Opacity,CheXpert,train,111560,52.0,Female,AP,1,patient26748,Lung Opacity,CheXpert|train-00011-of-00023.parquet|47
+chexpert_0171223,Lung Opacity,CheXpert,train,171223,53.0,Female,AP,1,patient39923,Lung Opacity,CheXpert|train-00017-of-00023.parquet|60
+chexpert_0171208,Lung Opacity,CheXpert,train,171208,56.0,Female,AP,1,patient39917,Lung Opacity,CheXpert|train-00017-of-00023.parquet|60
+chexpert_0111624,Lung Opacity,CheXpert,train,111624,62.0,Male,AP,1,patient26753,Lung Opacity,CheXpert|train-00011-of-00023.parquet|47
+chexpert_0178312,Lung Opacity,CheXpert,train,178312,75.0,Male,AP,1,patient41820,Lung Opacity,CheXpert|train-00018-of-00023.parquet|34
+chexpert_0111613,Lung Opacity,CheXpert,train,111613,59.0,Male,AP,1,patient26753,Lung Opacity,CheXpert|train-00011-of-00023.parquet|47
+chexpert_0171222,Lung Opacity,CheXpert,train,171222,53.0,Female,AP,1,patient39923,Lung Opacity,CheXpert|train-00017-of-00023.parquet|60
+chexpert_0171137,Lung Opacity,CheXpert,train,171137,53.0,Female,AP,1,patient39900,Lung Opacity,CheXpert|train-00017-of-00023.parquet|60
+chexpert_0171139,Lung Opacity,CheXpert,train,171139,53.0,Female,AP,1,patient39900,Lung Opacity,CheXpert|train-00017-of-00023.parquet|60
+chexpert_0171195,Lung Opacity,CheXpert,train,171195,56.0,Female,AP,1,patient39917,Lung Opacity,CheXpert|train-00017-of-00023.parquet|60
+chexpert_0171138,Lung Opacity,CheXpert,train,171138,53.0,Female,AP,1,patient39900,Lung Opacity,CheXpert|train-00017-of-00023.parquet|60
+chexpert_0178262,Lung Opacity,CheXpert,train,178262,64.0,Male,AP,1,patient41810,Lung Opacity,CheXpert|train-00018-of-00023.parquet|34
+chexpert_0171220,Lung Opacity,CheXpert,train,171220,53.0,Female,AP,1,patient39923,Lung Opacity,CheXpert|train-00017-of-00023.parquet|60
+chexpert_0111561,Lung Opacity,CheXpert,train,111561,52.0,Female,AP,1,patient26748,Lung Opacity,CheXpert|train-00011-of-00023.parquet|47
+chexpert_0111620,Lung Opacity,CheXpert,train,111620,61.0,Male,AP,1,patient26753,Lung Opacity,CheXpert|train-00011-of-00023.parquet|47
+nih_0105158,Lung Opacity,NIH,test,105158,72.0,Female,AP,1,20213,Lung Opacity,NIH|test-00003-of-00010.parquet|8
+chexpert_0110722,Lung Opacity,CheXpert,train,110722,39.0,Female,AP,1,patient26558,Lung Opacity,CheXpert|train-00011-of-00023.parquet|38
+nih_0105167,Lung Opacity,NIH,test,105167,54.0,Female,PA,1,23408,Lung Opacity,NIH|test-00003-of-00010.parquet|8
+chexpert_0045025,Lung Opacity,CheXpert,train,45025,57.0,Male,AP,1,patient10970,Lung Opacity,CheXpert|train-00004-of-00023.parquet|61
+chexpert_0110737,Lung Opacity,CheXpert,train,110737,23.0,Female,AP,1,patient26561,Lung Opacity,CheXpert|train-00011-of-00023.parquet|38
+nih_0105080,Lung Opacity,NIH,test,105080,21.0,Female,PA,1,10054,Lung Opacity,NIH|test-00003-of-00010.parquet|8
+nih_0105129,Mass,NIH,test,105129,44.0,Female,PA,1,7731,Mass,NIH|test-00003-of-00010.parquet|8
+nih_0087533,Mass,NIH,train,87533,75.0,Male,AP,1,8429,Mass,NIH|train-00071-of-00073.parquet|2
+nih_0084908,Mass,NIH,train,84908,55.0,Female,PA,1,29938,Mass,NIH|train-00069-of-00073.parquet|1
+nih_0084967,Mass,NIH,train,84967,67.0,Male,PA,1,11144,Mass,NIH|train-00069-of-00073.parquet|1
+nih_0054519,Mass,NIH,train,54519,26.0,Male,PA,1,28654,Mass,NIH|train-00044-of-00073.parquet|4
+nih_0025554,Mass,NIH,train,25554,55.0,Female,PA,1,21137,Mass,NIH|train-00020-of-00073.parquet|9
+nih_0003759,Mass,NIH,train,3759,39.0,Female,PA,1,1017,Mass,NIH|train-00003-of-00073.parquet|0
+nih_0049439,Mass,NIH,train,49439,55.0,Female,AP,1,7757,Mass,NIH|train-00040-of-00073.parquet|2
+nih_0071329,Mass,NIH,train,71329,61.0,Male,AP,1,16544,Mass,NIH|train-00058-of-00073.parquet|0
+nih_0058035,Mass,NIH,train,58035,80.0,Male,AP,1,29343,Mass,NIH|train-00047-of-00073.parquet|2
+nih_0041271,Mass,NIH,train,41271,34.0,Male,PA,1,13648,Mass,NIH|train-00033-of-00073.parquet|7
+nih_0107713,Mass,NIH,test,107713,36.0,Female,PA,1,17050,Mass,NIH|test-00006-of-00010.parquet|0
+nih_0061405,Mass,NIH,train,61405,50.0,Male,PA,1,8807,Mass,NIH|train-00049-of-00073.parquet|11
+nih_0035778,Mass,NIH,train,35778,54.0,Female,AP,1,2361,Mass,NIH|train-00029-of-00073.parquet|1
+nih_0111919,Mass,NIH,test,111919,54.0,Female,AP,1,2361,Mass,NIH|test-00009-of-00010.parquet|9
+nih_0049370,Mass,NIH,train,49370,50.0,Female,PA,1,11939,Mass,NIH|train-00040-of-00073.parquet|2
+nih_0076233,Mass,NIH,train,76233,62.0,Male,AP,1,14663,Mass,NIH|train-00062-of-00073.parquet|0
+nih_0047357,Mass,NIH,train,47357,42.0,Male,PA,1,18284,Mass,NIH|train-00038-of-00073.parquet|6
+nih_0102353,Mass,NIH,test,102353,60.0,Male,AP,1,8295,Mass,NIH|test-00001-of-00010.parquet|3
+nih_0049391,Mass,NIH,train,49391,45.0,Male,PA,1,7460,Mass,NIH|train-00040-of-00073.parquet|2
+nih_0100771,Mass,NIH,valid,100771,40.0,Male,AP,1,19373,Mass,NIH|valid-00009-of-00010.parquet|9
+nih_0059770,Mass,NIH,train,59770,39.0,Male,AP,1,19373,Mass,NIH|train-00048-of-00073.parquet|7
+nih_0000195,Mass,NIH,train,195,42.0,Female,AP,1,17234,Mass,NIH|train-00000-of-00073.parquet|1
+nih_0061356,Mass,NIH,train,61356,34.0,Male,AP,1,13648,Mass,NIH|train-00049-of-00073.parquet|11
+nih_0073657,Mass,NIH,train,73657,49.0,Female,PA,1,21972,Mass,NIH|train-00059-of-00073.parquet|11
+nih_0025282,Mass,NIH,train,25282,67.0,Male,AP,1,22837,Mass,NIH|train-00020-of-00073.parquet|7
+nih_0035488,Mass,NIH,train,35488,50.0,Male,AP,1,10294,Mass,NIH|train-00028-of-00073.parquet|10
+nih_0059588,Mass,NIH,train,59588,24.0,Male,PA,1,11157,Mass,NIH|train-00048-of-00073.parquet|5
+nih_0009674,Mass,NIH,train,9674,50.0,Male,AP,1,27833,Mass,NIH|train-00007-of-00073.parquet|10
+nih_0044925,Mass,NIH,train,44925,68.0,Male,PA,1,7936,Mass,NIH|train-00036-of-00073.parquet|6
+nih_0100643,Mass,NIH,valid,100643,73.0,Male,PA,1,7359,Mass,NIH|valid-00009-of-00010.parquet|8
+nih_0104608,Mass,NIH,test,104608,47.0,Female,PA,1,19145,Mass,NIH|test-00003-of-00010.parquet|3
+nih_0093361,Mass,NIH,valid,93361,65.0,Male,PA,1,22837,Mass,NIH|valid-00003-of-00010.parquet|3
+nih_0068549,Mass,NIH,train,68549,36.0,Female,AP,1,17050,Mass,NIH|train-00055-of-00073.parquet|9
+nih_0026530,Mass,NIH,train,26530,43.0,Female,PA,1,2383,Mass,NIH|train-00021-of-00073.parquet|7
+nih_0104650,Mass,NIH,test,104650,66.0,Female,PA,1,17089,Mass,NIH|test-00003-of-00010.parquet|3
+nih_0069083,Mass,NIH,train,69083,41.0,Male,AP,1,18091,Mass,NIH|train-00056-of-00073.parquet|2
+nih_0048024,Mass,NIH,train,48024,22.0,Male,PA,1,20146,Mass,NIH|train-00039-of-00073.parquet|0
+nih_0078226,Mass,NIH,train,78226,42.0,Male,AP,1,13078,Mass,NIH|train-00063-of-00073.parquet|8
+nih_0045793,Mass,NIH,train,45793,36.0,Female,PA,1,6700,Mass,NIH|train-00037-of-00073.parquet|3
+nih_0105132,Nodule,NIH,test,105132,70.0,Female,PA,1,27551,Nodule,NIH|test-00003-of-00010.parquet|8
+nih_0090026,Nodule,NIH,valid,90026,68.0,Female,AP,1,415,Nodule,NIH|valid-00000-of-00010.parquet|3
+nih_0090023,Nodule,NIH,valid,90023,48.0,Male,PA,1,15105,Nodule,NIH|valid-00000-of-00010.parquet|3
+nih_0091663,Nodule,NIH,valid,91663,43.0,Male,AP,1,15649,Nodule,NIH|valid-00001-of-00010.parquet|8
+nih_0098751,Nodule,NIH,valid,98751,62.0,Male,AP,1,14663,Nodule,NIH|valid-00008-of-00010.parquet|0
+nih_0025486,Nodule,NIH,train,25486,59.0,Female,PA,1,12659,Nodule,NIH|train-00020-of-00073.parquet|9
+nih_0098746,Nodule,NIH,valid,98746,64.0,Male,PA,1,13837,Nodule,NIH|valid-00008-of-00010.parquet|0
+nih_0025516,Nodule,NIH,train,25516,76.0,Female,PA,1,1093,Nodule,NIH|train-00020-of-00073.parquet|9
+nih_0084939,Nodule,NIH,train,84939,47.0,Male,AP,1,13508,Nodule,NIH|train-00069-of-00073.parquet|1
+nih_0054506,Nodule,NIH,train,54506,26.0,Male,PA,1,28654,Nodule,NIH|train-00044-of-00073.parquet|4
+nih_0000198,Nodule,NIH,train,198,49.0,Male,PA,1,20405,Nodule,NIH|train-00000-of-00073.parquet|1
+nih_0077020,Nodule,NIH,train,77020,34.0,Female,AP,1,5836,Nodule,NIH|train-00062-of-00073.parquet|8
+nih_0000109,Nodule,NIH,train,109,56.0,Male,PA,1,4519,Nodule,NIH|train-00000-of-00073.parquet|1
+nih_0059138,Nodule,NIH,train,59138,43.0,Male,PA,1,11548,Nodule,NIH|train-00048-of-00073.parquet|1
+nih_0111966,Nodule,NIH,test,111966,63.0,Male,AP,1,23033,Nodule,NIH|test-00009-of-00010.parquet|9
+nih_0055861,Nodule,NIH,train,55861,56.0,Female,PA,1,14218,Nodule,NIH|train-00045-of-00073.parquet|5
+nih_0059133,Nodule,NIH,train,59133,59.0,Male,PA,1,29339,Nodule,NIH|train-00048-of-00073.parquet|1
+nih_0035797,Nodule,NIH,train,35797,49.0,Male,AP,1,20405,Nodule,NIH|train-00029-of-00073.parquet|1
+nih_0071286,Nodule,NIH,train,71286,57.0,Male,PA,1,25662,Nodule,NIH|train-00058-of-00073.parquet|0
+nih_0102349,Nodule,NIH,test,102349,52.0,Male,PA,1,8823,Nodule,NIH|test-00001-of-00010.parquet|3
+nih_0059755,Nodule,NIH,train,59755,67.0,Female,PA,1,18710,Nodule,NIH|train-00048-of-00073.parquet|7
+nih_0030304,Nodule,NIH,train,30304,49.0,Female,PA,1,12284,Nodule,NIH|train-00024-of-00073.parquet|8
+nih_0019712,Nodule,NIH,train,19712,55.0,Female,PA,1,16814,Nodule,NIH|train-00016-of-00073.parquet|0
+nih_0079578,Nodule,NIH,train,79578,43.0,Female,PA,1,14458,Nodule,NIH|train-00064-of-00073.parquet|9
+nih_0000283,Nodule,NIH,train,283,56.0,Male,PA,1,7283,Nodule,NIH|train-00000-of-00073.parquet|2
+nih_0093381,Nodule,NIH,valid,93381,52.0,Male,PA,1,8823,Nodule,NIH|valid-00003-of-00010.parquet|3
+nih_0048537,Nodule,NIH,train,48537,57.0,Male,AP,1,4519,Nodule,NIH|train-00039-of-00073.parquet|6
+nih_0075586,Nodule,NIH,train,75586,63.0,Male,AP,1,18958,Nodule,NIH|train-00061-of-00073.parquet|6
+nih_0082637,Nodule,NIH,train,82637,63.0,Female,PA,1,8534,Nodule,NIH|train-00067-of-00073.parquet|3
+nih_0068499,Nodule,NIH,train,68499,56.0,Male,PA,1,11588,Nodule,NIH|train-00055-of-00073.parquet|9
+nih_0086247,Nodule,NIH,train,86247,54.0,Female,PA,1,22454,Nodule,NIH|train-00070-of-00073.parquet|2
+nih_0019721,Nodule,NIH,train,19721,73.0,Male,PA,1,12019,Nodule,NIH|train-00016-of-00073.parquet|0
+nih_0048604,Nodule,NIH,train,48604,58.0,Male,PA,1,6642,Nodule,NIH|train-00039-of-00073.parquet|6
+nih_0074693,Nodule,NIH,train,74693,45.0,Male,AP,1,10496,Nodule,NIH|train-00060-of-00073.parquet|9
+nih_0034373,Nodule,NIH,train,34373,35.0,Female,PA,1,9955,Nodule,NIH|train-00027-of-00073.parquet|11
+nih_0000255,Nodule,NIH,train,255,43.0,Female,PA,1,11896,Nodule,NIH|train-00000-of-00073.parquet|2
+nih_0082629,Nodule,NIH,train,82629,53.0,Female,AP,1,17417,Nodule,NIH|train-00067-of-00073.parquet|3
+nih_0035457,Nodule,NIH,train,35457,55.0,Female,AP,1,10592,Nodule,NIH|train-00028-of-00073.parquet|10
+nih_0022682,Nodule,NIH,train,22682,45.0,Male,AP,1,1381,Nodule,NIH|train-00018-of-00073.parquet|5
+nih_0045821,Nodule,NIH,train,45821,64.0,Male,PA,1,12048,Nodule,NIH|train-00037-of-00073.parquet|3
+chexpert_0001950,Pleural Effusion,CheXpert,train,1950,24.0,Female,AP,1,patient00467,Pleural Effusion,CheXpert|train-00000-of-00023.parquet|19
+chexpert_0001919,Pleural Effusion,CheXpert,train,1919,24.0,Female,PA,1,patient00467,Pleural Effusion,CheXpert|train-00000-of-00023.parquet|19
+chexpert_0116992,Pleural Effusion,CheXpert,train,116992,59.0,Female,AP,1,patient28015,Pleural Effusion,CheXpert|train-00012-of-00023.parquet|4
+chexpert_0116989,Pleural Effusion,CheXpert,train,116989,59.0,Female,AP,1,patient28015,Pleural Effusion,CheXpert|train-00012-of-00023.parquet|4
+chexpert_0117021,Pleural Effusion,CheXpert,train,117021,59.0,Female,AP,1,patient28015,Pleural Effusion,CheXpert|train-00012-of-00023.parquet|4
+chexpert_0117003,Pleural Effusion,CheXpert,train,117003,59.0,Female,AP,1,patient28015,Pleural Effusion,CheXpert|train-00012-of-00023.parquet|4
+chexpert_0114808,Pleural Effusion,CheXpert,train,114808,20.0,Male,AP,1,patient27543,Pleural Effusion,CheXpert|train-00011-of-00023.parquet|79
+chexpert_0114822,Pleural Effusion,CheXpert,train,114822,20.0,Male,AP,1,patient27543,Pleural Effusion,CheXpert|train-00011-of-00023.parquet|79
+chexpert_0114834,Pleural Effusion,CheXpert,train,114834,27.0,Male,AP,1,patient27543,Pleural Effusion,CheXpert|train-00011-of-00023.parquet|79
+chexpert_0114805,Pleural Effusion,CheXpert,train,114805,20.0,Male,AP,1,patient27543,Pleural Effusion,CheXpert|train-00011-of-00023.parquet|79
+chexpert_0114842,Pleural Effusion,CheXpert,train,114842,27.0,Male,AP,1,patient27543,Pleural Effusion,CheXpert|train-00011-of-00023.parquet|79
+chexpert_0114811,Pleural Effusion,CheXpert,train,114811,20.0,Male,AP,1,patient27543,Pleural Effusion,CheXpert|train-00011-of-00023.parquet|79
+chexpert_0114819,Pleural Effusion,CheXpert,train,114819,27.0,Male,AP,1,patient27543,Pleural Effusion,CheXpert|train-00011-of-00023.parquet|79
+chexpert_0114821,Pleural Effusion,CheXpert,train,114821,21.0,Male,AP,1,patient27543,Pleural Effusion,CheXpert|train-00011-of-00023.parquet|79
+chexpert_0114828,Pleural Effusion,CheXpert,train,114828,20.0,Male,AP,1,patient27543,Pleural Effusion,CheXpert|train-00011-of-00023.parquet|79
+chexpert_0114815,Pleural Effusion,CheXpert,train,114815,20.0,Male,AP,1,patient27543,Pleural Effusion,CheXpert|train-00011-of-00023.parquet|79
+chexpert_0111619,Pleural Effusion,CheXpert,train,111619,63.0,Male,AP,1,patient26753,Pleural Effusion,CheXpert|train-00011-of-00023.parquet|47
+chexpert_0171226,Pleural Effusion,CheXpert,train,171226,53.0,Female,AP,1,patient39923,Pleural Effusion,CheXpert|train-00017-of-00023.parquet|60
+chexpert_0178306,Pleural Effusion,CheXpert,train,178306,80.0,Female,AP,1,patient41819,Pleural Effusion,CheXpert|train-00018-of-00023.parquet|34
+chexpert_0111602,Pleural Effusion,CheXpert,train,111602,60.0,Male,AP,1,patient26753,Pleural Effusion,CheXpert|train-00011-of-00023.parquet|47
+chexpert_0178266,Pleural Effusion,CheXpert,train,178266,37.0,Male,AP,1,patient41811,Pleural Effusion,CheXpert|train-00018-of-00023.parquet|34
+chexpert_0178308,Pleural Effusion,CheXpert,train,178308,80.0,Female,AP,1,patient41819,Pleural Effusion,CheXpert|train-00018-of-00023.parquet|34
+chexpert_0111555,Pleural Effusion,CheXpert,train,111555,52.0,Female,AP,1,patient26748,Pleural Effusion,CheXpert|train-00011-of-00023.parquet|47
+chexpert_0178267,Pleural Effusion,CheXpert,train,178267,37.0,Male,AP,1,patient41811,Pleural Effusion,CheXpert|train-00018-of-00023.parquet|34
+chexpert_0171147,Pleural Effusion,CheXpert,train,171147,43.0,Male,AP,1,patient39903,Pleural Effusion,CheXpert|train-00017-of-00023.parquet|60
+chexpert_0178307,Pleural Effusion,CheXpert,train,178307,82.0,Female,AP,1,patient41819,Pleural Effusion,CheXpert|train-00018-of-00023.parquet|34
+chexpert_0178276,Pleural Effusion,CheXpert,train,178276,37.0,Male,AP,1,patient41811,Pleural Effusion,CheXpert|train-00018-of-00023.parquet|34
+chexpert_0111580,Pleural Effusion,CheXpert,train,111580,63.0,Male,AP,1,patient26753,Pleural Effusion,CheXpert|train-00011-of-00023.parquet|47
+chexpert_0110679,Pleural Effusion,CheXpert,train,110679,65.0,Female,PA,1,patient26553,Pleural Effusion,CheXpert|train-00011-of-00023.parquet|38
+nih_0105157,Pleural Effusion,NIH,test,105157,30.0,Female,PA,1,7034,Pleural Effusion,NIH|test-00003-of-00010.parquet|8
+chexpert_0110683,Pleural Effusion,CheXpert,train,110683,65.0,Female,AP,1,patient26553,Pleural Effusion,CheXpert|train-00011-of-00023.parquet|38
+chexpert_0110687,Pleural Effusion,CheXpert,train,110687,65.0,Female,AP,1,patient26553,Pleural Effusion,CheXpert|train-00011-of-00023.parquet|38
+nih_0105090,Pleural Effusion,NIH,test,105090,47.0,Female,AP,1,29088,Pleural Effusion,NIH|test-00003-of-00010.parquet|8
+chexpert_0045031,Pleural Effusion,CheXpert,train,45031,57.0,Male,AP,1,patient10970,Pleural Effusion,CheXpert|train-00004-of-00023.parquet|61
+nih_0105075,Pleural Effusion,NIH,test,105075,81.0,Female,AP,1,23325,Pleural Effusion,NIH|test-00003-of-00010.parquet|8
+nih_0105081,Pleural Effusion,NIH,test,105081,73.0,Female,AP,1,27213,Pleural Effusion,NIH|test-00003-of-00010.parquet|8
+chexpert_0045044,Pleural Effusion,CheXpert,train,45044,57.0,Male,AP,1,patient10970,Pleural Effusion,CheXpert|train-00004-of-00023.parquet|61
+chexpert_0163803,Pleural Effusion,CheXpert,train,163803,71.0,Male,AP,1,patient38228,Pleural Effusion,CheXpert|train-00016-of-00023.parquet|83
+chexpert_0054301,Pleural Effusion,CheXpert,train,54301,22.0,Male,AP,1,patient13181,Pleural Effusion,CheXpert|train-00005-of-00023.parquet|57
+chexpert_0087848,Pleural Effusion,CheXpert,train,87848,65.0,Male,PA,1,patient21088,Pleural Effusion,CheXpert|train-00009-of-00023.parquet|4
+chexpert_0116986,Pleural Other,CheXpert,train,116986,59.0,Female,AP,1,patient28015,Pleural Other,CheXpert|train-00012-of-00023.parquet|4
+chexpert_0141849,Pleural Other,CheXpert,train,141849,67.0,Male,PA,1,patient34092,Pleural Other,CheXpert|train-00014-of-00023.parquet|58
+chexpert_0098750,Pleural Other,CheXpert,train,98750,67.0,Male,PA,1,patient23803,Pleural Other,CheXpert|train-00010-of-00023.parquet|16
+chexpert_0135374,Pleural Other,CheXpert,train,135374,64.0,Female,AP,1,patient32500,Pleural Other,CheXpert|train-00013-of-00023.parquet|90
+chexpert_0216020,Pleural Other,CheXpert,train,216020,87.0,Male,AP,1,patient58833,Pleural Other,CheXpert|train-00022-of-00023.parquet|23
+chexpert_0135376,Pleural Other,CheXpert,train,135376,64.0,Female,AP,1,patient32500,Pleural Other,CheXpert|train-00013-of-00023.parquet|90
+chexpert_0113711,Pleural Other,CheXpert,train,113711,78.0,Male,AP,1,patient27293,Pleural Other,CheXpert|train-00011-of-00023.parquet|68
+chexpert_0035056,Pleural Other,CheXpert,train,35056,71.0,Male,PA,1,patient08574,Pleural Other,CheXpert|train-00003-of-00023.parquet|59
+chexpert_0138735,Pleural Other,CheXpert,train,138735,73.0,Female,AP,1,patient33314,Pleural Other,CheXpert|train-00014-of-00023.parquet|27
+chexpert_0038921,Pleural Other,CheXpert,train,38921,56.0,Male,PA,1,patient09531,Pleural Other,CheXpert|train-00004-of-00023.parquet|0
+chexpert_0035769,Pleural Other,CheXpert,train,35769,63.0,Male,PA,1,patient08766,Pleural Other,CheXpert|train-00003-of-00023.parquet|66
+chexpert_0053998,Pleural Other,CheXpert,train,53998,63.0,Female,PA,1,patient13129,Pleural Other,CheXpert|train-00005-of-00023.parquet|54
+chexpert_0113301,Pleural Other,CheXpert,train,113301,71.0,Female,PA,1,patient27177,Pleural Other,CheXpert|train-00011-of-00023.parquet|64
+chexpert_0015912,Pleural Other,CheXpert,train,15912,90.0,Male,AP,1,patient03990,Pleural Other,CheXpert|train-00001-of-00023.parquet|61
+chexpert_0187792,Pleural Other,CheXpert,train,187792,78.0,Male,AP,1,patient44744,Pleural Other,CheXpert|train-00019-of-00023.parquet|32
+chexpert_0000117,Pleural Other,CheXpert,train,117,38.0,Female,AP,1,patient00039,Pleural Other,CheXpert|train-00000-of-00023.parquet|1
+chexpert_0189964,Pleural Other,CheXpert,train,189964,74.0,Male,AP,1,patient45499,Pleural Other,CheXpert|train-00019-of-00023.parquet|54
+chexpert_0025530,Pleural Other,CheXpert,train,25530,54.0,Male,AP,1,patient06221,Pleural Other,CheXpert|train-00002-of-00023.parquet|61
+chexpert_0008144,Pleural Other,CheXpert,train,8144,67.0,Male,AP,1,patient02010,Pleural Other,CheXpert|train-00000-of-00023.parquet|81
+chexpert_0003520,Pleural Other,CheXpert,train,3520,78.0,Male,AP,1,patient00855,Pleural Other,CheXpert|train-00000-of-00023.parquet|35
+chexpert_0121008,Pleural Other,CheXpert,train,121008,68.0,Female,AP,1,patient28992,Pleural Other,CheXpert|train-00012-of-00023.parquet|44
+chexpert_0029426,Pleural Other,CheXpert,train,29426,23.0,Male,PA,1,patient07117,Pleural Other,CheXpert|train-00003-of-00023.parquet|2
+chexpert_0068483,Pleural Other,CheXpert,train,68483,62.0,Male,PA,1,patient16431,Pleural Other,CheXpert|train-00007-of-00023.parquet|4
+chexpert_0202075,Pleural Other,CheXpert,train,202075,90.0,Male,AP,1,patient50506,Pleural Other,CheXpert|train-00020-of-00023.parquet|78
+chexpert_0044512,Pleural Other,CheXpert,train,44512,47.0,Male,AP,1,patient10884,Pleural Other,CheXpert|train-00004-of-00023.parquet|56
+chexpert_0044506,Pleural Other,CheXpert,train,44506,50.0,Male,PA,1,patient10884,Pleural Other,CheXpert|train-00004-of-00023.parquet|56
+chexpert_0099996,Pleural Other,CheXpert,train,99996,72.0,Male,AP,1,patient24059,Pleural Other,CheXpert|train-00010-of-00023.parquet|28
+chexpert_0137003,Pleural Other,CheXpert,train,137003,47.0,Male,PA,1,patient32868,Pleural Other,CheXpert|train-00014-of-00023.parquet|10
+chexpert_0095599,Pleural Other,CheXpert,train,95599,24.0,Male,PA,1,patient22987,Pleural Other,CheXpert|train-00009-of-00023.parquet|81
+chexpert_0007077,Pleural Other,CheXpert,train,7077,38.0,Female,PA,1,patient01761,Pleural Other,CheXpert|train-00000-of-00023.parquet|70
+chexpert_0018751,Pleural Other,CheXpert,train,18751,55.0,Male,AP,1,patient04668,Pleural Other,CheXpert|train-00001-of-00023.parquet|90
+chexpert_0007078,Pleural Other,CheXpert,train,7078,38.0,Female,PA,1,patient01761,Pleural Other,CheXpert|train-00000-of-00023.parquet|70
+chexpert_0121253,Pleural Other,CheXpert,train,121253,34.0,Female,PA,1,patient29058,Pleural Other,CheXpert|train-00012-of-00023.parquet|46
+chexpert_0206914,Pleural Other,CheXpert,train,206914,36.0,Male,AP,1,patient53197,Pleural Other,CheXpert|train-00021-of-00023.parquet|29
+chexpert_0044522,Pleural Other,CheXpert,train,44522,50.0,Male,AP,1,patient10884,Pleural Other,CheXpert|train-00004-of-00023.parquet|56
+chexpert_0122990,Pleural Other,CheXpert,train,122990,25.0,Male,AP,1,patient29465,Pleural Other,CheXpert|train-00012-of-00023.parquet|64
+chexpert_0114547,Pleural Other,CheXpert,train,114547,53.0,Male,PA,1,patient27488,Pleural Other,CheXpert|train-00011-of-00023.parquet|76
+chexpert_0023128,Pleural Other,CheXpert,train,23128,58.0,Male,PA,1,patient05668,Pleural Other,CheXpert|train-00002-of-00023.parquet|37
+chexpert_0063928,Pleural Other,CheXpert,train,63928,34.0,Male,PA,1,patient15401,Pleural Other,CheXpert|train-00006-of-00023.parquet|56
+chexpert_0058184,Pleural Other,CheXpert,train,58184,90.0,Male,AP,1,patient14081,Pleural Other,CheXpert|train-00005-of-00023.parquet|96
+nih_0087484,Pleural Thickening,NIH,train,87484,45.0,Female,PA,1,6044,Pleural Thickening,NIH|train-00071-of-00073.parquet|2
+nih_0090040,Pleural Thickening,NIH,valid,90040,43.0,Female,PA,1,6044,Pleural Thickening,NIH|valid-00000-of-00010.parquet|3
+nih_0053200,Pleural Thickening,NIH,train,53200,46.0,Male,PA,1,10042,Pleural Thickening,NIH|train-00043-of-00073.parquet|3
+nih_0059142,Pleural Thickening,NIH,train,59142,53.0,Male,PA,1,17830,Pleural Thickening,NIH|train-00048-of-00073.parquet|1
+nih_0061341,Pleural Thickening,NIH,train,61341,60.0,Female,PA,1,25423,Pleural Thickening,NIH|train-00049-of-00073.parquet|11
+nih_0061408,Pleural Thickening,NIH,train,61408,64.0,Male,PA,1,12543,Pleural Thickening,NIH|train-00049-of-00073.parquet|11
+nih_0073662,Pleural Thickening,NIH,train,73662,39.0,Male,PA,1,23726,Pleural Thickening,NIH|train-00059-of-00073.parquet|11
+nih_0059758,Pleural Thickening,NIH,train,59758,77.0,Female,PA,1,4750,Pleural Thickening,NIH|train-00048-of-00073.parquet|7
+nih_0111984,Pleural Thickening,NIH,test,111984,61.0,Male,PA,1,14668,Pleural Thickening,NIH|test-00009-of-00010.parquet|9
+nih_0096694,Pleural Thickening,NIH,valid,96694,24.0,Male,PA,1,28580,Pleural Thickening,NIH|valid-00006-of-00010.parquet|2
+nih_0081380,Pleural Thickening,NIH,train,81380,73.0,Male,PA,1,9349,Pleural Thickening,NIH|train-00066-of-00073.parquet|2
+nih_0049369,Pleural Thickening,NIH,train,49369,19.0,Male,PA,1,29035,Pleural Thickening,NIH|train-00040-of-00073.parquet|2
+nih_0057991,Pleural Thickening,NIH,train,57991,55.0,Male,PA,1,14640,Pleural Thickening,NIH|train-00047-of-00073.parquet|2
+nih_0041337,Pleural Thickening,NIH,train,41337,51.0,Male,PA,1,18952,Pleural Thickening,NIH|train-00033-of-00073.parquet|7
+nih_0100691,Pleural Thickening,NIH,valid,100691,35.0,Male,PA,1,10563,Pleural Thickening,NIH|valid-00009-of-00010.parquet|9
+nih_0077048,Pleural Thickening,NIH,train,77048,62.0,Female,PA,1,14368,Pleural Thickening,NIH|train-00062-of-00073.parquet|8
+nih_0069097,Pleural Thickening,NIH,train,69097,22.0,Female,PA,1,23446,Pleural Thickening,NIH|train-00056-of-00073.parquet|2
+nih_0030465,Pleural Thickening,NIH,train,30465,52.0,Female,PA,1,3230,Pleural Thickening,NIH|train-00024-of-00073.parquet|9
+nih_0087853,Pleural Thickening,NIH,train,87853,67.0,Male,PA,1,22600,Pleural Thickening,NIH|train-00071-of-00073.parquet|6
+nih_0035496,Pleural Thickening,NIH,train,35496,76.0,Male,AP,1,4360,Pleural Thickening,NIH|train-00028-of-00073.parquet|10
+nih_0069082,Pleural Thickening,NIH,train,69082,34.0,Male,AP,1,21035,Pleural Thickening,NIH|train-00056-of-00073.parquet|2
+nih_0009681,Pleural Thickening,NIH,train,9681,56.0,Male,PA,1,7750,Pleural Thickening,NIH|train-00007-of-00073.parquet|10
+nih_0069901,Pleural Thickening,NIH,train,69901,46.0,Male,AP,1,963,Pleural Thickening,NIH|train-00056-of-00073.parquet|10
+nih_0104688,Pleural Thickening,NIH,test,104688,61.0,Female,PA,1,4290,Pleural Thickening,NIH|test-00003-of-00010.parquet|4
+nih_0020297,Pleural Thickening,NIH,train,20297,64.0,Male,PA,1,19608,Pleural Thickening,NIH|train-00016-of-00073.parquet|6
+nih_0045636,Pleural Thickening,NIH,train,45636,44.0,Male,PA,1,5528,Pleural Thickening,NIH|train-00037-of-00073.parquet|1
+nih_0013565,Pleural Thickening,NIH,train,13565,28.0,Male,PA,1,28582,Pleural Thickening,NIH|train-00011-of-00073.parquet|0
+nih_0025190,Pleural Thickening,NIH,train,25190,60.0,Male,PA,1,29504,Pleural Thickening,NIH|train-00020-of-00073.parquet|6
+nih_0065368,Pleural Thickening,NIH,train,65368,56.0,Female,AP,1,28454,Pleural Thickening,NIH|train-00053-of-00073.parquet|2
+nih_0082802,Pleural Thickening,NIH,train,82802,11.0,Female,AP,1,27441,Pleural Thickening,NIH|train-00067-of-00073.parquet|4
+nih_0109350,Pleural Thickening,NIH,test,109350,31.0,Male,PA,1,19242,Pleural Thickening,NIH|test-00007-of-00010.parquet|5
+nih_0081514,Pleural Thickening,NIH,train,81514,55.0,Male,AP,1,4547,Pleural Thickening,NIH|train-00066-of-00073.parquet|4
+nih_0037852,Pleural Thickening,NIH,train,37852,50.0,Female,PA,1,2361,Pleural Thickening,NIH|train-00030-of-00073.parquet|9
+nih_0018259,Pleural Thickening,NIH,train,18259,33.0,Female,PA,1,1248,Pleural Thickening,NIH|train-00014-of-00073.parquet|10
+nih_0103552,Pleural Thickening,NIH,test,103552,50.0,Female,AP,1,28864,Pleural Thickening,NIH|test-00002-of-00010.parquet|4
+nih_0053262,Pleural Thickening,NIH,train,53262,65.0,Male,AP,1,14022,Pleural Thickening,NIH|train-00043-of-00073.parquet|4
+nih_0048770,Pleural Thickening,NIH,train,48770,36.0,Female,PA,1,20363,Pleural Thickening,NIH|train-00039-of-00073.parquet|8
+nih_0038259,Pleural Thickening,NIH,train,38259,49.0,Female,PA,1,3413,Pleural Thickening,NIH|train-00031-of-00073.parquet|1
+nih_0029056,Pleural Thickening,NIH,train,29056,14.0,Male,AP,1,25556,Pleural Thickening,NIH|train-00023-of-00073.parquet|7
+nih_0022226,Pleural Thickening,NIH,train,22226,81.0,Male,PA,1,896,Pleural Thickening,NIH|train-00018-of-00073.parquet|1
+chexpert_0018641,Pneumonia,CheXpert,train,18641,85.0,Male,AP,1,patient04653,Pneumonia,CheXpert|train-00001-of-00023.parquet|89
+chexpert_0152776,Pneumonia,CheXpert,train,152776,82.0,Male,AP,1,patient36025,Pneumonia,CheXpert|train-00015-of-00023.parquet|70
+chexpert_0008857,Pneumonia,CheXpert,train,8857,83.0,Male,PA,1,patient02189,Pneumonia,CheXpert|train-00000-of-00023.parquet|88
+chexpert_0152777,Pneumonia,CheXpert,train,152777,82.0,Male,AP,1,patient36025,Pneumonia,CheXpert|train-00015-of-00023.parquet|70
+chexpert_0008884,Pneumonia,CheXpert,train,8884,65.0,Male,PA,1,patient02195,Pneumonia,CheXpert|train-00000-of-00023.parquet|88
+chexpert_0113708,Pneumonia,CheXpert,train,113708,57.0,Male,PA,1,patient27292,Pneumonia,CheXpert|train-00011-of-00023.parquet|68
+chexpert_0072034,Pneumonia,CheXpert,train,72034,89.0,Male,AP,1,patient17287,Pneumonia,CheXpert|train-00007-of-00023.parquet|40
+chexpert_0172956,Pneumonia,CheXpert,train,172956,73.0,Male,AP,1,patient40378,Pneumonia,CheXpert|train-00017-of-00023.parquet|78
+chexpert_0012124,Pneumonia,CheXpert,train,12124,78.0,Female,PA,1,patient03027,Pneumonia,CheXpert|train-00001-of-00023.parquet|24
+chexpert_0072041,Pneumonia,CheXpert,train,72041,89.0,Male,AP,1,patient17287,Pneumonia,CheXpert|train-00007-of-00023.parquet|40
+chexpert_0210267,Pneumonia,CheXpert,train,210267,51.0,Male,AP,1,patient55262,Pneumonia,CheXpert|train-00021-of-00023.parquet|62
+chexpert_0072023,Pneumonia,CheXpert,train,72023,47.0,Female,PA,1,patient17282,Pneumonia,CheXpert|train-00007-of-00023.parquet|40
+nih_0073604,Pneumonia,NIH,train,73604,46.0,Male,PA,1,21584,Pneumonia,NIH|train-00059-of-00073.parquet|11
+chexpert_0138774,Pneumonia,CheXpert,train,138774,76.0,Female,PA,1,patient33325,Pneumonia,CheXpert|train-00014-of-00023.parquet|27
+chexpert_0114165,Pneumonia,CheXpert,train,114165,76.0,Male,AP,1,patient27402,Pneumonia,CheXpert|train-00011-of-00023.parquet|73
+nih_0059096,Pneumonia,NIH,train,59096,49.0,Male,PA,1,1749,Pneumonia,NIH|train-00048-of-00073.parquet|1
+nih_0059731,Pneumonia,NIH,train,59731,53.0,Female,PA,1,11188,Pneumonia,NIH|train-00048-of-00073.parquet|7
+chexpert_0167417,Pneumonia,CheXpert,train,167417,63.0,Male,AP,1,patient39076,Pneumonia,CheXpert|train-00017-of-00023.parquet|22
+chexpert_0061227,Pneumonia,CheXpert,train,61227,88.0,Male,PA,1,patient14770,Pneumonia,CheXpert|train-00006-of-00023.parquet|29
+nih_0049943,Pneumonia,NIH,train,49943,66.0,Male,AP,1,21201,Pneumonia,NIH|train-00040-of-00073.parquet|7
+nih_0068560,Pneumonia,NIH,train,68560,36.0,Male,PA,1,963,Pneumonia,NIH|train-00055-of-00073.parquet|9
+chexpert_0061226,Pneumonia,CheXpert,train,61226,88.0,Male,PA,1,patient14770,Pneumonia,CheXpert|train-00006-of-00023.parquet|29
+nih_0047979,Pneumonia,NIH,train,47979,22.0,Male,AP,1,18996,Pneumonia,NIH|train-00039-of-00073.parquet|0
+nih_0035175,Pneumonia,NIH,train,35175,40.0,Female,PA,1,583,Pneumonia,NIH|train-00028-of-00073.parquet|7
+chexpert_0082743,Pneumonia,CheXpert,train,82743,28.0,Female,AP,1,patient19938,Pneumonia,CheXpert|train-00008-of-00023.parquet|50
+chexpert_0155237,Pneumonia,CheXpert,train,155237,45.0,Female,AP,1,patient36475,Pneumonia,CheXpert|train-00015-of-00023.parquet|95
+nih_0026862,Pneumonia,NIH,train,26862,41.0,Male,PA,1,14647,Pneumonia,NIH|train-00021-of-00073.parquet|10
+nih_0030305,Pneumonia,NIH,train,30305,37.0,Female,PA,1,17005,Pneumonia,NIH|train-00024-of-00073.parquet|8
+chexpert_0141318,Pneumonia,CheXpert,train,141318,63.0,Male,AP,1,patient33959,Pneumonia,CheXpert|train-00014-of-00023.parquet|53
+chexpert_0072996,Pneumonia,CheXpert,train,72996,69.0,Male,PA,1,patient17515,Pneumonia,CheXpert|train-00007-of-00023.parquet|49
+chexpert_0021695,Pneumonia,CheXpert,train,21695,64.0,Male,AP,1,patient05282,Pneumonia,CheXpert|train-00002-of-00023.parquet|22
+nih_0026594,Pneumonia,NIH,train,26594,72.0,Female,AP,1,28924,Pneumonia,NIH|train-00021-of-00073.parquet|7
+chexpert_0167407,Pneumonia,CheXpert,train,167407,75.0,Female,AP,1,patient39074,Pneumonia,CheXpert|train-00017-of-00023.parquet|22
+nih_0026893,Pneumonia,NIH,train,26893,9.0,Male,AP,1,11553,Pneumonia,NIH|train-00021-of-00073.parquet|10
+chexpert_0078545,Pneumonia,CheXpert,train,78545,75.0,Female,AP,1,patient18862,Pneumonia,CheXpert|train-00008-of-00023.parquet|8
+nih_0045622,Pneumonia,NIH,train,45622,30.0,Female,AP,1,8470,Pneumonia,NIH|train-00037-of-00073.parquet|1
+nih_0102862,Pneumonia,NIH,test,102862,40.0,Male,PA,1,22201,Pneumonia,NIH|test-00001-of-00010.parquet|8
+chexpert_0075699,Pneumonia,CheXpert,train,75699,51.0,Male,PA,1,patient18167,Pneumonia,CheXpert|train-00007-of-00023.parquet|77
+chexpert_0112653,Pneumonia,CheXpert,train,112653,33.0,Male,AP,1,patient26986,Pneumonia,CheXpert|train-00011-of-00023.parquet|57
+chexpert_0083397,Pneumonia,CheXpert,train,83397,22.0,Male,PA,1,patient20073,Pneumonia,CheXpert|train-00008-of-00023.parquet|56
+chexpert_0001952,Pneumothorax,CheXpert,train,1952,24.0,Female,AP,1,patient00467,Pneumothorax,CheXpert|train-00000-of-00023.parquet|19
+chexpert_0001956,Pneumothorax,CheXpert,train,1956,24.0,Female,AP,1,patient00467,Pneumothorax,CheXpert|train-00000-of-00023.parquet|19
+chexpert_0001938,Pneumothorax,CheXpert,train,1938,24.0,Female,AP,1,patient00467,Pneumothorax,CheXpert|train-00000-of-00023.parquet|19
+chexpert_0001902,Pneumothorax,CheXpert,train,1902,49.0,Male,AP,1,patient00463,Pneumothorax,CheXpert|train-00000-of-00023.parquet|19
+chexpert_0001903,Pneumothorax,CheXpert,train,1903,49.0,Male,AP,1,patient00463,Pneumothorax,CheXpert|train-00000-of-00023.parquet|19
+chexpert_0001954,Pneumothorax,CheXpert,train,1954,24.0,Female,AP,1,patient00467,Pneumothorax,CheXpert|train-00000-of-00023.parquet|19
+chexpert_0001930,Pneumothorax,CheXpert,train,1930,24.0,Female,AP,1,patient00467,Pneumothorax,CheXpert|train-00000-of-00023.parquet|19
+chexpert_0001964,Pneumothorax,CheXpert,train,1964,24.0,Female,AP,1,patient00467,Pneumothorax,CheXpert|train-00000-of-00023.parquet|19
+chexpert_0001943,Pneumothorax,CheXpert,train,1943,24.0,Female,AP,1,patient00467,Pneumothorax,CheXpert|train-00000-of-00023.parquet|19
+chexpert_0001951,Pneumothorax,CheXpert,train,1951,24.0,Female,AP,1,patient00467,Pneumothorax,CheXpert|train-00000-of-00023.parquet|19
+chexpert_0001960,Pneumothorax,CheXpert,train,1960,23.0,Female,AP,1,patient00467,Pneumothorax,CheXpert|train-00000-of-00023.parquet|19
+chexpert_0001927,Pneumothorax,CheXpert,train,1927,24.0,Female,AP,1,patient00467,Pneumothorax,CheXpert|train-00000-of-00023.parquet|19
+chexpert_0001955,Pneumothorax,CheXpert,train,1955,23.0,Female,AP,1,patient00467,Pneumothorax,CheXpert|train-00000-of-00023.parquet|19
+chexpert_0001944,Pneumothorax,CheXpert,train,1944,23.0,Female,AP,1,patient00467,Pneumothorax,CheXpert|train-00000-of-00023.parquet|19
+chexpert_0001900,Pneumothorax,CheXpert,train,1900,50.0,Male,AP,1,patient00463,Pneumothorax,CheXpert|train-00000-of-00023.parquet|19
+chexpert_0001947,Pneumothorax,CheXpert,train,1947,24.0,Female,AP,1,patient00467,Pneumothorax,CheXpert|train-00000-of-00023.parquet|19
+chexpert_0117011,Pneumothorax,CheXpert,train,117011,59.0,Female,AP,1,patient28015,Pneumothorax,CheXpert|train-00012-of-00023.parquet|4
+chexpert_0117000,Pneumothorax,CheXpert,train,117000,59.0,Female,AP,1,patient28015,Pneumothorax,CheXpert|train-00012-of-00023.parquet|4
+chexpert_0116998,Pneumothorax,CheXpert,train,116998,59.0,Female,AP,1,patient28015,Pneumothorax,CheXpert|train-00012-of-00023.parquet|4
+chexpert_0116987,Pneumothorax,CheXpert,train,116987,59.0,Female,AP,1,patient28015,Pneumothorax,CheXpert|train-00012-of-00023.parquet|4
+chexpert_0117007,Pneumothorax,CheXpert,train,117007,59.0,Female,AP,1,patient28015,Pneumothorax,CheXpert|train-00012-of-00023.parquet|4
+chexpert_0117004,Pneumothorax,CheXpert,train,117004,59.0,Female,AP,1,patient28015,Pneumothorax,CheXpert|train-00012-of-00023.parquet|4
+chexpert_0117024,Pneumothorax,CheXpert,train,117024,59.0,Female,AP,1,patient28015,Pneumothorax,CheXpert|train-00012-of-00023.parquet|4
+chexpert_0117017,Pneumothorax,CheXpert,train,117017,59.0,Female,AP,1,patient28015,Pneumothorax,CheXpert|train-00012-of-00023.parquet|4
+chexpert_0114797,Pneumothorax,CheXpert,train,114797,20.0,Male,AP,1,patient27543,Pneumothorax,CheXpert|train-00011-of-00023.parquet|79
+chexpert_0114840,Pneumothorax,CheXpert,train,114840,20.0,Male,AP,1,patient27543,Pneumothorax,CheXpert|train-00011-of-00023.parquet|79
+chexpert_0114832,Pneumothorax,CheXpert,train,114832,31.0,Male,AP,1,patient27543,Pneumothorax,CheXpert|train-00011-of-00023.parquet|79
+chexpert_0114835,Pneumothorax,CheXpert,train,114835,20.0,Male,AP,1,patient27543,Pneumothorax,CheXpert|train-00011-of-00023.parquet|79
+chexpert_0114791,Pneumothorax,CheXpert,train,114791,20.0,Male,AP,1,patient27543,Pneumothorax,CheXpert|train-00011-of-00023.parquet|79
+chexpert_0061127,Pneumothorax,CheXpert,train,61127,40.0,Male,AP,1,patient14748,Pneumothorax,CheXpert|train-00006-of-00023.parquet|28
+chexpert_0061160,Pneumothorax,CheXpert,train,61160,66.0,Male,PA,1,patient14751,Pneumothorax,CheXpert|train-00006-of-00023.parquet|28
+chexpert_0061162,Pneumothorax,CheXpert,train,61162,66.0,Male,AP,1,patient14751,Pneumothorax,CheXpert|train-00006-of-00023.parquet|28
+chexpert_0045053,Pneumothorax,CheXpert,train,45053,57.0,Male,AP,1,patient10970,Pneumothorax,CheXpert|train-00004-of-00023.parquet|61
+chexpert_0045021,Pneumothorax,CheXpert,train,45021,57.0,Male,AP,1,patient10970,Pneumothorax,CheXpert|train-00004-of-00023.parquet|61
+chexpert_0045014,Pneumothorax,CheXpert,train,45014,57.0,Male,PA,1,patient10970,Pneumothorax,CheXpert|train-00004-of-00023.parquet|61
+chexpert_0045036,Pneumothorax,CheXpert,train,45036,57.0,Male,AP,1,patient10970,Pneumothorax,CheXpert|train-00004-of-00023.parquet|61
+chexpert_0045047,Pneumothorax,CheXpert,train,45047,57.0,Male,AP,1,patient10970,Pneumothorax,CheXpert|train-00004-of-00023.parquet|61
+chexpert_0110658,Pneumothorax,CheXpert,train,110658,46.0,Male,AP,1,patient26546,Pneumothorax,CheXpert|train-00011-of-00023.parquet|38
+chexpert_0087870,Pneumothorax,CheXpert,train,87870,65.0,Male,PA,1,patient21088,Pneumothorax,CheXpert|train-00009-of-00023.parquet|4
+chexpert_0054312,Pneumothorax,CheXpert,train,54312,22.0,Male,AP,1,patient13181,Pneumothorax,CheXpert|train-00005-of-00023.parquet|57

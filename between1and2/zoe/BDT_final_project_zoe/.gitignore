@@ -1,0 +1,13 @@
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+hf_models/
+**/latents/
+**/checkpoints/
+logs/
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/

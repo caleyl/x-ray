@@ -1,0 +1,4 @@
+set,segmentation_ok
+real (held-out),0.997
+kpigan,0.0
+ablation,0.0

@@ -1,0 +1,2 @@
+lora_step,lora_loss_first,lora_loss_last,kpi_error_no_guidance,kpi_error_best,chosen_scale,verdict
+300,0.101165,0.104045,1.6335399,0.91208386,1.0,HEALTHY: LoRA trains and KPI guidance reduces the KPI error

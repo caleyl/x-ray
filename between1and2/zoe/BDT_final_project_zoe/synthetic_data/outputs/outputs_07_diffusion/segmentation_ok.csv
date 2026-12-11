@@ -1,0 +1,5 @@
+set,segmentation_ok
+real (held-out),0.997
+zeroshot,1.0
+lora,0.9973333333333333
+lora_kpi,0.9983333333333333

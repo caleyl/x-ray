@@ -1,0 +1,4 @@
+tag,epoch,judge_auc,judge_accuracy,n_train,n_test
+v2,1,1.0,1.0,4020,1980
+v2,2,1.0,1.0,4020,1980
+v2,3,1.0,1.0,4020,1980

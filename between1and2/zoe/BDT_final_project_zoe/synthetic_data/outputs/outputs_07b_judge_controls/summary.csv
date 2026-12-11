@@ -1,0 +1,7 @@
+test,question,n_per_class,judge_auc,verdict,separability
+C1 real vs real resized 1024-512-256,does the resizing pipeline alone give images away?,1500,0.5262,INDISTINGUISHABLE,0.5262
+C2 real vs real through VAE,does the VAE decoder alone give images away?,1500,0.9628,DISTINGUISHABLE,0.9628
+F1 fair: VAE-real vs zeroshot,same processing on both sides: is the content distinguishable?,1500,1.0,DISTINGUISHABLE,1.0
+F2 fair: VAE-real vs lora,same processing on both sides: is the content distinguishable?,1500,1.0,DISTINGUISHABLE,1.0
+F3 fair: VAE-real vs lora_kpi,same processing on both sides: is the content distinguishable?,3000,1.0,DISTINGUISHABLE,1.0
+F4 fair: VAE-real vs best-of-N,same processing on both sides: is the content distinguishable?,600,1.0,DISTINGUISHABLE,1.0

@@ -1,0 +1,4 @@
+group,median_distance,ratio_vs_real
+lora -> nearest NIH train,7.293018,1.1531697511672974
+lora_kpi -> nearest NIH train,8.143068,1.2875795364379883
+held-out real -> nearest NIH train,6.3243227,1.0

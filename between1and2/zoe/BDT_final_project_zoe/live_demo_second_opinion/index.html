@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Opinion: live demo</title>
+<meta name="claude:search" content="A radiology-workstation style demo: pick a chest X-ray from a worklist or upload one, and 18 AI specialist models, one per lung or heart finding, run in the browser and report findings with probabilities against thresholds. Viewer with zoom, pan, brightness, contrast, invert and a Grad-CAM overlay; study details for age, sex, view and hospital; strict or sensitive alert mode. Dark, compact clinical interface. A student research prototype, not a medical device.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a calm clinical workstation: dense, quiet, exact.
+   IDEA a PACS reading station with an AI findings panel.
+   PICTURE the X-ray in a black viewport fills the centre; worklist left, findings right.
+   COLOUR graphite panels, one clinical blue for focus, amber and red only for findings.
+   TYPE Inter 13 to 15px, tabular figures. LAYOUT three columns, top bar, status bar. */
+:root{color-scheme:dark;--bg:#0E1014;--panel:#15181E;--panel2:#1B1F27;--line:#262B35;--fg:#E7EAF0;--sub:#8A93A6;--dim:#5D6577;--acc:#4C8DFF;--amber:#F5B83D;--red:#F0505F;--green:#36C98A}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:500 13px/1.45 "Inter",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{display:grid;grid-template-rows:44px minmax(0,1fr) 26px;height:100vh}
+.bar{display:flex;align-items:center;gap:14px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px;letter-spacing:-.01em}
+.logo i{width:18px;height:18px;border-radius:5px;background:var(--acc);display:grid;place-items:center}
+.logo i::after{content:"";width:8px;height:8px;border:2px solid #fff;border-radius:50%}
+.bar .meta{color:var(--sub);font-size:12px}
+.bar .sp{flex:1}
+.st{display:flex;align-items:center;gap:8px;color:var(--sub);font-size:12px}
+.st i{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.st.ok i{background:var(--green)}.st.err i{background:var(--red)}
+.prog{width:110px;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.prog b{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+.b{height:30px;padding:0 12px;border-radius:6px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;font-weight:600;font-size:12px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.b:hover{border-color:#3A4252}
+.b.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.b.on{border-color:var(--acc);color:#fff;background:#1E2B45}
+.b:disabled{opacity:.4;cursor:default}
+.b:focus-visible,.case:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.foot{display:flex;align-items:center;gap:16px;padding:0 14px;border-top:1px solid var(--line);background:var(--panel);color:var(--dim);font-size:11px}
+.foot b{color:var(--sub);font-weight:600}
+.main{display:grid;grid-template-columns:260px minmax(0,1fr) 340px;min-height:0}
+@media(max-width:1000px){body{overflow:auto}.app{height:auto}.main{grid-template-columns:1fr}}
+</style>
+<div class="app">
+<header class="bar">
+  <div class="logo"><i></i>Second Opinion</div>
+  <span class="meta">Chest X-ray triage, 18 specialist models</span>
+  <span class="sp"></span>
+  <div class="st" id="st"><i></i><span id="stt">Loading runtime</span><div class="prog"><b id="pb"></b></div></div>
+  <label class="b" id="loadb" style="display:none">Load models folder<input type="file" id="dir" webkitdirectory multiple hidden></label>
+  <button class="b pri" id="upb">Open image</button><input type="file" id="file" accept="image/*" hidden>
+</header>
+
+<div class="main">
+
+<style>
+.wl{border-right:1px solid var(--line);background:var(--panel);display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0}
+.wl .hd{padding:10px 12px;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.wl h2{margin:0;font-size:12px;font-weight:600;color:var(--sub)}
+.wl input{height:30px;border-radius:6px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-size:13px}
+.list{overflow:auto}
+.grp{padding:10px 12px 4px;font-size:11px;font-weight:600;color:var(--dim)}
+.case{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:6px 12px;border:0;background:none;text-align:left;cursor:pointer;border-left:2px solid transparent}
+.case:hover{background:var(--panel2)}
+.case.on{background:#1A2233;border-left-color:var(--acc)}
+.case img{width:40px;height:40px;border-radius:4px;object-fit:cover;background:#000}
+.case b{display:block;font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.case span{display:block;font-size:11px;color:var(--sub)}
+.case em{font-style:normal;font-size:11px;font-weight:700;min-width:22px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 6px;color:var(--dim)}
+.case em.f{background:var(--amber);color:#1A1405}.case em.f3{background:var(--red);color:#fff}.case em.ok{background:#173528;color:var(--green)}
+</style>
+<aside class="wl">
+  <div class="hd"><h2>Worklist</h2><input id="q" type="search" placeholder="Filter by finding" aria-label="Filter cases"></div>
+  <div class="list" id="list"></div>
+</aside>
+
+<style>
+.vw{display:grid;grid-template-rows:40px minmax(0,1fr);min-height:0;background:#000}
+.tools{display:flex;align-items:center;gap:6px;padding:0 10px;border-bottom:1px solid var(--line);background:var(--panel);overflow-x:auto}
+.tools .sep{width:1px;height:20px;background:var(--line);margin:0 4px}
+.tools label{display:flex;align-items:center;gap:6px;color:var(--sub);font-size:12px;white-space:nowrap}
+.tools input[type=range]{width:80px;accent-color:var(--acc)}
+.stage{position:relative;overflow:hidden;cursor:grab;touch-action:none}
+.stage.drag{cursor:grabbing}
+.stage .im{position:absolute;left:50%;top:50%;transform-origin:0 0}
+.stage .im img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.stage .im img.cam{opacity:0;transition:opacity .3s;mix-blend-mode:normal}
+.ov{position:absolute;font-size:12px;line-height:1.5;color:#C9D3E4;pointer-events:none;text-shadow:0 1px 2px #000}
+.ov.tl{left:12px;top:10px}.ov.tr{right:12px;top:10px;text-align:right}.ov.bl{left:12px;bottom:10px}.ov.br{right:12px;bottom:10px;text-align:right}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--sub);pointer-events:none}
+.empty b{display:block;color:var(--fg);font-size:15px;font-weight:600;margin-bottom:4px}
+.stage.over{box-shadow:inset 0 0 0 2px var(--acc)}
+.scan{position:absolute;left:0;right:0;height:2px;background:var(--acc);box-shadow:0 0 18px 4px rgba(76,141,255,.45);opacity:0;top:0;pointer-events:none}
+.stage.run .scan{opacity:1;animation:sc 1.3s ease-in-out infinite alternate}
+@keyframes sc{to{top:calc(100% - 2px)}}
+</style>
+<section class="vw">
+  <div class="tools">
+    <button class="b" id="fitb" title="Fit to window (F)">Fit</button>
+    <button class="b" id="zin" title="Zoom in">+</button><button class="b" id="zout" title="Zoom out">−</button>
+    <span class="sep"></span>
+    <label>Brightness<input type="range" id="br" min="50" max="150" value="100"></label>
+    <label>Contrast<input type="range" id="ct" min="50" max="200" value="100"></label>
+    <button class="b" id="inv" title="Invert (I)">Invert</button>
+    <span class="sep"></span>
+    <button class="b" id="camb" disabled title="Grad-CAM overlay (H)">Heat map</button>
+    <label>Opacity<input type="range" id="cop" min="10" max="100" value="70" disabled></label>
+    <span class="sep"></span>
+    <button class="b" id="rst">Reset</button>
+  </div>
+  <div class="stage" id="stage" tabindex="0" aria-label="Image viewer">
+    <div class="im" id="im"><img id="xi" alt=""><img id="xc" class="cam" alt=""></div>
+    <div class="empty" id="empty"><div><b>No study open</b>Pick a case from the worklist, open an image, or drop one here.</div></div>
+    <div class="ov tl" id="otl"></div><div class="ov tr" id="otr"></div><div class="ov bl" id="obl"></div><div class="ov br" id="obr"></div>
+    <div class="scan"></div>
+  </div>
+</section>
+
+<style>
+.ai{border-left:1px solid var(--line);background:var(--panel);display:grid;grid-template-rows:auto auto auto minmax(0,1fr);min-height:0}
+.sec{padding:12px 14px;border-bottom:1px solid var(--line)}
+.sec h2{margin:0 0 10px;font-size:12px;font-weight:600;color:var(--sub);display:flex;justify-content:space-between;align-items:center}
+.tri{display:flex;gap:12px;align-items:flex-start}
+.tri .tag{flex:none;height:24px;padding:0 10px;border-radius:5px;font-weight:700;font-size:12px;display:grid;place-items:center;background:var(--panel2);color:var(--sub)}
+.tri .tag.p{background:var(--amber);color:#1A1405}.tri .tag.u{background:var(--red);color:#fff}.tri .tag.r{background:#173528;color:var(--green)}
+.tri b{display:block;font-size:14px;font-weight:600}
+.tri p{margin:3px 0 0;color:var(--sub);font-size:12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{height:26px;padding:0 10px;border:0;background:none;cursor:pointer;font-size:12px;font-weight:600;color:var(--sub)}
+.seg button.on{background:#1E2B45;color:#fff}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.form label{display:grid;gap:4px;font-size:11px;color:var(--sub);font-weight:600}
+.form input,.form select{height:30px;border-radius:6px;border:1px solid var(--line);background:var(--bg);padding:0 8px;font-size:13px;font-weight:500}
+.tbl{overflow:auto}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 84px 34px 40px;gap:8px;align-items:center;padding:6px 14px;border-bottom:1px solid #1D2129;font-size:12.5px}
+.row.h{position:sticky;top:0;background:var(--panel);color:var(--dim);font-size:11px;font-weight:600;padding-top:8px;z-index:1}
+.row .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .n small{color:var(--dim);margin-left:6px;font-size:11px}
+.bar2{position:relative;height:6px;border-radius:3px;background:#232834}
+.bar2 i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:#4A5568;width:0;transition:width .5s}
+.bar2 u{position:absolute;top:-3px;bottom:-3px;width:2px;background:#C9D3E4;opacity:.6}
+.row .v{text-align:right;color:var(--sub)}
+.row .s{font-size:11px;font-weight:700;text-align:right;color:var(--dim)}
+.row.flag{background:rgba(245,184,61,.07)}.row.flag .bar2 i{background:var(--amber)}.row.flag .v{color:var(--fg)}.row.flag .s{color:var(--amber)}
+.row.busy .s{color:var(--acc)}
+</style>
+<aside class="ai">
+  <div class="sec"><h2>AI triage</h2><div class="tri"><span class="tag" id="tg">Idle</span><div><b id="vh">No study analysed</b><p id="vp">Open a study to run the 18 specialists.</p></div></div></div>
+  <div class="sec"><h2>Alert threshold <span class="seg" id="mode"><button data-m="acc" class="on">Strict</button><button data-m="bal">Sensitive</button></span></h2><p style="margin:0;color:var(--sub);font-size:12px" id="mtxt">Each specialist’s accuracy-optimal threshold. Fewer false alarms.</p></div>
+  <div class="sec"><h2>Study details</h2>
+    <div class="form">
+      <label>Age<input id="age" type="number" min="0" max="95" value="55"></label>
+      <label>Sex<select id="sex"><option value="0">Female</option><option value="1">Male</option><option value="0.5" selected>Unknown</option></select></label>
+      <label>View<select id="view"><option value="PA">PA</option><option value="AP">AP</option></select></label>
+      <label>Source<select id="src"><option value="0">NIH</option><option value="1">CheXpert</option></select></label>
+    </div>
+  </div>
+  <div class="tbl"><div class="row h"><span>Finding</span><span>Probability</span><span style="text-align:right">p</span><span style="text-align:right">Status</span></div><div id="rows"></div></div>
+</aside>
+</div>
+
+<footer class="foot"><b>Research prototype, not for clinical use.</b><span>DenseNet-121 specialists trained on NIH ChestX-ray14 and CheXpert (IE University Big Data project). Weights compressed to 8-bit.</span><span class="sp" style="flex:1"></span><span id="ep"></span></footer>
+</div>
+
+<script src="ort/ort.webgpu.min.js"></script>
+<script>
+{
+const DATA={"cases": [{"f": "pleural_effusion_0", "label": "Pleural Effusion", "ill": "Pleural Effusion", "age": 65, "sex": "Female", "view": "AP", "src": "CheXpert", "cam": true}, {"f": "pleural_effusion_1", "label": "Pleural Effusion", "ill": "Pleural Effusion", "age": 65, "sex": "Female", "view": "PA", "src": "CheXpert", "cam": true}, {"f": "cardiomegaly_0", "label": "Cardiomegaly", "ill": "Cardiomegaly", "age": 30, "sex": "Female", "view": "AP", "src": "CheXpert", "cam": true}, {"f": "cardiomegaly_1", "label": "Cardiomegaly", "ill": "Cardiomegaly", "age": 24, "sex": "Female", "view": "AP", "src": "CheXpert", "cam": true}, {"f": "pneumothorax_0", "label": "Pneumothorax", "ill": "Pneumothorax", "age": 57, "sex": "Male", "view": "AP", "src": "CheXpert", "cam": true}, {"f": "pneumothorax_1", "label": "Pneumothorax", "ill": "Pneumothorax", "age": 24, "sex": "Female", "view": "AP", "src": "CheXpert", "cam": true}, {"f": "lung_lesion_0", "label": "Lung Lesion", "ill": "Lung Lesion", "age": 49, "sex": "Male", "view": "AP", "src": "CheXpert", "cam": true}, {"f": "lung_lesion_1", "label": "Lung Lesion", "ill": "Lung Lesion", "age": 53, "sex": "Male", "view": "PA", "src": "CheXpert", "cam": true}, {"f": "emphysema_0", "label": "Emphysema", "ill": "Emphysema", "age": 71, "sex": "Male", "view": "PA", "src": "NIH", "cam": true}, {"f": "emphysema_1", "label": "Emphysema", "ill": "Emphysema", "age": 10, "sex": "Female", "view": "AP", "src": "NIH", "cam": true}, {"f": "mass_0", "label": "Mass", "ill": "Mass", "age": 42, "sex": "Female", "view": "AP", "src": "NIH", "cam": true}, {"f": "mass_1", "label": "Mass", "ill": "Mass", "age": 54, "sex": "Female", "view": "AP", "src": "NIH", "cam": true}, {"f": "atelectasis_0", "label": "Atelectasis", "ill": "Atelectasis", "age": 44, "sex": "Male", "view": "AP", "src": "CheXpert", "cam": true}, {"f": "atelectasis_1", "label": "Atelectasis", "ill": "Atelectasis", "age": 49, "sex": "Female", "view": "AP", "src": "NIH", "cam": true}, {"f": "edema_0", "label": "Edema", "ill": "Edema", "age": 59, "sex": "Male", "view": "AP", "src": "CheXpert", "cam": true}, {"f": "edema_1", "label": "Edema", "ill": "Edema", "age": 23, "sex": "Female", "view": "AP", "src": "CheXpert", "cam": true}, {"f": "lung_opacity_0", "label": "Lung Opacity", "ill": "Lung Opacity", "age": 40, "sex": "Male", "view": "AP", "src": "CheXpert", "cam": true}, {"f": "lung_opacity_1", "label": "Lung Opacity", "ill": "Lung Opacity", "age": 40, "sex": "Male", "view": "AP", "src": "CheXpert", "cam": true}, {"f": "fracture_0", "label": "Fracture", "ill": "Fracture", "age": 55, "sex": "Male", "view": "AP", "src": "CheXpert", "cam": true}, {"f": "fracture_1", "label": "Fracture", "ill": "Fracture", "age": 53, "sex": "Male", "view": "AP", "src": "CheXpert", "cam": true}, {"f": "nodule_0", "label": "Nodule", "ill": "Nodule", "age": 57, "sex": "Male", "view": "AP", "src": "NIH", "cam": true}, {"f": "nodule_1", "label": "Nodule", "ill": "Nodule", "age": 48, "sex": "Male", "view": "PA", "src": "NIH", "cam": true}, {"f": "pleural_thickening_0", "label": "Pleural Thickening", "ill": "Pleural Thickening", "age": 77, "sex": "Female", "view": "PA", "src": "NIH", "cam": true}, {"f": "pleural_thickening_1", "label": "Pleural Thickening", "ill": "Pleural Thickening", "age": 65, "sex": "Male", "view": "AP", "src": "NIH", "cam": true}, {"f": "pleural_other_0", "label": "Pleural Other", "ill": "Pleural Other", "age": 23, "sex": "Male", "view": "PA", "src": "CheXpert", "cam": true}, {"f": "pleural_other_1", "label": "Pleural Other", "ill": "Pleural Other", "age": 24, "sex": "Male", "view": "PA", "src": "CheXpert", "cam": true}, {"f": "fibrosis_0", "label": "Fibrosis", "ill": "Fibrosis", "age": 46, "sex": "Female", "view": "PA", "src": "NIH", "cam": true}, {"f": "fibrosis_1", "label": "Fibrosis", "ill": "Fibrosis", "age": 69, "sex": "Female", "view": "PA", "src": "NIH", "cam": true}, {"f": "consolidation_0", "label": "Consolidation", "ill": "Consolidation", "age": 67, "sex": "Male", "view": "AP", "src": "CheXpert", "cam": true}, {"f": "consolidation_1", "label": "Consolidation", "ill": "Consolidation", "age": 23, "sex": "Female", "view": "AP", "src": "CheXpert", "cam": true}, {"f": "pneumonia_0", "label": "Pneumonia", "ill": "Pneumonia", "age": 63, "sex": "Male", "view": "AP", "src": "CheXpert", "cam": true}, {"f": "pneumonia_1", "label": "Pneumonia", "ill": "Pneumonia", "age": 89, "sex": "Male", "view": "AP", "src": "CheXpert", "cam": true}, {"f": "enlarged_cardiomediastinum_0", "label": "Enlarged Cardiomediastinum", "ill": "Enlarged Cardiomediastinum", "age": 88, "sex": "Male", "view": "AP", "src": "CheXpert", "cam": true}, {"f": "enlarged_cardiomediastinum_1", "label": "Enlarged Cardiomediastinum", "ill": "Enlarged Cardiomediastinum", "age": 58, "sex": "Male", "view": "AP", "src": "CheXpert", "cam": true}, {"f": "hernia_0", "label": "Hernia", "ill": "Hernia", "age": 82, "sex": "Male", "view": "PA", "src": "NIH", "cam": true}, {"f": "hernia_1", "label": "Hernia", "ill": "Hernia", "age": 60, "sex": "Male", "view": "PA", "src": "NIH", "cam": true}, {"f": "healthy_0", "label": "No finding", "ill": "Healthy", "age": null, "sex": null, "view": "PA", "src": "NIH", "cam": false}, {"f": "healthy_1", "label": "No finding", "ill": "Healthy", "age": null, "sex": null, "view": "PA", "src": "NIH", "cam": false}, {"f": "healthy_2", "label": "No finding", "ill": "Healthy", "age": null, "sex": null, "view": "PA", "src": "NIH", "cam": false}, {"f": "healthy_3", "label": "No finding", "ill": "Healthy", "age": null, "sex": null, "view": "PA", "src": "NIH", "cam": false}, {"f": "healthy_4", "label": "No finding", "ill": "Healthy", "age": null, "sex": null, "view": "PA", "src": "NIH", "cam": false}, {"f": "healthy_5", "label": "No finding", "ill": "Healthy", "age": null, "sex": null, "view": "PA", "src": "NIH", "cam": false}, {"f": "healthy_6", "label": "No finding", "ill": "Healthy", "age": null, "sex": null, "view": "PA", "src": "NIH", "cam": false}, {"f": "healthy_7", "label": "No finding", "ill": "Healthy", "age": null, "sex": null, "view": "PA", "src": "NIH", "cam": false}], "spec": [{"k": "emphysema_nih", "n": "Emphysema", "s": "NIH", "auc": 0.933, "acc": 0.89, "bal": 0.12}, {"k": "pleural_effusion_all", "n": "Pleural Effusion", "s": "ALL", "auc": 0.902, "acc": 0.6, "bal": 0.35}, {"k": "cardiomegaly_all", "n": "Cardiomegaly", "s": "ALL", "auc": 0.899, "acc": 0.78, "bal": 0.17}, {"k": "edema_all", "n": "Edema", "s": "ALL", "auc": 0.892, "acc": 0.69, "bal": 0.26}, {"k": "pneumothorax_all", "n": "Pneumothorax", "s": "ALL", "auc": 0.884, "acc": 0.86, "bal": 0.16}, {"k": "hernia_nih", "n": "Hernia", "s": "NIH", "auc": 0.877, "acc": 0.74, "bal": 0.1}, {"k": "mass_nih", "n": "Mass", "s": "NIH", "auc": 0.842, "acc": 0.88, "bal": 0.15}, {"k": "pleural_other_chexpert", "n": "Pleural Other", "s": "CheXpert", "auc": 0.798, "acc": 0.83, "bal": 0.1}, {"k": "fibrosis_nih", "n": "Fibrosis", "s": "NIH", "auc": 0.789, "acc": 0.8, "bal": 0.19}, {"k": "pleural_thickening_nih", "n": "Pleural Thickening", "s": "NIH", "auc": 0.784, "acc": 0.85, "bal": 0.11}, {"k": "lung_opacity_all", "n": "Lung Opacity", "s": "ALL", "auc": 0.782, "acc": 0.55, "bal": 0.41}, {"k": "nodule_nih", "n": "Nodule", "s": "NIH", "auc": 0.774, "acc": 0.84, "bal": 0.21}, {"k": "fracture_chexpert", "n": "Fracture", "s": "CheXpert", "auc": 0.77, "acc": 0.86, "bal": 0.18}, {"k": "lung_lesion_chexpert", "n": "Lung Lesion", "s": "CheXpert", "auc": 0.768, "acc": 0.86, "bal": 0.15}, {"k": "consolidation_all", "n": "Consolidation", "s": "ALL", "auc": 0.76, "acc": 0.79, "bal": 0.17}, {"k": "atelectasis_all", "n": "Atelectasis", "s": "ALL", "auc": 0.751, "acc": 0.79, "bal": 0.31}, {"k": "pneumonia_all", "n": "Pneumonia", "s": "ALL", "auc": 0.733, "acc": 0.55, "bal": 0.1}, {"k": "enlarged_cardiomediastinum_chexpert", "n": "Enlarged Cardiomediastinum", "s": "CheXpert", "auc": 0.676, "acc": 0.8, "bal": 0.17}]};
+const $=id=>document.getElementById(id);
+const SP=DATA.spec,CS=DATA.cases;let mode='acc',probs={},sessions={},running=false,cur=null,ep='wasm',pending=null,curCase=null;
+const scope={ALL:'both',NIH:'NIH',CheXpert:'CheXpert'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('rows').innerHTML=SP.map(s=>`<div class="row" id="r_${s.k}" title="Validation AUC ${s.auc.toFixed(3)}, trained on ${scope[s.s]||s.s}"><span class="n">${s.n}</span><div class="bar2"><i></i><u></u></div><span class="v">–</span><span class="s"></span></div>`).join('');
+
+/* worklist */
+const res={};
+function drawList(){const q=$('q').value.trim().toLowerCase();let h='',g='';
+  CS.forEach((c,i)=>{if(q&&!c.label.toLowerCase().includes(q)&&!c.ill.toLowerCase().includes(q))return;const grp=c.cam?'Test split, labelled findings':'Healthy references';if(grp!==g){g=grp;h+=`<div class="grp">${g}</div>`}
+    const r=res[i];const em=r==null?'<em></em>':r===0?'<em class="ok">0</em>':`<em class="${r>=3?'f3':'f'}">${r}</em>`;
+    const meta=[c.age!=null?c.age+(c.sex?c.sex[0]:''):null,c.view,c.src].filter(Boolean).join(' ');
+    h+=`<button class="case${curCase===i?' on':''}" data-i="${i}"><img src="cases/${c.f}${c.cam?'o':''}.jpg" alt="" loading="lazy"><div><b>${esc(c.label)}</b><span>TEST-${String(i+1).padStart(3,'0')}  ${esc(meta)}</span></div>${em}</button>`});
+  $('list').innerHTML=h||'<div class="grp">No matching cases</div>'}
+$('q').oninput=drawList;drawList();
+
+/* runtime */
+const setStatus=(t,cls,p)=>{$('stt').textContent=t;$('st').className='st'+(cls?' '+cls:'');if(p!=null)$('pb').style.width=(p*100)+'%'};
+async function initRuntime(){ort.env.wasm.wasmPaths=new URL('ort/',location.href).href;ort.env.wasm.numThreads=1;ort.env.wasm.proxy=false;
+  try{if(navigator.gpu&&await navigator.gpu.requestAdapter())ep='webgpu'}catch(e){}}
+const SIZE=8.0e6;let loaded=0;const local={};
+const idb=()=>new Promise((res,rej)=>{try{const q=indexedDB.open('second-opinion',1);q.onupgradeneeded=()=>q.result.createObjectStore('m');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}catch(e){rej(e)}});
+async function idbGet(k){try{const d=await idb();return await new Promise(r=>{const t=d.transaction('m').objectStore('m').get(k);t.onsuccess=()=>r(t.result||null);t.onerror=()=>r(null)})}catch(e){return null}}
+async function idbPut(k,v){try{const d=await idb();d.transaction('m','readwrite').objectStore('m').put(v,k)}catch(e){}}
+const prog=()=>setStatus(`Loading models ${Math.min(18,Object.keys(sessions).length)}/18`,'',loaded/(SIZE*18));
+async function fetchModel(k){
+  const c=await idbGet(k);if(c){loaded+=c.byteLength;prog();return new Uint8Array(c)}
+  if(local[k]){const b=new Uint8Array(await local[k].arrayBuffer());loaded+=b.length;idbPut(k,b.buffer);prog();return b}
+  let r;try{r=await fetch(`models/${k}.onnx`)}catch(e){r=null}
+  if(!r||!r.ok)throw new Error('NEED_MODELS');
+  const rd=r.body.getReader();const parts=[];let got=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;setStatus(`Loading models ${Object.keys(sessions).length}/18`,'',(loaded+got)/(SIZE*18))}
+  loaded+=got;const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}return buf}
+function session(k){
+  if(!sessions[k])sessions[k]=(async()=>{const buf=await fetchModel(k);
+    try{return await ort.InferenceSession.create(buf,{executionProviders:ep==='webgpu'?['webgpu','wasm']:['wasm'],graphOptimizationLevel:'all'})}
+    catch(e){ep='wasm';return await ort.InferenceSession.create(buf,{executionProviders:['wasm']})}})();
+  return sessions[k]}
+const ready=()=>{setStatus('Models ready','ok',1);$('loadb').style.display='none';$('ep').textContent=`Inference: ${ep==='webgpu'?'WebGPU':'WebAssembly (CPU)'}, on this device`};
+function needModels(){for(const k in sessions)delete sessions[k];loaded=0;setStatus('Models not loaded','err',0);$('loadb').style.display='inline-flex'}
+async function preload(){try{for(const s of SP){await session(s.k);if(running)await new Promise(r=>setTimeout(r,0))}ready()}
+  catch(e){if(String(e.message).includes('NEED_MODELS'))needModels();else setStatus('Could not load models: '+(e.message||e),'err')}}
+$('dir').onchange=e=>{let n=0;for(const f of e.target.files){const m=f.name.match(/^(.+)\.onnx$/);if(m){local[m[1]]=f;n++}}if(n<18){setStatus(`Found ${n}/18 models; choose the "models" folder`,'err');return}setStatus('Loading models','',0);preload()};
+
+/* tensors, as in training: 224 x 224 RGB, ImageNet normalisation */
+function tensorFrom(img){const c=document.createElement('canvas');c.width=c.height=224;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(img,0,0,224,224);
+  const d=g.getImageData(0,0,224,224).data,f=new Float32Array(3*224*224),M=[.485,.456,.406],S=[.229,.224,.225];
+  for(let i=0;i<224*224;i++)for(let ch=0;ch<3;ch++)f[ch*50176+i]=(d[i*4+ch]/255-M[ch])/S[ch];return new ort.Tensor('float32',f,[1,3,224,224])}
+function metaT(){const age=Math.min(95,Math.max(0,+$('age').value||55));const v=$('view').value;
+  return new ort.Tensor('float32',new Float32Array([age/95,+$('sex').value,+$('src').value,1,v==='AP'?1:0,v==='PA'?1:0]),[1,6])}
+
+function paint(){let n=0;const flagged=[];
+  for(const s of SP){const r=$('r_'+s.k),p=probs[s.k],t=s[mode];r.querySelector('u').style.left=(t*100)+'%';
+    if(p==null){r.querySelector('i').style.width='0';r.querySelector('.v').textContent='–';r.querySelector('.s').textContent=r.classList.contains('busy')?'Reading':'';r.classList.remove('flag');continue}
+    r.querySelector('i').style.width=(p*100)+'%';r.querySelector('.v').textContent=p.toFixed(2);const f=p>=t;r.classList.toggle('flag',f);r.querySelector('.s').textContent=f?'Flag':'Clear';if(f){n++;flagged.push(s.n)}}
+  const k=Object.keys(probs).length,done=k===SP.length;if(!k)return;
+  let best=null;for(const s of SP)if(probs[s.k]!=null&&(!best||probs[s.k]/s[mode]>probs[best.k]/best[mode]))best=s;
+  const tg=$('tg');tg.className='tag '+(!done?'':n===0?'r':n>=3?'u':'p');tg.textContent=!done?'Running':n===0?'Routine':n>=3?'Urgent':'Priority';
+  $('vh').textContent=!done?`Reading ${k}/18`:n===0?'No findings above threshold':`${n} finding${n>1?'s':''} above threshold`;
+  $('vp').textContent=done?(n?flagged.join(', ')+'. ':'')+`Strongest signal: ${best.n} (p ${probs[best.k].toFixed(2)}, threshold ${best[mode].toFixed(2)}).`:'Specialists run one after another.';
+  if(done){const L=$('rows');[...SP].sort((a,b)=>(probs[b.k]-b[mode])-(probs[a.k]-a[mode])).forEach(s=>L.appendChild($('r_'+s.k)));if(curCase!=null){res[curCase]=n;drawList()}}}
+
+async function analyse(img){
+  if(running){pending=img;return}running=true;probs={};SP.forEach(s=>$('r_'+s.k).classList.remove('flag'));paint();$('tg').className='tag';$('tg').textContent='Running';$('vh').textContent='Reading the study';$('vp').textContent='Specialists starting.';
+  $('stage').classList.add('run');const x=tensorFrom(img),m=metaT();
+  try{for(const s of SP){const r=$('r_'+s.k);r.classList.add('busy');r.querySelector('.s').textContent='Reading';const ss=await session(s.k);const out=await ss.run({img:x,meta:m});probs[s.k]=out.p.data[0];r.classList.remove('busy');paint();await new Promise(r=>setTimeout(r,0))}ready()}
+  catch(e){if(String(e.message).includes('NEED_MODELS')){needModels();$('vh').textContent='Models not loaded';$('vp').textContent='Use "Load models folder" in the top bar and choose second_opinion_demo/models.'}else{setStatus('Could not run the models: '+(e.message||e),'err');$('vh').textContent='Analysis failed';$('vp').textContent='Reload the page and try again.'}
+    SP.forEach(s=>$('r_'+s.k).classList.remove('busy'))}
+  $('stage').classList.remove('run');running=false;if(pending){const p=pending;pending=null;analyse(p)}}
+
+/* viewer: fit, zoom, pan, brightness, contrast, invert, heat map */
+const st=$('stage'),im=$('im'),xi=$('xi'),xc=$('xc');let V={s:1,x:0,y:0,iw:1,ih:1},inv=false,cam=false;
+function apply(){im.style.width=V.iw+'px';im.style.height=V.ih+'px';im.style.transform=`translate(${V.x}px,${V.y}px) scale(${V.s})`;
+  xi.style.filter=`brightness(${$('br').value/100}) contrast(${$('ct').value/100})${inv?' invert(1)':''}`;xc.style.opacity=cam?$('cop').value/100:0;
+  $('obl').textContent=`Zoom ${Math.round(V.s*100)}%`;$('obr').textContent=`B ${$('br').value}  C ${$('ct').value}${inv?'  Inverted':''}`}
+function fitV(){const r=st.getBoundingClientRect();const s=Math.min(r.width/V.iw,r.height/V.ih)*.96;V.s=s;V.x=-V.iw*s/2;V.y=-V.ih*s/2;apply()}
+function zoomAt(f,cx,cy){const r=st.getBoundingClientRect();cx=cx??r.width/2;cy=cy??r.height/2;const ox=cx-r.width/2,oy=cy-r.height/2;const ns=Math.min(12,Math.max(.1,V.s*f));V.x=ox-(ox-V.x)*ns/V.s;V.y=oy-(oy-V.y)*ns/V.s;V.s=ns;apply()}
+st.addEventListener('wheel',e=>{if(!cur)return;e.preventDefault();const r=st.getBoundingClientRect();zoomAt(e.deltaY<0?1.12:1/1.12,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+let drag=null;st.addEventListener('pointerdown',e=>{if(!cur)return;drag={x:e.clientX,y:e.clientY,vx:V.x,vy:V.y};st.classList.add('drag');st.setPointerCapture(e.pointerId)});
+st.addEventListener('pointermove',e=>{if(!drag)return;V.x=drag.vx+e.clientX-drag.x;V.y=drag.vy+e.clientY-drag.y;apply()});
+st.addEventListener('pointerup',()=>{drag=null;st.classList.remove('drag')});
+new ResizeObserver(()=>{if(cur)fitV()}).observe(st);
+$('fitb').onclick=fitV;$('zin').onclick=()=>zoomAt(1.25);$('zout').onclick=()=>zoomAt(.8);
+['br','ct','cop'].forEach(id=>$(id).oninput=apply);
+$('inv').onclick=()=>{inv=!inv;$('inv').classList.toggle('on',inv);apply()};
+$('camb').onclick=()=>{cam=!cam;$('camb').classList.toggle('on',cam);$('cop').disabled=!cam;apply()};
+$('rst').onclick=()=>{$('br').value=100;$('ct').value=100;inv=false;$('inv').classList.remove('on');fitV()};
+addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;const k=e.key.toLowerCase();
+  if(k==='f')fitV();else if(k==='i')$('inv').click();else if(k==='h'&&!$('camb').disabled)$('camb').click();
+  else if(k==='arrowdown'||k==='arrowup'){const b=[...document.querySelectorAll('.case')];const i=b.findIndex(x=>x.classList.contains('on'));const n=b[Math.max(0,Math.min(b.length-1,i+(k==='arrowdown'?1:-1)))];if(n){e.preventDefault();n.click();n.scrollIntoView({block:'nearest'})}}});
+
+function open(src,camSrc,info){$('empty').style.display='none';cam=false;$('camb').classList.remove('on');$('camb').disabled=!camSrc;$('cop').disabled=true;
+  const img=new Image();img.onload=()=>{V.iw=img.naturalWidth;V.ih=img.naturalHeight;xi.src=src;if(camSrc)xc.src=camSrc;else xc.removeAttribute('src');cur=img;fitV();analyse(img)};img.src=src;
+  $('otl').innerHTML=info.tl;$('otr').innerHTML=info.tr}
+$('list').addEventListener('click',e=>{const b=e.target.closest('.case');if(!b)return;const i=+b.dataset.i,c=CS[i];curCase=i;
+  $('age').value=c.age!=null?c.age:55;$('sex').value=c.sex==='Male'?'1':c.sex==='Female'?'0':'0.5';$('view').value=c.view||'PA';$('src').value=c.src==='CheXpert'?'1':'0';drawList();
+  open(`cases/${c.f}${c.cam?'o':''}.jpg`,c.cam?`cases/${c.f}c.jpg`:null,{tl:`TEST-${String(i+1).padStart(3,'0')}<br>${c.age!=null?c.age+' y, '+esc(c.sex||''):'Age unknown'}`,tr:`${esc(c.src)}, ${esc(c.view)}<br>Dataset label: ${esc(c.label)}`})});
+const pick=f=>{if(!f||!f.type.startsWith('image/'))return;curCase=null;drawList();open(URL.createObjectURL(f),null,{tl:'Uploaded image<br>'+esc(f.name),tr:'Set study details on the right'})};
+$('upb').onclick=()=>$('file').click();$('file').onchange=e=>pick(e.target.files[0]);
+['dragenter','dragover'].forEach(t=>st.addEventListener(t,e=>{e.preventDefault();st.classList.add('over')}));
+['dragleave','drop'].forEach(t=>st.addEventListener(t,e=>{e.preventDefault();st.classList.remove('over')}));
+st.addEventListener('drop',e=>pick(e.dataTransfer.files[0]));
+document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('#mode button').forEach(x=>x.classList.toggle('on',x===b));
+  $('mtxt').textContent=mode==='acc'?'Each specialist’s accuracy-optimal threshold. Fewer false alarms.':'Balanced-accuracy threshold: misses less, but with 18 specialists almost every study gets some alert.';paint()});
+['age','sex','view','src'].forEach(id=>$(id).addEventListener('change',()=>{if(cur)analyse(cur)}));
+initRuntime().then(()=>{setStatus('Loading models','',0);preload()});
+}
+</script>
+</body>
+</html>

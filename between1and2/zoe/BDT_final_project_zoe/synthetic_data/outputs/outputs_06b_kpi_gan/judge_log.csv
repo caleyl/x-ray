@@ -1,0 +1,13 @@
+tag,epoch,judge_auc,judge_accuracy,n_train,n_test
+kpigan,1,1.0,1.0,4020,1980
+kpigan,2,1.0,1.0,4020,1980
+kpigan,3,1.0,1.0,4020,1980
+kpigan + KPI filter,1,0.9999999999999999,1.0,2800,1380
+kpigan + KPI filter,2,1.0,1.0,2800,1380
+kpigan + KPI filter,3,0.9999999999999999,1.0,2800,1380
+ablation,1,1.0,1.0,4020,1980
+ablation,2,1.0,1.0,4020,1980
+ablation,3,1.0,1.0,4020,1980
+ablation + KPI filter,1,1.0,1.0,1886,930
+ablation + KPI filter,2,1.0,1.0,1886,930
+ablation + KPI filter,3,1.0,1.0,1886,930

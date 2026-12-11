@@ -1,0 +1,6 @@
+set,n_synthetic,judge_auc,verdict
+zeroshot,1500,1.0,NOT REALISTIC
+lora,1500,1.0,NOT REALISTIC
+lora + KPI filter,1144,1.0,NOT REALISTIC
+lora_kpi,3000,1.0,NOT REALISTIC
+lora_kpi + KPI filter,2340,1.0,NOT REALISTIC

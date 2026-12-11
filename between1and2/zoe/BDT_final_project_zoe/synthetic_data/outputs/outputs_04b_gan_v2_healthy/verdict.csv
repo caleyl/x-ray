@@ -1,0 +1,2 @@
+test,gan,judge_auc,judge_accuracy,verdict
+real vs synthetic (independent judge),v2,1.0,1.0,NOT REALISTIC

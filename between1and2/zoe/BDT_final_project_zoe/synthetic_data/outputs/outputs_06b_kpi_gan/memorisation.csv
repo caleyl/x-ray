@@ -1,0 +1,3 @@
+group,median_distance
+synthetic -> nearest train,6.028659
+held-out real -> nearest train,6.3243227

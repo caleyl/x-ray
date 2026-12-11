@@ -1,0 +1,5 @@
+set,n_synthetic,judge_auc,verdict
+kpigan,3000,1.0,NOT REALISTIC
+kpigan + KPI filter,2090,1.0,NOT REALISTIC
+ablation,3000,1.0,NOT REALISTIC
+ablation + KPI filter,1408,1.0,NOT REALISTIC

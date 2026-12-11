@@ -1,0 +1,29 @@
+kpi,block,how_it_is_computed,meaning_and_healthy_expectation,related_illnesses
+int_mean / int_std / int_skew / int_kurtosis,A. Grey-level distribution,Moments of all pixel values (0-255),"Overall brightness, contrast and shape of the grey-level distribution; a healthy X-ray has a typical shape","Global opacities (edema, effusion), exposure"
+int_entropy,A. Grey-level distribution,Shannon entropy of the 256-bin histogram,How spread the grey levels are (information content),Low-quality / synthetic images
+"int_p01 ... int_p99, int_iqr, int_dynamic_range",A. Grey-level distribution,Percentiles of pixel values,Robust description of the histogram,"Exposure, synthetic images"
+hist32_00 ... hist32_31,A. Grey-level distribution,Share of pixels in each of 32 grey-level bins,The full 'fingerprint' of the grey levels; the mean healthy histogram is the reference curve,All
+post_threshold_1..3,B. Posterization,Multi-level Otsu thresholds that split the image into 4 grey levels,Where the boundaries between air/lung/soft tissue/bone fall,All
+post_frac_air / lung / soft_tissue / bone_dense,B. Posterization,Share of pixels in each of the 4 levels,"Balance of air, lung, soft tissue and dense structures",Opacities increase bright levels; emphysema/pneumothorax increase dark levels
+post_ncomp_*,B. Posterization,Number of connected regions per level,Fragmentation of each level (clean anatomy = few large regions),"Diffuse disease, artefacts, synthetic noise"
+post_outline_density,B. Posterization,Length of all outlines between grey levels per pixel,How many contours the image has,"Fibrosis/nodules (more outlines), blurry synthetic images (fewer)"
+"tex_edge_mean, tex_edge_density, tex_laplacian_var",F. Texture,Sobel gradient magnitude and Laplacian variance,Sharpness and amount of edges,Synthetic images (too smooth or too noisy)
+"freq_high_energy_ratio, freq_spectrum_slope",F. Frequency,Share of spectral energy above half the Nyquist frequency; slope of the radial power spectrum (log-log),"Natural images follow a power law; GANs often break it (checkerboard, blur)",Synthetic images
+area_lung_right / area_lung_left / area_lungs_total,C. Anatomy,Share of the image covered by each lung mask,Lung size; right lung slightly larger,"Effusion, atelectasis, pneumothorax, emphysema"
+"area_heart, area_heart_to_lungs",C. Anatomy,Heart mask area; heart area / lung area,Heart size,"Cardiomegaly, enlarged cardiomediastinum"
+anat_cardiothoracic_ratio (CTR),C. Anatomy,Maximum heart width / maximum thoracic (lung) width,Healthy PA < 0.50 (AP views read larger),Cardiomegaly
+anat_upper_mediastinum_ratio,C. Anatomy,Width of the mediastinum above the heart / thoracic width,Mediastinal width,"Enlarged cardiomediastinum, mass"
+"anat_heart_shift, anat_heart_left_share",C. Anatomy,Heart centroid vs spine; share of the heart on the patient's left,About 2/3 of the heart lies on the patient's left,"Mediastinal shift (large effusion, pneumothorax, atelectasis)"
+anat_trachea_deviation,C. Anatomy,Trachea centroid vs spine / thoracic width,Trachea in the midline,"Tension pneumothorax, large effusion, atelectasis, mass"
+anat_rotation_index,C. Anatomy,"(right - left) distance of the clavicles' medial ends to the spine, normalised",0 = patient not rotated (quality control),Image quality; false asymmetry
+anat_diaphragm_height_diff,C. Anatomy,Lowest row of right lung - lowest row of left lung (fraction of image height),Right dome usually slightly higher (negative value),"Effusion, atelectasis, hernia, phrenic palsy"
+anat_cp_angle_fill_right / left,C. Anatomy,Share of the lower-outer corner box of each lung covered by lung,"Sharp, deep costophrenic angles in healthy lungs",Pleural effusion (blunted angle)
+anat_lung_height_to_width,C. Anatomy,Lung height / thoracic width,Depth of inspiration and thorax shape,"Emphysema (hyperinflation), poor inspiration"
+"shape_solidity_*, shape_compactness_*",C. Anatomy,Area / convex-hull area; perimeter^2 / (4*pi*area),"Smooth, convex lung outlines","Effusion, atelectasis, pleural thickening"
+"sym_lung_area_ratio, sym_lung_height_ratio, sym_lung_width_ratio",D. Symmetry,Left / right lung,Close to 1 (left slightly smaller because of the heart),Any one-sided disease
+"sym_lung_intensity_diff, sym_lung_texture_ratio",D. Symmetry,Difference of mean grey level and ratio of grey-level std between lungs,Both lungs equally dark and textured,"One-sided opacity (pneumonia, effusion, mass), pneumothorax"
+"sym_lung_mask_dice, sym_mirror_corr",D. Symmetry,Overlap of the lung masks with their mirror image around the spine; correlation of the image with its mirror,Near-mirror-symmetric thorax,"One-sided disease, rotation"
+"zone_*_upper/middle/lower_mean, zone_*_lower_minus_upper",E. Lung zones,Mean grey level per third of each lung,"Lower zones slightly brighter (soft tissue, vessels); no zone much brighter","Basal effusion/consolidation/edema, apical disease"
+"lung_intensity_mean/std, lung_post_frac_*, lung_post_outline_density",F. Inside the lungs,Grey levels and posterized levels inside the lung masks,Lungs mostly in the dark levels,"Opacities: pneumonia, consolidation, edema, mass, nodule, fibrosis"
+"tex_glcm_contrast / homogeneity / energy / correlation, lung_edge_mean",F. Texture,"Grey-level co-occurrence statistics inside the lungs (16 levels, 1-pixel neighbours)",Regular vascular texture,"Fibrosis, interstitial patterns, nodules, synthetic images"
+seg_ok,QC,"Both lungs, heart and spine found and lungs on the correct sides",Rows with seg_ok = False are excluded from anatomical KPIs,-

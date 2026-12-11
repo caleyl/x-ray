@@ -1,0 +1,37 @@
+record_id,target_illness,p,bal_thresh,acc_thresh,detected_bal,source_dataset,hf_original_split,original_index,age,sex,view_position,is_frontal,patient_id,positive_labels,rg_key
+chexpert_0110687,Pleural Effusion,0.9757688641548157,0.35,0.6,True,CheXpert,train,110687,65.0,Female,AP,1,patient26553,Pleural Effusion,CheXpert|train-00011-of-00023.parquet|38
+chexpert_0110679,Pleural Effusion,0.974405825138092,0.35,0.6,True,CheXpert,train,110679,65.0,Female,PA,1,patient26553,Pleural Effusion,CheXpert|train-00011-of-00023.parquet|38
+chexpert_0089984,Cardiomegaly,0.9630967378616333,0.17,0.78,True,CheXpert,train,89984,30.0,Female,AP,1,patient21622,Cardiomegaly,CheXpert|train-00009-of-00023.parquet|25
+chexpert_0089990,Cardiomegaly,0.9619655609130859,0.17,0.78,True,CheXpert,train,89990,24.0,Female,AP,1,patient21622,Cardiomegaly,CheXpert|train-00009-of-00023.parquet|25
+chexpert_0045021,Pneumothorax,0.9605240225791931,0.16,0.86,True,CheXpert,train,45021,57.0,Male,AP,1,patient10970,Pneumothorax,CheXpert|train-00004-of-00023.parquet|61
+chexpert_0001927,Pneumothorax,0.955598771572113,0.16,0.86,True,CheXpert,train,1927,24.0,Female,AP,1,patient00467,Pneumothorax,CheXpert|train-00000-of-00023.parquet|19
+chexpert_0145056,Lung Lesion,0.9548945426940918,0.15,0.86,True,CheXpert,train,145056,49.0,Male,AP,1,patient34760,Lung Lesion,CheXpert|train-00014-of-00023.parquet|90
+nih_0024687,Emphysema,0.9381288290023804,0.12,0.89,True,NIH,train,24687,71.0,Male,PA,1,21711,Emphysema,NIH|train-00020-of-00073.parquet|1
+chexpert_0005439,Lung Lesion,0.9338398575782776,0.15,0.86,True,CheXpert,train,5439,53.0,Male,PA,1,patient01345,Lung Lesion,CheXpert|train-00000-of-00023.parquet|54
+nih_0000195,Mass,0.9302815198898315,0.15,0.88,True,NIH,train,195,42.0,Female,AP,1,17234,Mass,NIH|train-00000-of-00073.parquet|1
+nih_0017812,Emphysema,0.928266704082489,0.12,0.89,True,NIH,train,17812,10.0,Female,AP,1,8468,Emphysema,NIH|train-00014-of-00073.parquet|6
+nih_0111919,Mass,0.9113390445709229,0.15,0.88,True,NIH,test,111919,54.0,Female,AP,1,2361,Mass,NIH|test-00009-of-00010.parquet|9
+chexpert_0092451,Atelectasis,0.9038107395172119,0.31,0.79,True,CheXpert,train,92451,44.0,Male,AP,1,patient22185,Atelectasis,CheXpert|train-00009-of-00023.parquet|50
+chexpert_0157550,Edema,0.8939242959022522,0.26,0.69,True,CheXpert,train,157550,59.0,Male,AP,1,patient36915,Edema,CheXpert|train-00016-of-00023.parquet|21
+chexpert_0110740,Edema,0.8870626091957092,0.26,0.69,True,CheXpert,train,110740,23.0,Female,AP,1,patient26561,Edema,CheXpert|train-00011-of-00023.parquet|38
+chexpert_0061122,Lung Opacity,0.8846051692962646,0.41,0.55,True,CheXpert,train,61122,40.0,Male,AP,1,patient14748,Lung Opacity,CheXpert|train-00006-of-00023.parquet|28
+chexpert_0061129,Lung Opacity,0.8732377886772156,0.41,0.55,True,CheXpert,train,61129,40.0,Male,AP,1,patient14748,Lung Opacity,CheXpert|train-00006-of-00023.parquet|28
+nih_0087537,Atelectasis,0.8696152567863464,0.31,0.79,True,NIH,train,87537,49.0,Female,AP,1,27758,Atelectasis,NIH|train-00071-of-00073.parquet|2
+chexpert_0165121,Fracture,0.8672058582305908,0.18,0.86,True,CheXpert,train,165121,55.0,Male,AP,1,patient38517,Fracture,CheXpert|train-00016-of-00023.parquet|96
+nih_0048537,Nodule,0.8610786199569702,0.21,0.84,True,NIH,train,48537,57.0,Male,AP,1,4519,Nodule,NIH|train-00039-of-00073.parquet|6
+nih_0090023,Nodule,0.8545897006988525,0.21,0.84,True,NIH,valid,90023,48.0,Male,PA,1,15105,Nodule,NIH|valid-00000-of-00010.parquet|3
+nih_0059758,Pleural Thickening,0.8438701629638672,0.11,0.85,True,NIH,train,59758,77.0,Female,PA,1,4750,Pleural Thickening,NIH|train-00048-of-00073.parquet|7
+nih_0053262,Pleural Thickening,0.8253585696220398,0.11,0.85,True,NIH,train,53262,65.0,Male,AP,1,14022,Pleural Thickening,NIH|train-00043-of-00073.parquet|4
+chexpert_0029426,Pleural Other,0.8107786178588867,0.1,0.83,True,CheXpert,train,29426,23.0,Male,PA,1,patient07117,Pleural Other,CheXpert|train-00003-of-00023.parquet|2
+chexpert_0034106,Fracture,0.7862008810043335,0.18,0.86,True,CheXpert,train,34106,53.0,Male,AP,1,patient08318,Fracture,CheXpert|train-00003-of-00023.parquet|49
+nih_0050843,Fibrosis,0.6982175707817078,0.19,0.8,True,NIH,train,50843,46.0,Female,PA,1,8688,Fibrosis,NIH|train-00041-of-00073.parquet|4
+chexpert_0095599,Pleural Other,0.6732558608055115,0.1,0.83,True,CheXpert,train,95599,24.0,Male,PA,1,patient22987,Pleural Other,CheXpert|train-00009-of-00023.parquet|81
+chexpert_0180547,Consolidation,0.6682382822036743,0.17,0.79,True,CheXpert,train,180547,67.0,Male,AP,1,patient42474,Consolidation,CheXpert|train-00018-of-00023.parquet|56
+chexpert_0110747,Consolidation,0.6521327495574951,0.17,0.79,True,CheXpert,train,110747,23.0,Female,AP,1,patient26561,Consolidation,CheXpert|train-00011-of-00023.parquet|38
+nih_0073199,Fibrosis,0.6365090012550354,0.19,0.8,True,NIH,train,73199,69.0,Female,PA,1,529,Fibrosis,NIH|train-00059-of-00073.parquet|6
+chexpert_0141318,Pneumonia,0.5222833156585693,0.1,0.55,True,CheXpert,train,141318,63.0,Male,AP,1,patient33959,Pneumonia,CheXpert|train-00014-of-00023.parquet|53
+chexpert_0072034,Pneumonia,0.49628934264183044,0.1,0.55,True,CheXpert,train,72034,89.0,Male,AP,1,patient17287,Pneumonia,CheXpert|train-00007-of-00023.parquet|40
+chexpert_0221500,Enlarged Cardiomediastinum,0.49040529131889343,0.17,0.8,True,CheXpert,train,221500,88.0,Male,AP,1,patient62810,Enlarged Cardiomediastinum,CheXpert|train-00022-of-00023.parquet|77
+chexpert_0149369,Enlarged Cardiomediastinum,0.4839461147785187,0.17,0.8,True,CheXpert,train,149369,58.0,Male,AP,1,patient35445,Enlarged Cardiomediastinum,CheXpert|train-00015-of-00023.parquet|36
+nih_0006461,Hernia,0.28941988945007324,0.1,0.74,True,NIH,train,6461,82.0,Male,PA,1,13278,Hernia,NIH|train-00005-of-00073.parquet|3
+nih_0038701,Hernia,0.24185755848884583,0.1,0.74,True,NIH,train,38701,60.0,Male,PA,1,27403,Hernia,NIH|train-00031-of-00073.parquet|6

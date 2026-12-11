@@ -1,0 +1,73 @@
+run,illness,real_ill,seed,scenario,n_train,test_auc
+Cardiomegaly|50|0|real,Cardiomegaly,50,0,real,850,0.851068870523416
+Cardiomegaly|50|0|real+synth,Cardiomegaly,50,0,real+synth,2850,0.8911515151515151
+Cardiomegaly|50|0|real+synth_ill_only,Cardiomegaly,50,0,real+synth_ill_only,1850,0.8678305785123968
+Cardiomegaly|50|1|real,Cardiomegaly,50,1,real,850,0.7701804407713498
+Cardiomegaly|50|1|real+synth,Cardiomegaly,50,1,real+synth,2850,0.8882947658402203
+Cardiomegaly|50|1|real+synth_ill_only,Cardiomegaly,50,1,real+synth_ill_only,1850,0.8483292011019283
+Cardiomegaly|50|2|real,Cardiomegaly,50,2,real,850,0.7997851239669421
+Cardiomegaly|50|2|real+synth,Cardiomegaly,50,2,real+synth,2850,0.7979380165289256
+Cardiomegaly|50|2|real+synth_ill_only,Cardiomegaly,50,2,real+synth_ill_only,1850,0.8025743801652894
+Cardiomegaly|200|0|real,Cardiomegaly,200,0,real,1000,0.9108512396694215
+Cardiomegaly|200|0|real+synth,Cardiomegaly,200,0,real+synth,3000,0.9257920110192837
+Cardiomegaly|200|0|real+synth_ill_only,Cardiomegaly,200,0,real+synth_ill_only,2000,0.8573498622589533
+Cardiomegaly|200|1|real,Cardiomegaly,200,1,real,1000,0.9143002754820936
+Cardiomegaly|200|1|real+synth,Cardiomegaly,200,1,real+synth,3000,0.913573002754821
+Cardiomegaly|200|1|real+synth_ill_only,Cardiomegaly,200,1,real+synth_ill_only,2000,0.9014297520661159
+Cardiomegaly|200|2|real,Cardiomegaly,200,2,real,1000,0.8923980716253443
+Cardiomegaly|200|2|real+synth,Cardiomegaly,200,2,real+synth,3000,0.8802906336088153
+Cardiomegaly|200|2|real+synth_ill_only,Cardiomegaly,200,2,real+synth_ill_only,2000,0.8803774104683195
+Cardiomegaly|all|0|real,Cardiomegaly,520,0,real,2600,0.9325688705234161
+Cardiomegaly|all|0|real+synth,Cardiomegaly,520,0,real+synth,4600,0.9215922865013775
+Cardiomegaly|all|0|real+synth_ill_only,Cardiomegaly,520,0,real+synth_ill_only,3600,0.9115041322314049
+Cardiomegaly|0|0|synth_only,Cardiomegaly,0,0,synth_only,2000,0.8230881542699725
+Cardiomegaly|0|1|synth_only,Cardiomegaly,0,1,synth_only,2000,0.8151088154269974
+Cardiomegaly|0|2|synth_only,Cardiomegaly,0,2,synth_only,2000,0.8400316804407713
+Pleural Effusion|50|0|real,Pleural Effusion,50,0,real,850,0.8499593495934958
+Pleural Effusion|50|0|real+synth,Pleural Effusion,50,0,real+synth,2850,0.8783221544715446
+Pleural Effusion|50|0|real+synth_ill_only,Pleural Effusion,50,0,real+synth_ill_only,1850,0.8351885162601626
+Pleural Effusion|50|1|real,Pleural Effusion,50,1,real,850,0.8444573170731707
+Pleural Effusion|50|1|real+synth,Pleural Effusion,50,1,real+synth,2850,0.896913617886179
+Pleural Effusion|50|1|real+synth_ill_only,Pleural Effusion,50,1,real+synth_ill_only,1850,0.8264517276422764
+Pleural Effusion|50|2|real,Pleural Effusion,50,2,real,850,0.7830548780487805
+Pleural Effusion|50|2|real+synth,Pleural Effusion,50,2,real+synth,2850,0.8696920731707317
+Pleural Effusion|50|2|real+synth_ill_only,Pleural Effusion,50,2,real+synth_ill_only,1850,0.8239603658536585
+Pleural Effusion|200|0|real,Pleural Effusion,200,0,real,1000,0.8759502032520325
+Pleural Effusion|200|0|real+synth,Pleural Effusion,200,0,real+synth,3000,0.8686377032520325
+Pleural Effusion|200|0|real+synth_ill_only,Pleural Effusion,200,0,real+synth_ill_only,2000,0.8823180894308943
+Pleural Effusion|200|1|real,Pleural Effusion,200,1,real,1000,0.8711565040650406
+Pleural Effusion|200|1|real+synth,Pleural Effusion,200,1,real+synth,3000,0.9002550813008129
+Pleural Effusion|200|1|real+synth_ill_only,Pleural Effusion,200,1,real+synth_ill_only,2000,0.8848419715447156
+Pleural Effusion|200|2|real,Pleural Effusion,200,2,real,1000,0.870410569105691
+Pleural Effusion|200|2|real+synth,Pleural Effusion,200,2,real+synth,3000,0.9027957317073171
+Pleural Effusion|200|2|real+synth_ill_only,Pleural Effusion,200,2,real+synth_ill_only,2000,0.8988871951219511
+Pleural Effusion|all|0|real,Pleural Effusion,1487,0,real,7435,0.9125553861788618
+Pleural Effusion|all|0|real+synth,Pleural Effusion,1487,0,real+synth,9435,0.9049278455284553
+Pleural Effusion|all|0|real+synth_ill_only,Pleural Effusion,1487,0,real+synth_ill_only,8435,0.9013389227642277
+Pleural Effusion|0|0|synth_only,Pleural Effusion,0,0,synth_only,2000,0.8840172764227641
+Pleural Effusion|0|1|synth_only,Pleural Effusion,0,1,synth_only,2000,0.8598734756097561
+Pleural Effusion|0|2|synth_only,Pleural Effusion,0,2,synth_only,2000,0.8840497967479675
+Pneumothorax|50|0|real,Pneumothorax,50,0,real,850,0.7571085434173669
+Pneumothorax|50|0|real+synth,Pneumothorax,50,0,real+synth,2850,0.8619068627450979
+Pneumothorax|50|0|real+synth_ill_only,Pneumothorax,50,0,real+synth_ill_only,1850,0.7889516806722688
+Pneumothorax|50|1|real,Pneumothorax,50,1,real,850,0.7819789915966388
+Pneumothorax|50|1|real+synth,Pneumothorax,50,1,real+synth,2850,0.8417471988795519
+Pneumothorax|50|1|real+synth_ill_only,Pneumothorax,50,1,real+synth_ill_only,1850,0.7213144257703081
+Pneumothorax|50|2|real,Pneumothorax,50,2,real,850,0.7871148459383753
+Pneumothorax|50|2|real+synth,Pneumothorax,50,2,real+synth,2850,0.832185574229692
+Pneumothorax|50|2|real+synth_ill_only,Pneumothorax,50,2,real+synth_ill_only,1850,0.7692394957983193
+Pneumothorax|200|0|real,Pneumothorax,200,0,real,1000,0.8709159663865546
+Pneumothorax|200|0|real+synth,Pneumothorax,200,0,real+synth,3000,0.8534719887955182
+Pneumothorax|200|0|real+synth_ill_only,Pneumothorax,200,0,real+synth_ill_only,2000,0.8416043417366947
+Pneumothorax|200|1|real,Pneumothorax,200,1,real,1000,0.8476911764705883
+Pneumothorax|200|1|real+synth,Pneumothorax,200,1,real+synth,3000,0.8367640056022408
+Pneumothorax|200|1|real+synth_ill_only,Pneumothorax,200,1,real+synth_ill_only,2000,0.8397857142857142
+Pneumothorax|200|2|real,Pneumothorax,200,2,real,1000,0.8473200280112045
+Pneumothorax|200|2|real+synth,Pneumothorax,200,2,real+synth,3000,0.8410679271708683
+Pneumothorax|200|2|real+synth_ill_only,Pneumothorax,200,2,real+synth_ill_only,2000,0.8325798319327732
+Pneumothorax|all|0|real,Pneumothorax,1028,0,real,5140,0.8631652661064426
+Pneumothorax|all|0|real+synth,Pneumothorax,1028,0,real+synth,7140,0.8465756302521008
+Pneumothorax|all|0|real+synth_ill_only,Pneumothorax,1028,0,real+synth_ill_only,6140,0.8578466386554622
+Pneumothorax|0|0|synth_only,Pneumothorax,0,0,synth_only,2000,0.845374649859944
+Pneumothorax|0|1|synth_only,Pneumothorax,0,1,synth_only,2000,0.8351988795518207
+Pneumothorax|0|2|synth_only,Pneumothorax,0,2,synth_only,2000,0.8399159663865545

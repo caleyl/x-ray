@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Can big data read a chest X-ray?</title>
+<meta name="claude:search" content="Click-through presentation of a big-data chest X-ray project (NIH ChestX-ray14 and CheXpert): the ER problem, reading an X-ray, 303,349 X-rays, 18 specialist models, the alarm trade-off, synthetic X-rays with GANs, KPIs and diffusion, and a live demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Same design language as our WAKE-SENSE deck: white + deep navy, blue→green gradient, Figtree 400/500,
+   1920×1080 stage, generous air, hairline rules, circle-arrow links. Click-through, no autoplay. */
+:root{--ink:#17174a;--navy:#0b0e2b;--blue:#3b6cf6;--teal:#46b3d3;--green:#5ee3a1;--mut:#5c5e86;--mutd:#c3c6e4;--rule:#dcdce6;
+--grad:linear-gradient(90deg,#3b6cf6 0%,#45a6d8 55%,#5ee3a1 100%)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;width:100%;overflow:hidden;position:fixed;inset:0;touch-action:manipulation;background:#fff;font-family:Figtree,"Helvetica Neue",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+body.dark{background:var(--navy)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;z-index:0}
+.s{position:absolute;inset:0;padding:150px 160px 120px;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s;overflow:hidden}
+.s.on{opacity:1;visibility:visible;transition:opacity .7s ease}
+.s.w{background:#fff;color:var(--ink)}.s.n{background:var(--navy);color:#fff}
+.in{opacity:0;transform:translateY(34px)}
+.s.on .in{animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i,0)*120ms + 150ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.s.on .in{animation:none;opacity:1;transform:none}}
+h1,h2{font-weight:500;letter-spacing:-.025em;line-height:1.04}
+h1{font-size:150px}h2{font-size:92px}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:52px;line-height:1.16;letter-spacing:-.015em;font-weight:500}
+.body{font-size:30px;line-height:1.5;color:var(--mut);max-width:900px}
+.n .body{color:var(--mutd)}
+.cap{font-size:22px;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
+.rule{height:2px;background:var(--rule)}.n .rule{background:#2f3266}
+.link{display:inline-flex;align-items:center;gap:22px;font-size:40px;font-weight:500;letter-spacing:-.01em}
+.link i{width:56px;height:56px;border:2.5px solid currentColor;border-radius:50%;display:grid;place-items:center;font-style:normal;flex:none}
+.link i::after{content:"";width:18px;height:18px;border-top:2.5px solid currentColor;border-right:2.5px solid currentColor;transform:translateX(-3px) rotate(45deg)}
+.pill{display:inline-block;border:2px solid currentColor;border-radius:99px;padding:10px 26px;font-size:20px;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+.pill.fill{background:var(--blue);border-color:var(--blue);color:#fff}
+.src{position:absolute;left:160px;right:420px;bottom:62px;font-size:22px;color:var(--mut)}.n .src{color:var(--mutd)}
+.xr{display:block;border-radius:28px;width:100%}
+.w .xr.sh{box-shadow:0 30px 80px rgba(23,23,74,.18)}
+/* chrome */
+#hdr{position:absolute;inset:0;z-index:5;pointer-events:none}
+.mark{position:absolute;top:58px;left:160px;font-size:30px;font-weight:600;letter-spacing:.34em}
+.burger{position:absolute;top:44px;right:140px;width:72px;height:72px;border:0;background:none;color:inherit;cursor:pointer;pointer-events:auto}
+.burger::before,.burger::after{content:"";position:absolute;left:16px;right:16px;height:3px;background:currentColor;border-radius:2px}
+.burger::before{top:29px}.burger::after{top:41px}
+.count{position:absolute;top:66px;right:240px;font-size:22px;letter-spacing:.2em;opacity:.6}
+#bar{position:absolute;left:0;bottom:0;height:6px;background:var(--grad);transition:width .6s ease}
+#menu{position:absolute;inset:0;pointer-events:auto;background:rgba(11,14,43,.97);color:#fff;z-index:8;padding:140px 160px;display:none;columns:3;column-gap:90px}
+#menu.open{display:block}
+#menu button{display:flex;gap:26px;width:100%;background:none;border:0;border-bottom:1px solid #34366a;color:#fff;font:500 26px Figtree,sans-serif;text-align:left;padding:9px 0;cursor:pointer;break-inside:avoid}
+#menu button span{color:var(--green);width:60px;font-weight:400}
+#menu button:hover{color:var(--green)}
+#notes{z-index:30;position:fixed;left:0;right:0;bottom:0;background:#fff;color:var(--ink);font-size:22px;line-height:1.5;padding:20px 32px;box-shadow:0 -10px 30px rgba(0,0,0,.15);border-top:1px solid var(--rule);display:none;max-height:30vh;overflow:auto}
+#notes.open{display:block}
+.navbtn{position:fixed;bottom:22px;width:52px;height:52px;border-radius:50%;border:1.5px solid currentColor;background:none;color:inherit;opacity:.45;cursor:pointer;z-index:20}
+.navbtn:hover{opacity:1}#prev{right:86px}#next{right:26px}
+body:not(.dark) .navbtn{color:var(--ink)}body.dark .navbtn{color:#fff}
+/* halo */
+.halo{pointer-events:none;position:absolute;border-radius:50%;background:radial-gradient(circle,#4fd2c8 2.4px,transparent 3px) 0 0/13px 13px;-webkit-mask:radial-gradient(circle,#000 25%,transparent 68%);mask:radial-gradient(circle,#000 25%,transparent 68%);animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:.9;transform:scale(1.08)}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:70px}
+.stat .rule{margin-bottom:34px}
+.big{font-size:96px;font-weight:500;letter-spacing:-.03em;line-height:1}
+.stat p{font-size:28px;line-height:1.4;margin-top:14px;color:var(--mut)}.n .stat p{color:var(--mutd)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:90px}
+.cols h3{font-size:56px;font-weight:500;letter-spacing:-.025em;line-height:1.05;margin:34px 0 20px}
+.cols p{font-size:28px;line-height:1.45;color:var(--mut)}.n .cols p{color:var(--mutd)}
+/* hbars */
+.hb{display:grid;grid-template-columns:330px 1fr 120px;align-items:center;gap:30px;font-size:32px;padding:22px 0;border-bottom:2px solid var(--rule)}
+.n .hb{border-color:#2f3266}
+.hb .t{height:22px;background:#e8e9f2;border-radius:99px;overflow:hidden}.n .hb .t{background:#22255a}
+.hb .t i{display:block;height:100%;width:0;background:#b4bbe6;border-radius:99px;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.hb.me .t i{background:var(--grad)}.hb.me{font-weight:600}
+.hb .v{text-align:right;font-variant-numeric:tabular-nums}
+.hb.sm{grid-template-columns:340px 1fr 70px;font-size:22px;padding:7px 0;border-bottom-width:1px}
+.hb.sm .t{height:14px}
+/* vbar cards */
+.vc{display:grid;grid-template-columns:16px 1fr;gap:44px}
+.vbar{background:#1c2a6b;border-radius:10px;position:relative;overflow:hidden;height:330px}
+.vbar i{position:absolute;left:0;right:0;bottom:0;background:var(--green);border-radius:10px;height:0;transition:height 1.6s cubic-bezier(.2,.7,.2,1) .4s}
+.vc .big{color:var(--green);font-size:110px;margin-top:10px}
+.vc p{font-size:28px;line-height:1.3;margin:12px 0 22px}
+.vc .cap{font-size:19px;color:var(--mutd)}
+/* x-ray cards with outline */
+.xc{position:relative}.xc img{display:block;width:100%;border-radius:24px}
+.xc .h{position:absolute;inset:0;opacity:0;transition:opacity .8s 1.2s;border-radius:24px}
+.s.on .xc .h{opacity:1}
+.xc h4{font-size:34px;font-weight:500;letter-spacing:-.015em;margin:26px 0 8px}
+.xc p{font-size:22px;line-height:1.4;color:var(--mutd)}
+.w .xc p{color:var(--mut)}
+/* quiz / game tiles */
+.tile{position:relative;cursor:pointer}
+.tile img{display:block;width:100%;border-radius:22px;transition:opacity .4s}
+.tile b{position:absolute;left:0;right:0;bottom:-48px;text-align:center;font-size:26px;font-weight:600;opacity:0;transition:opacity .4s}
+.tile.rev b{opacity:1}
+.tile::after{content:"";position:absolute;inset:0;border-radius:22px;box-shadow:inset 0 0 0 0 var(--green);transition:box-shadow .4s}
+.tile.rev.yes::after{box-shadow:inset 0 0 0 8px var(--green)}
+.tile.rev.no img{opacity:.45}
+.tile.rev.yes b{color:var(--green)}
+.hint{font-size:22px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;opacity:.6}
+/* list */
+.lim{display:grid;grid-template-columns:120px 1fr;padding:28px 0;border-top:2px solid #2f3266;font-size:38px;line-height:1.3}
+.lim span{font-size:40px;padding-top:0;color:var(--green)}
+.lim span.x{color:#ff8a8a}
+.lim small{display:block;font-size:26px;color:var(--mutd);margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:40px}
+.steps .rule{margin-bottom:28px}
+.steps b{display:block;font-size:22px;letter-spacing:.2em;font-weight:500;color:var(--blue);margin-bottom:16px}
+.steps p{font-size:30px;line-height:1.3;font-weight:500}
+.steps small{display:block;font-size:22px;color:var(--mut);margin-top:10px;font-weight:400}
+.ch text{font-family:Figtree,sans-serif}
+.ch .dr{stroke-dasharray:1;stroke-dashoffset:1}
+.s.on .ch .dr{animation:drw 1.6s cubic-bezier(.4,0,.2,1) .6s forwards}
+@keyframes drw{to{stroke-dashoffset:0}}
+.ch .cb{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0)}
+.s.on .ch .cb{animation:grow 1.2s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.5s + var(--d,0s))}
+@keyframes grow{to{transform:none}}
+.ch .fd{opacity:0}.s.on .ch .fd{animation:fdi .6s forwards;animation-delay:calc(1.2s + var(--d,0s))}
+@keyframes fdi{to{opacity:1}}
+
+/* ---------- hospital journey: corridors and lift ---------- */
+#stage{overflow:hidden}
+.s.leave{visibility:visible;opacity:1;transition:none;z-index:1}
+.s.leave .in{opacity:1;transform:none;animation:none}
+.s.leave .ch .dr{stroke-dashoffset:0}.s.leave .ch .cb{transform:none}.s.leave .ch .fd{opacity:1}
+.s.on{z-index:2}
+#lift{position:absolute;inset:0;z-index:15;pointer-events:none}
+#lift .door{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,#f1f2f8 0 46px,#e9eaf3 46px 48px);transition:transform .75s cubic-bezier(.65,0,.35,1)}
+#lift .door.l{left:0;transform:translateX(-101%);box-shadow:inset -3px 0 0 #d4d6e6}
+#lift .door.r{right:0;transform:translateX(101%);box-shadow:inset 3px 0 0 #d4d6e6}
+#lift.shut .door{transform:none}
+#lift .panel{position:absolute;left:50%;top:50%;background:#f1f2f8;padding:50px 110px;border-radius:60px;transform:translate(-50%,-50%) scale(.9);opacity:0;transition:opacity .4s,transform .5s;text-align:center;color:var(--ink)}
+#lift.shut .panel{opacity:1;transform:translate(-50%,-50%)}
+#lift .disp{display:inline-flex;align-items:center;gap:26px;background:var(--navy);color:#fff;border-radius:99px;padding:18px 44px 18px 28px;font-size:44px;font-weight:500;letter-spacing:-.01em}
+#lift .disp i{font-style:normal;width:72px;height:72px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-size:40px;font-weight:600}
+#lift .arrow{display:inline-block;color:var(--green);font-size:34px;width:34px}
+#lift .fname{white-space:nowrap;margin-top:40px;font-size:120px;font-weight:500;letter-spacing:-.03em;line-height:1}
+#lift .fsub{margin-top:24px;font-size:28px;color:var(--mut)}
+#lift .stops{display:flex;gap:16px;justify-content:center;margin-top:46px}
+#lift .stops b{width:46px;height:46px;border-radius:50%;border:2px solid #c9cce0;display:grid;place-items:center;font-size:20px;font-weight:600;color:var(--mut);transition:all .3s}
+#lift .stops b.on{background:var(--ink);border-color:var(--ink);color:#fff}
+#lift .stops b.to{border-color:var(--green);color:var(--ink)}
+.sign{position:absolute;top:50px;right:250px;display:flex;align-items:center;gap:16px;font-size:24px;font-weight:500;letter-spacing:.02em}
+.sign i{font-style:normal;width:48px;height:48px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:22px;font-weight:600}
+.sign small{opacity:.55;font-size:20px;letter-spacing:.18em;margin-left:10px}
+#menu h5{font-size:22px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--green);margin:26px 0 6px;break-after:avoid}
+#menu h5:first-child{margin-top:0}
+</style>
+</head>
+<body>
+<div id="wrap" style="position:fixed;inset:0;overflow:hidden"><div id="stage">
+
+<!-- 1 COVER -->
+<section class="s w" data-t="Cover" data-notes="Hi, we are the Big Data group. One question for the next 12 minutes: can big data help an emergency room read chest X-rays? Every X-ray you'll see comes from our two datasets.">
+  <h1 class="in" style="--i:0;margin-top:110px;font-size:150px;max-width:1050px"><span class="g">Can big data read a chest X‑ray?</span></h1>
+  <div class="in" style="--i:2;position:absolute;left:160px;top:780px"><span class="link"><i></i>303,349 X‑rays from two hospitals</span></div>
+  <div class="in" style="--i:1;position:absolute;right:170px;top:170px;width:620px;height:620px">
+    <div class="halo" style="left:-90px;top:-90px;width:800px;height:800px"></div>
+    <img class="xr sh" src="a/hero.jpg" alt="A healthy chest X-ray from our dataset" style="position:relative">
+  </div>
+  <div class="rule in" style="--i:3;position:absolute;left:160px;right:160px;bottom:120px"></div>
+  <p class="in src" style="--i:4">Louis Levet‑Lecarpentier · Carolina Leyenda · Zoe Mekin · Candela Xinkuang Muñoz · Carla Palmés · Sofía Paparo · IE University</p>
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="s n" data-t="The problem" data-notes="The problem: in Spain, 6 to 8 of every 10 ER patients get urgent imaging, about 15 million studies a year in public hospitals (SERAM). The UK, which measures it best, is 29% short of radiologists (Royal College of Radiologists, 2024). And the chest X-ray is the world's most performed imaging exam, and one of the most often misread (Gefter et al., Chest, 2023).">
+  <h2 class="in" style="margin-top:20px;max-width:1300px">Too many X‑rays,<br><span style="color:var(--mutd)">not enough eyes.</span></h2>
+  <div class="stats" style="margin-top:110px">
+    <div class="stat in" style="--i:1"><div class="rule"></div><div class="big g" style="font-size:130px"><span data-count="15">0</span>M</div><p>urgent imaging studies a year in Spain’s public hospitals</p></div>
+    <div class="stat in" style="--i:2"><div class="rule"></div><div class="big" style="font-size:130px"><span data-count="29">0</span>%</div><p>short of radiologists in the UK</p></div>
+    <div class="stat in" style="--i:3"><div class="rule"></div><div class="big" style="font-size:130px">No. 1</div><p>most performed imaging exam, and one of the most misread</p></div>
+  </div>
+  <p class="in src" style="--i:4">Sources: SERAM · Royal College of Radiologists, 2024 · Gefter et al., Chest, 2023</p>
+</section>
+
+<!-- 3 READ -->
+<section class="s w" data-t="How to read an X-ray" data-notes="20 seconds of radiology: an X-ray is a shadow. Air lets rays through, so it looks black; bone and dense tissue stop them, so they look white. Lungs dark, heart white in the middle, spine down the centre, diaphragm where the lungs stop. A normal heart is less than half as wide as the chest: remember that ratio, it comes back later.">
+  <h2 class="in" style="margin-top:20px">An X‑ray<br>is a shadow.</h2>
+  <p class="body in" style="--i:1;margin-top:40px;max-width:680px">Air lets the rays through and turns black. Bone stops them and stays white.</p>
+  <div class="in" style="--i:2;position:absolute;left:160px;top:720px;width:700px"><div class="rule" style="margin-bottom:26px"></div><div class="big g" style="font-size:110px">&lt; 0.5</div><p style="font-size:28px;color:var(--mut);margin-top:12px">heart width ÷ chest width in a healthy chest</p></div>
+  <div class="in" style="--i:1;position:absolute;left:960px;top:150px;width:800px;height:800px">
+    <img class="xr sh" src="a/hero.jpg" alt="Healthy chest X-ray">
+    <svg viewBox="0 0 800 800" style="position:absolute;inset:0" fill="none" stroke-width="4">
+      <g stroke="#5ee3a1"><circle cx="250" cy="300" r="11" fill="#5ee3a1"/><circle cx="400" cy="100" r="11" fill="#5ee3a1"/><circle cx="465" cy="500" r="11" fill="#5ee3a1"/><circle cx="575" cy="665" r="11" fill="#5ee3a1"/>
+      <path d="M112 535H695" stroke="#fff" stroke-dasharray="10 8"/><path d="M288 585H540" stroke-width="8"/></g>
+    </svg>
+    <div style="position:absolute;inset:0;font-size:26px;font-weight:600;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)">
+      <span style="position:absolute;left:150px;top:248px">Air</span><span style="position:absolute;left:425px;top:82px">Spine</span><span style="position:absolute;left:490px;top:478px">Heart</span><span style="position:absolute;left:510px;top:690px">Diaphragm</span>
+    </div>
+  </div>
+</section>
+
+<!-- 4 ILLNESS -->
+<section class="s n" data-t="What illness looks like" data-notes="What illness looks like. The green outline marks where our own specialist looked. Mass: a white lump where lung should be dark. Pleural effusion: fluid sinks and whites out the base. Hernia: part of the stomach slides up behind the heart. Consolidation: a lung area filled with fluid or pus, as in pneumonia. All test-split images.">
+  <h2 class="in" style="margin-top:20px;font-size:84px">Illness is a shape<br><span style="color:var(--mutd)">in the wrong place.</span></h2>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:50px;margin-top:70px">
+    <div class="xc in" style="--i:1"><img src="a/ill_mass_1.jpg" alt="X-ray with a mass"><img class="h" src="a/ill_mass_1_h.png" alt=""><h4>Mass</h4><p>A white lump where the lung should be dark.</p></div>
+    <div class="xc in" style="--i:2"><img src="a/ill_pleural_effusion_1.jpg" alt="X-ray with pleural effusion"><img class="h" src="a/ill_pleural_effusion_1_h.png" alt=""><h4>Pleural effusion</h4><p>Fluid sinks to the bottom of the lung.</p></div>
+    <div class="xc in" style="--i:3"><img src="a/ill_hernia_0.jpg" alt="X-ray with hernia"><img class="h" src="a/ill_hernia_0_h.png" alt=""><h4>Hernia</h4><p>Part of the stomach slides up behind the heart.</p></div>
+    <div class="xc in" style="--i:4"><img src="a/ill_consolidation_0.jpg" alt="X-ray with consolidation"><img class="h" src="a/ill_consolidation_0_h.png" alt=""><h4>Consolidation</h4><p>Lung filled with fluid or pus, as in pneumonia.</p></div>
+  </div>
+  <p class="in src" style="--i:5">Green outline: where our specialist looked (Grad‑CAM) · NIH ChestX‑ray14 / CheXpert test split</p>
+</section>
+
+<!-- 5 QUIZ -->
+<section class="s w" id="quiz" data-t="Your turn" data-notes="Audience game: the room shouts healthy or sick for each X-ray. Click an X-ray to reveal the answer. It is harder than it looks, and a radiologist does this hundreds of times a day.">
+  <h2 class="in" style="margin-top:20px">Your turn.<br><span style="color:var(--mut)">Healthy or sick?</span></h2>
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:40px;margin-top:80px">
+    <div class="tile in no" style="--i:1"><img src="a/real1.jpg" alt="X-ray 1"><b>Healthy</b></div>
+    <div class="tile in yes" style="--i:2"><img src="a/ill_mass_0.jpg" alt="X-ray 2"><b>Sick: mass</b></div>
+    <div class="tile in no" style="--i:3"><img src="a/real5.jpg" alt="X-ray 3"><b>Healthy</b></div>
+    <div class="tile in yes" style="--i:4"><img src="a/ill_consolidation_1.jpg" alt="X-ray 4"><b>Sick: consolidation</b></div>
+    <div class="tile in yes" style="--i:5"><img src="a/ill_pleural_effusion_0.jpg" alt="X-ray 5"><b>Sick: effusion</b></div>
+  </div>
+  <p class="hint in" style="--i:6;position:absolute;left:160px;bottom:110px">Click each X‑ray to reveal</p>
+</section>
+
+<!-- 6 DATA -->
+<section class="s w" data-t="The data" data-notes="The data: two public hospital datasets: NIH ChestX-ray14 (112,120) and Stanford's CheXpert (223,648). We removed 32,419 side views and kept 303,349 front views from 95,539 patients, about 54 GB. One pass over every image took about 3 hours on a CPU and about 1 minute on the IE cluster GPU.">
+  <h1 class="in" style="margin-top:0;font-size:200px"><span class="g" data-count="303349">0</span></h1>
+  <p class="lead in" style="--i:1;margin-top:10px">front‑view chest X‑rays, from 95,539 patients</p>
+  <div class="stats" style="margin-top:110px">
+    <div class="stat in" style="--i:2"><div class="rule"></div><div class="big">112,120</div><p>NIH ChestX‑ray14</p></div>
+    <div class="stat in" style="--i:3"><div class="rule"></div><div class="big">223,648</div><p>Stanford CheXpert</p></div>
+    <div class="stat in" style="--i:4"><div class="rule"></div><div class="big" style="color:var(--mut)">−32,419</div><p>side views removed</p></div>
+  </div>
+  <div class="in" style="--i:5;position:absolute;left:160px;bottom:110px"><span class="link" style="font-size:34px"><i></i>54 GB · one pass: 3 hours on a CPU, 1 minute on the IE cluster GPU</span></div>
+</section>
+
+<!-- RARE -->
+<section class="s w" data-t="Rare illnesses" data-notes="Before cleaning we counted X-rays that show one illness alone. Lung opacity has 26,984. Hernia has 110: about 245 times fewer. Every specialist learns from these, so the rare ones have very little to learn from. Keep hernia in mind: it is why we later try to create synthetic X-rays.">
+  <div style="display:grid;grid-template-columns:560px 1fr;gap:100px">
+    <div><h2 class="in" style="margin-top:20px;font-size:84px">Some illnesses are almost missing.</h2>
+      <div class="in" style="--i:2;margin-top:70px"><div class="rule" style="margin-bottom:26px"></div><div class="big g" style="font-size:150px">245×</div><p style="font-size:28px;color:var(--mut);margin-top:14px">more lung opacity X‑rays than hernia X‑rays</p></div></div>
+    <div class="in" style="--i:1;margin-top:-40px" id="rare"></div>
+  </div>
+</section>
+
+<!-- 7 CLEAN -->
+<section class="s w" data-t="Cleaning" data-notes="Cleaning: the two hospitals name the same finding differently (NIH says Effusion, CheXpert says Pleural Effusion), so we mapped everything to one vocabulary of 18 illnesses. Then we split by patient: the same person never appears in both training and test, otherwise the model could recognise patients instead of illnesses.">
+  <div class="rule in" style="margin-top:40px"></div>
+  <div class="cols" style="grid-template-columns:1fr 1fr;margin-top:100px;gap:140px">
+    <div class="in" style="--i:1"><div class="cap" style="color:var(--blue)">Effusion + Pleural Effusion</div><h3 style="font-size:84px">One vocabulary.</h3><p>The two hospitals name the same finding differently. We mapped both to the same 18 illnesses.</p></div>
+    <div class="in" style="--i:2"><div class="cap" style="color:var(--blue)">Train ≠ test</div><h3 style="font-size:84px">Split by patient.</h3><p>The same person never appears in both training and test. Otherwise the model learns patients, not illnesses.</p></div>
+  </div>
+</section>
+
+<!-- COMBOS -->
+<section class="s n" data-t="Combinations" data-notes="The real difficulty: 43% of X-rays show two or more illnesses at once, and they come in 1,548 different combinations: 127 pairs, 395 trios, 522 quads and 504 with five or more. Most combinations are tiny. We evaluated the 130 combinations with more than 100 X-rays each: they cover 89% of all multi-illness X-rays.">
+  <div style="display:grid;grid-template-columns:600px 1fr;gap:110px;margin-top:10px">
+    <div><div class="in big g" style="font-size:230px"><span data-count="43">0</span>%</div><p class="in lead" style="--i:1;font-size:40px;margin-top:10px">of X‑rays show two or more illnesses at once</p>
+      <div class="in" style="--i:3;margin-top:90px"><div class="rule" style="margin-bottom:24px"></div><p style="font-size:30px;line-height:1.4">We tested the <b style="font-weight:600;color:var(--green)">130</b> combinations with 100+ X‑rays: <b style="font-weight:600;color:var(--green)">89%</b> of all multi‑illness X‑rays.</p></div></div>
+    <div class="in" style="--i:2"><p style="font-size:28px;color:var(--mutd)"><b style="font-size:64px;color:#fff;font-weight:500;letter-spacing:-.02em">1,548</b>&nbsp; different combinations</p><div id="combo" style="margin-top:30px"></div></div>
+  </div>
+</section>
+
+<!-- 8 TAIL -->
+<section class="s n" data-t="The long tail" data-notes="One model for everything: a single model with 18 outputs found at least one right illness 74% of the time, but the exact combination only 14.4%. So, with our professor, we changed the question: not 'what exactly does this patient have?', but 'does this X-ray need a doctor soon?'">
+  <div style="display:grid;grid-template-columns:1fr 1.15fr;gap:120px;margin-top:20px">
+    <div class="in"><h2 style="font-size:84px">One model for everything?</h2><p class="body" style="margin-top:30px">We first trained a single model with 18 outputs, one per illness.</p></div>
+    <div class="in" style="--i:1;padding-top:40px"><p style="font-size:28px;color:var(--mutd);margin-bottom:20px">On multi‑illness X‑rays</p>
+      <div class="hb me"><span>At least one right</span><div class="t"><i data-w="74"></i></div><span class="v">74%</span></div>
+      <div class="hb"><span>Exact combination</span><div class="t"><i data-w="14.4"></i></div><span class="v">14%</span></div></div>
+  </div>
+  <p class="in" style="--i:2;margin-top:90px;font-size:36px;color:var(--mutd);text-decoration:line-through">What exactly does this patient have?</p>
+  <h2 class="in" style="--i:3;margin-top:20px;font-size:96px">Does this X‑ray need a doctor soon?</h2>
+</section>
+
+<!-- 9 SPECIALISTS -->
+<section class="s w" data-t="18 specialists" data-notes="The specialists: instead of one doctor for everything, 18 consultants. Each is a DenseNet-121 that turns the X-ray into 1,024 numbers; a small network adds age, sex, hospital and view; together they output one probability. Each specialist learnt from X-rays with only its illness versus healthy ones. If the probability passes its threshold, it raises a flag.">
+  <h2 class="in" style="margin-top:20px">18 specialists.<br><span style="color:var(--mut)">One per illness.</span></h2>
+  <div class="steps" style="margin-top:130px">
+    <div class="in" style="--i:1"><div class="rule"></div><b>01</b><p>X‑ray</p><small>224 × 224, front view</small></div>
+    <div class="in" style="--i:2"><div class="rule"></div><b>02</b><p>DenseNet‑121</p><small>pretrained image network</small></div>
+    <div class="in" style="--i:3"><div class="rule"></div><b>03</b><p>1,024 numbers</p><small>+ age, sex, hospital, view</small></div>
+    <div class="in" style="--i:4"><div class="rule"></div><b>04</b><p>One probability</p><small>for its own illness</small></div>
+    <div class="in" style="--i:5"><div class="rule" style="background:var(--grad)"></div><b style="color:var(--green)">05</b><p>Flag</p><small>if above its threshold</small></div>
+  </div>
+  <div class="in" style="--i:6;position:absolute;left:160px;bottom:110px"><span class="link" style="font-size:34px"><i></i>Each one trained on its illness vs healthy X‑rays</span></div>
+</section>
+
+<!-- 10 AUC -->
+<section class="s w" data-t="How good they are" data-notes="How good is each one? AUC measures how well a specialist ranks sick above healthy: 0.5 is a coin toss, 1.0 is perfect. Average 0.81. Best: emphysema 0.93, pleural effusion and cardiomegaly 0.90. Hardest: enlarged cardiomediastinum 0.68 and pneumonia 0.73, which also confuse radiologists.">
+  <div style="display:grid;grid-template-columns:520px 1fr;gap:110px">
+    <div class="in" style="padding-top:20px"><div class="rule" style="margin-bottom:30px"></div><div class="big g" style="font-size:200px"><span data-count="0.81" data-dec="2">0</span></div><p style="font-size:32px;line-height:1.35;margin-top:20px">average AUC of our 18 specialists</p><p style="font-size:26px;color:var(--mut);margin-top:30px">0.5 is a coin toss, 1 is perfect</p></div>
+    <div class="in" style="--i:1;margin-top:-40px" id="auc"></div>
+  </div>
+</section>
+
+<!-- 11 ALARM -->
+<section class="s n" data-t="The alarm" data-notes="The real test, on test-split X-rays with one to five or more illnesses. Left: how often at least one right specialist fires. The sensitive setting catches 76% of pairs and up to 97% of quads; the strict setting catches about half. Right: the price: how often the alarm rings on healthy X-rays. Sensitive: 13 to 25%. Strict: 2 to 5%. The hospital chooses the trade-off; ask the room which they'd want.">
+  <h2 class="in" style="font-size:80px;margin-top:10px">Which alarm would you want?</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:110px;margin-top:60px">
+    <div class="in" style="--i:1"><p style="font-size:30px;font-weight:500">At least one right specialist fires</p><div id="al1" style="margin-top:20px"></div></div>
+    <div class="in" style="--i:2"><p style="font-size:30px;font-weight:500">False alarms on healthy X‑rays</p><div id="al2" style="margin-top:20px"></div></div>
+  </div>
+  <div class="in" style="--i:3;position:absolute;left:160px;bottom:96px;display:flex;gap:60px;font-size:26px"><span><b style="display:inline-block;width:40px;height:6px;border-radius:3px;background:var(--green);vertical-align:middle;margin-right:14px"></b>Sensitive setting</span><span><b style="display:inline-block;width:40px;height:6px;border-radius:3px;background:var(--teal);vertical-align:middle;margin-right:14px"></b>Strict setting</span><span style="color:var(--mutd)">Test split · 130 combinations</span></div>
+</section>
+
+<!-- 12 LOOK -->
+<section class="s w" data-t="Where they look" data-notes="Trust, but check: Grad-CAM marks the pixels that pushed the decision. Hernia: behind the heart, where the stomach slides up. Atelectasis: the collapsed part of the lung. Emphysema: the upper lungs. Then the honest case: one lung-opacity decision lit up the hospital's 'L' marker, not the lung: the kind of shortcut Zech et al. warned about. That is why we inspect every specialist.">
+  <h2 class="in" style="margin-top:20px;font-size:84px">We checked where<br><span style="color:var(--mut)">each specialist looks.</span></h2>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:50px;margin-top:60px">
+    <div class="xc in" style="--i:1"><img src="a/ill_hernia_0.jpg" alt=""><img class="h" src="a/ill_hernia_0_h.png" alt=""><h4>Hernia</h4><p>Behind the heart. Right place.</p></div>
+    <div class="xc in" style="--i:2"><img src="a/ill_atelectasis_0.jpg" alt=""><img class="h" src="a/ill_atelectasis_0_h.png" alt=""><h4>Atelectasis</h4><p>The collapsed lung. Right place.</p></div>
+    <div class="xc in" style="--i:3"><img src="a/ill_emphysema_0.jpg" alt=""><img class="h" src="a/ill_emphysema_0_h.png" alt=""><h4>Emphysema</h4><p>The upper lungs. Right place.</p></div>
+    <div class="xc in" style="--i:4"><img src="a/ill_lung_opacity_0.jpg" alt=""><img class="h" src="a/ill_lung_opacity_0_h.png" alt=""><h4 style="color:var(--blue)">A shortcut</h4><p>It looked at the hospital’s “L” marker, not the lung.</p></div>
+  </div>
+  <p class="in src" style="--i:5">Grad‑CAM on our specialists · shortcut learning: Zech et al., PLOS Medicine, 2018</p>
+</section>
+
+<!-- 13 SYNTHETIC WHY -->
+<section class="s w" data-t="Why synthetic X-rays" data-notes="Why synthetic data: some illnesses barely appear: lung opacity alone 26,984 times, hernia only 110. If we could create realistic X-rays, rare illnesses would get more training examples. The question: can we fake a chest X-ray so well that even a machine can't tell? Rule set before the first try: a synthetic X-ray only enters our dataset if an independent judge network can't tell it from real (AUC at most 0.60).">
+  <div class="in" style="margin-top:10px;width:1450px">
+    <div class="hb"><span>Lung opacity</span><div class="t"><i data-w="100"></i></div><span class="v">26,984</span></div>
+    <div class="hb me"><span>Hernia</span><div class="t"><i data-w="0.6"></i></div><span class="v">110</span></div>
+    <p style="font-size:22px;color:var(--mut);margin-top:14px">X‑rays with only that illness</p>
+  </div>
+  <h2 class="in" style="--i:1;margin-top:90px;font-size:100px;max-width:1500px">Can we fake a chest X‑ray so well that <span class="g">even a machine can’t tell?</span></h2>
+  <div class="in" style="--i:2;position:absolute;left:160px;bottom:110px"><span class="link" style="font-size:32px"><i></i>Our rule: a fake only joins the dataset if a judge network can’t tell it from real (AUC ≤ 0.60)</span></div>
+</section>
+
+<!-- ROAD -->
+<section class="s w" data-t="The road to the final model" data-notes="The process, briefly: nine notebooks, more than 9,000 synthetic X-rays, about 120 KPIs measured on 112,120 real X-rays. Step 1, notebooks 04a/04b: a GAN from scratch on 27,492 healthy X-rays: blurry, and one run hid a bug, so since then every run has alarms and a smoke test. Step 2, notebooks 05/05b: our professor's push to turn anatomy into maths: about 120 KPIs per X-ray; heart width divided by chest width alone spots an enlarged heart with AUC 0.81. Step 3, notebooks 06/06b: feed 11 KPIs into the GAN: the heart size we ask for and get correlate 0.97 (0.00 without KPIs), but the texture becomes a checkerboard (texture contrast 1.20 vs 0.38 real): KPIs control anatomy, not realism. Step 4, notebook 07: a diffusion model that already knows X-rays, fine-tuned with LoRA: realistic at first sight. Step 5: steering it with the KPI gradient cheats: asked for a bigger heart, it paints devices to fool the segmentation (Goodhart's law). Step 6, notebook 07b: generate 4 and keep the best match: clean images, better control. Every generator went through the same judge, and every one scored 1.00; our rule needed 0.60 or less.">
+  <h2 class="in" style="margin-top:0;font-size:76px">Six steps to our final model</h2>
+  <p class="in" style="--i:1;font-size:28px;color:var(--mut);margin-top:22px">9 notebooks · 9,000+ synthetic X‑rays · ~120 KPIs measured on 112,120 real X‑rays</p>
+  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:34px;margin-top:56px">
+    <div class="in" style="--i:2"><img class="xr" style="border-radius:20px" src="a/gan0.jpg" alt="Blurry GAN X-ray"><div class="rule" style="margin:22px 0 16px"></div><p style="font-size:20px;letter-spacing:.2em;color:var(--blue);font-weight:500">01 · GAN</p><p style="font-size:26px;font-weight:500;margin-top:8px;line-height:1.2">From scratch</p><p style="font-size:21px;color:var(--mut);margin-top:8px;line-height:1.35">Blurry chests</p></div>
+    <div class="in" style="--i:3"><img class="xr" style="border-radius:20px" src="a/kp2.jpg" alt="Segmented organs"><div class="rule" style="margin:22px 0 16px"></div><p style="font-size:20px;letter-spacing:.2em;color:var(--blue);font-weight:500">02 · KPIs</p><p style="font-size:26px;font-weight:500;margin-top:8px;line-height:1.2">Anatomy as numbers</p><p style="font-size:21px;color:var(--mut);margin-top:8px;line-height:1.35">Heart ÷ chest alone: AUC 0.81</p></div>
+    <div class="in" style="--i:4"><img class="xr" style="border-radius:20px" src="a/ctrgan5.jpg" alt="KPI-guided GAN X-ray"><div class="rule" style="margin:22px 0 16px"></div><p style="font-size:20px;letter-spacing:.2em;color:var(--blue);font-weight:500">03 · GAN + KPIs</p><p style="font-size:26px;font-weight:500;margin-top:8px;line-height:1.2">Order the anatomy</p><p style="font-size:21px;color:var(--mut);margin-top:8px;line-height:1.35">Asked vs got: 0.97. Texture: a checkerboard</p></div>
+    <div class="in" style="--i:5"><img class="xr" style="border-radius:20px" src="a/lora1.jpg" alt="Diffusion LoRA X-ray"><div class="rule" style="margin:22px 0 16px"></div><p style="font-size:20px;letter-spacing:.2em;color:var(--blue);font-weight:500">04 · DIFFUSION</p><p style="font-size:26px;font-weight:500;margin-top:8px;line-height:1.2">Borrow + LoRA</p><p style="font-size:21px;color:var(--mut);margin-top:8px;line-height:1.35">Realistic at first sight</p></div>
+    <div class="in" style="--i:6"><img class="xr" style="border-radius:20px" src="a/cheat1.jpg" alt="Diffusion X-ray with painted devices"><div class="rule" style="margin:22px 0 16px"></div><p style="font-size:20px;letter-spacing:.2em;color:var(--blue);font-weight:500">05 · GUIDANCE</p><p style="font-size:26px;font-weight:500;margin-top:8px;line-height:1.2">Push the KPIs</p><p style="font-size:21px;color:var(--mut);margin-top:8px;line-height:1.35">It cheats: paints devices</p></div>
+    <div class="in" style="--i:7"><img class="xr" style="border-radius:20px" src="a/lora3.jpg" alt="Best-of-4 X-ray"><div class="rule" style="margin:22px 0 16px;background:var(--grad)"></div><p style="font-size:20px;letter-spacing:.2em;color:#2b9a6a;font-weight:500">06 · FINAL</p><p style="font-size:26px;font-weight:500;margin-top:8px;line-height:1.2">LoRA, best of 4</p><p style="font-size:21px;color:var(--mut);margin-top:8px;line-height:1.35">Clean, and it can’t cheat</p></div>
+  </div>
+  <div class="in" style="--i:8;margin-top:50px"><span class="link" style="font-size:30px"><i></i>Every generator was judged: all scored 1.00. Our rule needed ≤ 0.60.</span></div>
+</section>
+
+<!-- 15 FINAL MODEL -->
+<section class="s n" data-t="The final model" data-notes="The final model, in depth. Instead of starting from zero, we borrowed a diffusion model that already knew X-rays: RoentGen-v2 / CompDiff, a Stable Diffusion 2.1 fine-tuned on about 62,000 MIMIC-CXR X-rays from another hospital. Diffusion builds an image by removing noise step by step. We adapted it to our hospitals with LoRA: small rank-16 adapters on the attention layers, trained for 8,000 steps on our 27,492 healthy NIH X-rays, so the base model barely changes. To generate: the prompt 'No acute cardiopulmonary process', guidance 7.5, at 512 pixels then down to 256. For each X-ray we generate 4 candidates and keep the one whose KPIs best match the anatomy we asked for. Why LoRA, with numbers: 94% of its KPIs fall in the healthy range, against 84% without fine-tuning and 88% with KPI guidance. Its KPI distributions are the closest to real (KS distance 0.18 vs 0.33 and 0.28). And it does not copy patients: its X-rays are 1.15 times further from the nearest training X-ray than real held-out X-rays are.">
+  <h2 class="in" style="font-size:76px;margin-top:0">Our final model: <span style="color:var(--mutd)">borrow, adapt, select.</span></h2>
+  <div style="display:grid;grid-template-columns:1fr 460px;gap:90px;margin-top:56px">
+    <div>
+      <div class="steps in" style="--i:1;grid-template-columns:repeat(3,1fr)">
+        <div><div class="rule"></div><b style="color:var(--green)">BASE</b><p>RoentGen‑v2 diffusion</p><small style="color:var(--mutd)">trained on ~62,000 X‑rays from another hospital</small></div>
+        <div><div class="rule"></div><b style="color:var(--green)">ADAPT</b><p>LoRA, rank 16</p><small style="color:var(--mutd)">8,000 steps on our 27,492 healthy X‑rays</small></div>
+        <div><div class="rule"></div><b style="color:var(--green)">SELECT</b><p>Best of 4</p><small style="color:var(--mutd)">keep the one whose KPIs match the request</small></div>
+      </div>
+      <div class="in" style="--i:2;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:60px">
+        <div><div id="f1"></div><p style="font-size:24px;font-weight:500;margin-top:10px">KPIs in healthy range</p></div>
+        <div><div id="f2"></div><p style="font-size:24px;font-weight:500;margin-top:10px">Distance to real KPIs</p></div>
+        <div><div id="f3"></div><p style="font-size:24px;font-weight:500;margin-top:10px">Not copies (real = 1)</p></div>
+      </div>
+    </div>
+    <div class="in" style="--i:3;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-content:start">
+      <img class="xr" src="a/lora0.jpg" alt="Synthetic X-ray"><img class="xr" src="a/lora5.jpg" alt="Synthetic X-ray"><img class="xr" src="a/lora6.jpg" alt="Synthetic X-ray"><img class="xr" src="a/lora7.jpg" alt="Synthetic X-ray">
+      <p style="grid-column:1/-1;font-size:22px;color:var(--mutd);text-align:center">All four are ours</p>
+    </div>
+  </div>
+</section>
+
+<!-- 16 GAME -->
+<section class="s w" id="game" data-t="Spot the fakes" data-notes="Game: four of these eight X-rays are ours. The room has 10 seconds to shout which. Then click each one to reveal. Most people score about half: they pass as real. And yet the judge still catches 100%.">
+  <h2 class="in" style="margin-top:20px;font-size:84px">Four are ours. <span style="color:var(--mut)">Which?</span></h2>
+  <div id="gg" class="in" style="--i:1;display:grid;grid-template-columns:repeat(4,250px);gap:70px 50px;margin-top:60px"></div>
+  <p class="hint in" style="--i:2;position:absolute;right:160px;bottom:110px">Click each X‑ray to reveal</p>
+</section>
+
+
+<!-- JUDGE CONCLUSION -->
+<section class="s w" data-t="Real to the eye" data-notes="So why does the judge always win? We tested the judge itself, notebook 07b. Each line is a judge trained for three epochs. Real vs real resized differently stays at 0.53: a coin toss, so resizing is not the problem. Real vs the SAME real X-rays passed through the diffusion model's image compressor climbs to 0.96, with nothing generated: fingerprint 1 is the compressor that every latent diffusion model uses. With a fair judge, compressor on both sides, ours still score 1.00. Right: the frequency spectrum relative to real. The red line is ours: 15 to 25% less fine, high-frequency texture, the grain of a real X-ray detector. Fingerprint 2. Conclusion of the lab: with LoRA we create X-rays a person cannot tell from real ones, but a machine still can, for these two reasons. Fixing them means simulating the detector's physics pixel by pixel: open research, beyond what a student project on a shared cluster can do. We took the method as far as it goes.">
+  <h2 class="in" style="margin-top:0;font-size:76px">Real to the eye. <span style="color:var(--mut)">Not yet to a machine.</span></h2>
+  <div style="display:grid;grid-template-columns:860px 1fr;gap:80px;margin-top:44px">
+    <div class="in" style="--i:1"><p style="font-size:28px;font-weight:500">We tested the judge: AUC while it trains</p><div id="jl" style="margin-top:16px"></div></div>
+    <div class="in" style="--i:2"><p style="font-size:28px;font-weight:500">Fine texture vs real (1 = same)</p><img src="a/freq.png" alt="Power spectrum ratio to real: synthetic LoRA in red is 15 to 25 percent lower at high frequencies" style="width:100%;margin-top:16px;border-radius:16px"><p style="font-size:22px;color:var(--mut);margin-top:8px">Red: ours, 15–25% less fine grain. Notebook 07b.</p></div>
+  </div>
+  <div class="in" style="--i:3;margin-top:36px"><span class="link" style="font-size:30px"><i></i>Fixing it means simulating the X‑ray detector itself: beyond a student project.</span></div>
+</section>
+
+<!-- SICK A -->
+<section class="s n" data-t="Now make them sick" data-notes="Then we asked the same model for sick X-rays: cardiomegaly, pleural effusion and pneumothorax (notebook 08). Are they really sick? We asked an independent model, torchxrayvision, that never saw our training. It gives the right illness a higher probability on ours than on real sick X-rays: 0.67 vs 0.45, 0.80 vs 0.57, 0.51 vs 0.44. And the heart-to-chest ratio of our cardiomegaly is 0.61, against 0.56 in real cardiomegaly and 0.47 in healthy X-rays. They are textbook cases, a bit exaggerated.">
+  <h2 class="in" style="font-size:76px;margin-top:0">Now make them sick. <span style="color:var(--mutd)">Textbook cases.</span></h2>
+  <div style="display:grid;grid-template-columns:600px 1fr;gap:100px;margin-top:56px">
+    <div class="in" style="--i:1">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;font-size:20px;color:var(--mutd);margin-bottom:10px"><span>Real</span><span></span><span>Ours</span><span></span></div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+        <img class="xr" style="border-radius:14px" src="a/realill_Cardiomegaly_0.jpg" alt=""><img class="xr" style="border-radius:14px" src="a/realill_Cardiomegaly_1.jpg" alt=""><img class="xr" style="border-radius:14px" src="a/syn_Cardiomegaly_0.jpg" alt=""><img class="xr" style="border-radius:14px" src="a/syn_Cardiomegaly_1.jpg" alt="">
+        <img class="xr" style="border-radius:14px" src="a/realill_Pleural_Effusion_0.jpg" alt=""><img class="xr" style="border-radius:14px" src="a/realill_Pleural_Effusion_1.jpg" alt=""><img class="xr" style="border-radius:14px" src="a/syn_Pleural_Effusion_0.jpg" alt=""><img class="xr" style="border-radius:14px" src="a/syn_Pleural_Effusion_1.jpg" alt="">
+        <img class="xr" style="border-radius:14px" src="a/realill_Pneumothorax_0.jpg" alt=""><img class="xr" style="border-radius:14px" src="a/realill_Pneumothorax_1.jpg" alt=""><img class="xr" style="border-radius:14px" src="a/syn_Pneumothorax_0.jpg" alt=""><img class="xr" style="border-radius:14px" src="a/syn_Pneumothorax_1.jpg" alt="">
+      </div>
+      <p style="font-size:22px;color:var(--mutd);margin-top:14px">Cardiomegaly · Pleural effusion · Pneumothorax</p>
+    </div>
+    <div class="in" style="--i:2"><p style="font-size:28px;font-weight:500">An independent model sees the illness more clearly in ours</p><div id="fd1" style="margin-top:16px"></div>
+      <div style="display:flex;gap:50px;font-size:24px;margin-top:10px"><span><b style="display:inline-block;width:22px;height:22px;border-radius:6px;background:#b4bbe6;vertical-align:-3px;margin-right:12px"></b>Real sick</span><span><b style="display:inline-block;width:22px;height:22px;border-radius:6px;background:var(--green);vertical-align:-3px;margin-right:12px"></b>Ours</span></div></div>
+  </div>
+</section>
+
+<!-- SICK B -->
+<section class="s w" data-t="Do they help?" data-notes="The useful test: train a classifier with only 50 real sick X-rays, then add ours, and test only on real X-rays. AUC rises 0.81 to 0.86, 0.83 to 0.88 and 0.78 to 0.85. A model trained only on our synthetic X-rays already reaches 0.83 to 0.88. With 200 real X-rays the gain disappears, and with all the real data it costs about 0.01. So they help exactly where we need them: rare illnesses. Limitations: three illnesses, three seeds.">
+  <div style="display:grid;grid-template-columns:640px 1fr;gap:110px">
+    <div>
+      <h2 class="in" style="margin-top:0;font-size:76px">Do they help? <span style="color:var(--mut)">When data is scarce.</span></h2>
+      <div class="in" style="--i:2;margin-top:50px">
+        <div class="hb" style="grid-template-columns:1fr 150px;font-size:26px;padding:16px 0"><span>Only ours, no real X‑rays</span><span class="v">0.83–0.88</span></div>
+        <div class="hb" style="grid-template-columns:1fr 150px;font-size:26px;padding:16px 0"><span>With 200 real sick X‑rays</span><span class="v">no change</span></div>
+        <div class="hb" style="grid-template-columns:1fr 150px;font-size:26px;padding:16px 0"><span>With all the real data</span><span class="v">−0.01</span></div>
+      </div>
+    </div>
+    <div class="in" style="--i:1"><p style="font-size:26px;color:var(--mut);margin-bottom:10px">AUC on real test X‑rays, with only 50 real sick X‑rays</p><div id="gain"></div></div>
+  </div>
+  <div class="in" style="--i:3;position:absolute;left:160px;bottom:96px"><span class="link" style="font-size:30px"><i></i>Up to +7 points when real cases are scarce: the rare‑illness problem.</span></div>
+</section>
+
+<!-- 19 VERDICT -->
+<section class="s n" data-t="Verdict" data-notes="Verdict: we can create X-rays that people can't tell from real, with anatomy we can dial, and they help when real cases are scarce. A machine still spots them, for two reasons we measured. Closing that gap means simulating the X-ray detector itself: open research, beyond a student cluster. Our rule did its job: nothing untested entered the dataset.">
+  <h2 class="in" style="font-size:80px;margin-top:20px">The verdict</h2>
+  <div class="in" style="--i:1;margin-top:60px;max-width:1400px">
+    <div class="lim"><span>✓</span><div>Looks real to people<small>Most people can’t pick the fakes</small></div></div>
+    <div class="lim"><span>✓</span><div>Anatomy on demand<small>94% of KPIs in the healthy range</small></div></div>
+    <div class="lim"><span>✓</span><div>Helps when real data is scarce<small>+5 to +7 AUC points with 50 real cases</small></div></div>
+    <div class="lim" style="border-bottom:2px solid #2f3266"><span class="x">✗</span><div>Fools the judge<small>Not yet: so, by our own rule, nothing synthetic entered the dataset</small></div></div>
+  </div>
+</section>
+
+<!-- 20 DEMO -->
+<section class="s w" data-t="Live demo" data-notes="Takeaways, then the demo: clean data was most of the work; specialists plus an alarm fit messy multi-illness data better than one exact-diagnosis model; synthetic X-rays fool people and help rare illnesses, but not yet a machine. Now: open the live demo.">
+  <div class="in" style="--i:0;position:absolute;right:300px;top:130px;width:500px;height:820px;border-radius:110px;overflow:hidden;box-shadow:0 40px 90px rgba(23,23,74,.22);background:#000">
+    <img src="a/hero.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block">
+    
+  </div>
+  <span class="pill fill in" style="--i:1;position:absolute;left:160px;top:300px">● Live</span>
+  <h2 class="in" style="--i:2;position:absolute;left:160px;top:390px;font-size:130px">See it<br><span class="g">in action</span></h2>
+  <div class="in" style="--i:3;position:absolute;left:160px;top:740px"><span class="link"><i></i>Second Opinion: 18 specialists<br>in your browser</span></div>
+</section>
+
+<!-- 21 CLOSE -->
+<section class="s w" data-t="Thank you" data-notes="Thank you. Questions?">
+  <h1 class="in" style="margin-top:150px;font-size:190px"><span class="g">Thank you</span></h1>
+  <div class="in" style="--i:1;margin-top:60px"><span class="link"><i></i>Questions?</span></div>
+  <div class="in" style="--i:2;position:absolute;right:170px;top:250px;width:500px;height:500px"><div class="halo" style="left:-80px;top:-80px;width:660px;height:660px"></div><img class="xr sh" src="a/hero.jpg" alt="" style="position:relative"></div>
+  <div class="rule in" style="--i:3;position:absolute;left:160px;right:160px;bottom:120px"></div>
+  <p class="in src" style="--i:4">Data: NIH ChestX‑ray14 · Stanford CheXpert · Big Data · IE University</p>
+</section>
+
+<div id="hdr"><div class="mark">CHEST·X·RAY</div><div class="sign"><i id="fno">G</i><span id="fnm"></span><small id="cnt"></small></div><button class="burger" id="bg" aria-label="All slides"></button><div id="bar"></div></div>
+<div id="menu"></div>
+<div id="lift"><div class="door l"></div><div class="door r"></div><div class="panel"><div class="disp"><i id="lno">G</i><span><span class="arrow" id="larr">▲</span> <span id="lnm">Entrance</span></span></div><div class="fname" id="lbig"></div><div class="fsub" id="lsub"></div><div class="stops" id="lstops"></div></div></div>
+</div></div>
+<button class="navbtn" id="nbtn" aria-label="Notes" style="right:146px;font:600 13px Figtree,sans-serif">N</button><button class="navbtn" id="prev" aria-label="Previous">‹</button><button class="navbtn" id="next" aria-label="Next">›</button>
+<div id="notes"></div>
+<script>
+{
+const S=[...document.querySelectorAll('.s')],stage=document.getElementById('stage'),hdr=document.getElementById('hdr'),$=id=>document.getElementById(id);
+let cur=0;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`}
+addEventListener('resize',fit);fit();
+
+// ---------- charts ----------
+let GID=0;
+const th=d=>d?{g:'#2f3266',t:'#c3c6e4',k:'#fff'}:{g:'#dcdce6',t:'#5c5e86',k:'#17174a'};
+const gdef=id=>`<defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#3b6cf6"/><stop offset=".55" stop-color="#45a6d8"/><stop offset="1" stop-color="#5ee3a1"/></linearGradient></defs>`;
+function LC(id,o){if(!$(id))return;const T=th(o.dark),W=o.W,H=o.H,L=o.L||80,R=o.R||30,Tp=o.Tp||44,B=60,gid='g'+(++GID);
+ const X=i=>L+(o.xl.length===1?0:i/(o.xl.length-1))*(W-L-R),Y=v=>Tp+(1-(Math.min(v,o.ymax)-o.ymin)/(o.ymax-o.ymin))*(H-Tp-B);
+ let h=`<svg class="ch" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${gdef(gid)}`;
+ o.ticks.forEach(t=>h+=`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" stroke="${T.g}" stroke-width="2"/><text x="${L-14}" y="${Y(t)+7}" text-anchor="end" font-size="20" fill="${T.t}">${o.fmt?o.fmt(t):t}</text>`);
+ o.xl.forEach((x,i)=>h+=`<text x="${X(i)}" y="${H-18}" text-anchor="middle" font-size="21" fill="${T.t}">${x}</text>`);
+ (o.hl||[]).forEach(l=>h+=`<line x1="${L}" x2="${W-R}" y1="${Y(l.v)}" y2="${Y(l.v)}" stroke="${l.c}" stroke-width="3" stroke-dasharray="10 8"/><text x="${W-R}" y="${Y(l.v)-12}" text-anchor="end" font-size="20" font-weight="600" fill="${l.c}">${l.t}</text>`);
+ o.series.forEach((sr,k)=>{const c=sr.c==='grad'?`url(#${gid})`:sr.c;const pts=sr.v.map((v,i)=>v==null?null:[X(i),Y(v)]).filter(Boolean);
+  h+=`<path class="dr" pathLength="1" d="M${pts.map(p=>p.join(' ')).join('L')}" fill="none" stroke="${c}" stroke-width="${sr.w||6}" stroke-linecap="round" stroke-linejoin="round" ${sr.dash?'stroke-dasharray="1"':''}/>`;
+  sr.v.forEach((v,i)=>{if(v==null)return;const dc=sr.c==='grad'?'#5ee3a1':sr.c;h+=`<circle class="fd" style="--d:${i*.15}s" cx="${X(i)}" cy="${Y(v)}" r="${sr.r||8}" fill="${o.dark?'#0b0e2b':'#fff'}" stroke="${dc}" stroke-width="4"/>`;
+   if(sr.lab&&(sr.lab==='all'||sr.lab.includes(i)))h+=`<text class="fd" style="--d:${i*.15}s" x="${X(i)}" y="${Y(v)+(sr.below?38:-20)}" text-anchor="middle" font-size="22" font-weight="600" fill="${T.k}">${o.vf?o.vf(v):v}</text>`})});
+ $(id).innerHTML=h+'</svg>'}
+function COL(id,o){if(!$(id))return;const T=th(o.dark),W=o.W,H=o.H,B=70,Tp=50,n=o.items.length,gid='g'+(++GID),gw=(W)/n,bw=Math.min(o.bw||120,gw*.62);
+ let h=`<svg class="ch" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${gdef(gid)}<line x1="0" x2="${W}" y1="${H-B}" y2="${H-B}" stroke="${T.g}" stroke-width="2"/>`;
+ o.items.forEach((it,i)=>{const bh=Math.max(4,(it.v-(o.min||0))/(o.max-(o.min||0))*(H-B-Tp)),x=i*gw+(gw-bw)/2,y=H-B-bh,c=it.c==='grad'?`url(#${gid})`:it.c;
+  h+=`<rect class="cb" style="--d:${i*.12}s" x="${x}" y="${y}" width="${bw}" height="${bh}" rx="${Math.min(16,bw/4)}" fill="${c}"/><text class="fd" style="--d:${i*.12}s" x="${x+bw/2}" y="${y-14}" text-anchor="middle" font-size="${o.vs||30}" font-weight="600" fill="${T.k}">${o.fmt?o.fmt(it.v):it.v}</text><text x="${x+bw/2}" y="${H-B+34}" text-anchor="middle" font-size="${o.ls||22}" fill="${T.t}">${it.l}</text>`;
+  if(it.l2)h+=`<text x="${x+bw/2}" y="${H-B+60}" text-anchor="middle" font-size="${o.ls||22}" fill="${T.t}">${it.l2}</text>`});
+ $(id).innerHTML=h+'</svg>'}
+function GCOL(id,o){if(!$(id))return;const T=th(o.dark),W=o.W,H=o.H,B=70,Tp=50,n=o.groups.length,gw=W/n,bw=o.bw||90,gap=14;
+ let h=`<svg class="ch" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><line x1="0" x2="${W}" y1="${H-B}" y2="${H-B}" stroke="${T.g}" stroke-width="2"/>`;
+ o.groups.forEach((g,i)=>{const x0=i*gw+(gw-(bw*2+gap))/2;g.v.forEach((v,k)=>{const bh=(v-(o.min||0))/(o.max-(o.min||0))*(H-B-Tp),x=x0+k*(bw+gap),y=H-B-bh;
+   h+=`<rect class="cb" style="--d:${(i*2+k)*.1}s" x="${x}" y="${y}" width="${bw}" height="${bh}" rx="14" fill="${o.c[k]}"/><text class="fd" style="--d:${(i*2+k)*.1}s" x="${x+bw/2}" y="${y-14}" text-anchor="middle" font-size="26" font-weight="600" fill="${T.k}">${o.fmt(v)}</text>`});
+  h+=`<text x="${x0+bw+gap/2}" y="${H-B+36}" text-anchor="middle" font-size="22" fill="${T.t}">${g.l}</text>`});
+ $(id).innerHTML=h+'</svg>'}
+// rare
+{const R=[["Lung opacity",26984],["Pleural effusion",11366],["Atelectasis",8335],["Edema",7383],["Pneumothorax",6681],["Cardiomegaly",4071],["Consolidation",3311],["Nodule",2705],["Mass",2139],["Fracture",1919],["Enlarged cardiomed.",1651],["Pleural thickening",1126],["Lung lesion",1115],["Emphysema",892],["Pneumonia",855],["Fibrosis",727],["Pleural other",432],["Hernia",110]];
+ $('rare').innerHTML=R.map(r=>`<div class="hb sm${r[0]==='Hernia'?' me':''}" style="grid-template-columns:260px 1fr 100px"><span>${r[0]}</span><div class="t"><i data-w="${Math.max(.8,r[1]/26984*100).toFixed(1)}"></i></div><span class="v">${r[1].toLocaleString('en-US')}</span></div>`).join('')+'<p style="font-size:20px;color:var(--mut);margin-top:12px">X‑rays with only that illness, all splits</p>'}
+COL('combo',{W:1000,H:520,dark:1,max:560,items:[{l:'Pairs',v:127,c:'#3b6cf6'},{l:'Trios',v:395,c:'#45a6d8'},{l:'Quads',v:522,c:'#46b3d3'},{l:'5 or more',v:504,c:'#5ee3a1'}],bw:140,vs:34,ls:26});
+LC('al1',{W:770,H:460,dark:1,xl:['1','2','3','4','5+'],ymin:0,ymax:100,ticks:[0,25,50,75,100],fmt:t=>t+'%',vf:v=>v+'%',series:[{v:[47,76,92,97,95],c:'#5ee3a1',lab:'all'},{v:[10,29,45,52,49],c:'#46b3d3',lab:'all'}]});
+LC('al2',{W:770,H:460,dark:1,xl:['2','3','4','5+'],ymin:0,ymax:30,ticks:[0,10,20,30],fmt:t=>t+'%',vf:v=>v+'%',series:[{v:[13,18,21,25],c:'#5ee3a1',lab:'all'},{v:[2.4,3.7,4.3,4.7],c:'#46b3d3',lab:'all'}]});
+{const J=[['Own GAN, from scratch',1],['KPI‑guided GAN',1],['Diffusion, zero‑shot',1],['Diffusion + LoRA',1],['LoRA + KPI guidance',1],['LoRA, best of 4',1]];
+ const W=1600,L=420,x=v=>L+(v-.5)/.5*(W-L-80);let h=`<svg class="ch" width="${W}" height="${J.length*52+70}">`;
+ h+=`<line x1="${x(.6)}" x2="${x(.6)}" y1="0" y2="${J.length*52}" stroke="#5ee3a1" stroke-width="3" stroke-dasharray="10 8"/><text x="${x(.6)+14}" y="${J.length*52+40}" font-size="21" font-weight="600" fill="#5ee3a1">our rule: ≤ 0.60</text>`;
+ [.5,.6,.7,.8,.9,1].forEach(t=>h+=`<text x="${x(t)}" y="${J.length*52+40}" text-anchor="middle" font-size="20" fill="#c3c6e4">${t===.6?'':t.toFixed(1)}</text>`);
+ J.forEach((j,i)=>{const y=i*52+26;h+=`<text x="${L-30}" y="${y+8}" text-anchor="end" font-size="24" fill="#fff">${j[0]}</text><line x1="${x(.5)}" x2="${x(1)}" y1="${y}" y2="${y}" stroke="#2f3266" stroke-width="2"/><circle class="fd" style="--d:${i*.15}s" cx="${x(j[1])}" cy="${y}" r="13" fill="#3b6cf6"/><text class="fd" style="--d:${i*.15}s" x="${x(j[1])+26}" y="${y+8}" font-size="22" font-weight="600" fill="#fff">1.00</text>`});
+ if($('judges'))$('judges').innerHTML=h+'</svg><p style="font-size:22px;color:#c3c6e4;margin-top:6px">Judge AUC: 0.5 means it can’t tell real from synthetic, 1 means it always can</p>'}
+COL('k1',{W:460,H:400,max:1,min:0,fmt:v=>v.toFixed(2),items:[{l:'No KPIs',v:0,c:'#b4bbe6'},{l:'With KPIs',v:.97,c:'grad'}]});
+COL('k2',{W:460,H:400,max:1,min:.5,fmt:v=>v.toFixed(2),items:[{l:'Coin toss',v:.5,c:'#b4bbe6'},{l:'Heart ÷ chest',v:.81,c:'grad'}]});
+COL('k3',{W:460,H:400,max:1.3,min:0,fmt:v=>v.toFixed(2),items:[{l:'Real',v:.38,c:'grad'},{l:'KPI‑GAN',v:1.2,c:'#17174a'}]});
+COL('f1',{W:300,H:300,dark:1,max:100,min:0,fmt:v=>v+'%',vs:24,ls:16,items:[{l:'Zero‑shot',v:84,c:'#b4bbe6'},{l:'LoRA',v:94,c:'grad'},{l:'+ guidance',v:88,c:'#b4bbe6'}]});
+COL('f2',{W:300,H:300,dark:1,max:.4,min:0,fmt:v=>v.toFixed(2),vs:24,ls:16,items:[{l:'Zero‑shot',v:.33,c:'#b4bbe6'},{l:'LoRA',v:.18,c:'grad'},{l:'+ guidance',v:.28,c:'#b4bbe6'}]});
+COL('f3',{W:300,H:300,dark:1,max:1.4,min:0,fmt:v=>v.toFixed(2),vs:24,ls:16,items:[{l:'Real',v:1,c:'#b4bbe6'},{l:'LoRA',v:1.15,c:'grad'},{l:'+ guidance',v:1.29,c:'#b4bbe6'}]});
+LC('gs',{W:780,H:470,dark:1,xl:['0','0.5','1','2','4'],ymin:0,ymax:2.4,ticks:[0,.6,1.2,1.8,2.4],fmt:t=>t.toFixed(1),vf:v=>v>=2.4?'9.1 ↑':v.toFixed(2),series:[{v:[1.79,1.58,1.23,.91,2.4],c:'grad',lab:'all'}]});
+LC('jl',{W:860,H:470,xl:['Epoch 1','Epoch 2','Epoch 3'],ymin:.4,ymax:1.05,ticks:[.5,.6,.7,.8,.9,1],fmt:t=>t.toFixed(1),L:70,R:300,hl:[{v:.6,c:'#46b3d3',t:''}],series:[{v:[.499,.536,.526],c:'#b4bbe6',lab:[2]},{v:[.801,.924,.963],c:'#3b6cf6'},{v:[1,1,1],c:'#5ee3a1',lab:[0]}],vf:v=>v.toFixed(2)});
+$('jl').insertAdjacentHTML('beforeend',`<div style="position:relative;margin-top:-470px;margin-left:590px;height:470px;font-size:22px;line-height:1.25"><p style="position:absolute;top:24px;color:#2b9a6a;font-weight:600">Fair judge:<br>real vs ours</p><p style="position:absolute;top:96px;color:#3b6cf6;font-weight:600">Real vs real, through<br>the compressor</p><p style="position:absolute;top:305px;color:#8d94c7;font-weight:600">Real vs real,<br>resized</p></div>`);
+GCOL('fd1',{W:880,H:460,dark:1,max:1,min:0,bw:110,c:['#b4bbe6','#5ee3a1'],fmt:v=>v.toFixed(2),groups:[{l:'Cardiomegaly',v:[.45,.67]},{l:'Pleural effusion',v:[.57,.80]},{l:'Pneumothorax',v:[.44,.51]}]});
+GCOL('fd2',{W:700,H:440,dark:1,max:.7,min:0,bw:100,c:['#b4bbe6','#5ee3a1'],fmt:v=>v.toFixed(2),groups:[{l:'Healthy',v:[.47,.46]},{l:'Cardiomegaly',v:[.56,.61]}]});
+[[.807,.906,.933,.859,.907,.922,.826],[.826,.873,.913,.882,.891,.905,.876],[.775,.855,.863,.845,.844,.847,.840]].forEach((d,i)=>LC('tc'+i,{W:500,H:460,xl:['50','200','all'],ymin:.75,ymax:.95,ticks:[.75,.8,.85,.9,.95],fmt:t=>t.toFixed(2),L:76,R:40,vf:v=>v.toFixed(2),
+ series:[{v:[d[6],d[6],d[6]],c:'#46b3d3',dash:1,w:4,r:0},{v:[d[0],d[1],d[2]],c:'#b4bbe6',lab:[0],below:1},{v:[d[3],d[4],d[5]],c:'grad',lab:[0]}]}));
+document.querySelectorAll('.ch path[stroke-dasharray="1"]').forEach(p=>{p.classList.remove('dr');p.removeAttribute('pathLength');p.setAttribute('stroke-dasharray','10 10')});
+
+// build AUC bars
+const A=[["Emphysema",.933],["Pleural effusion",.902],["Cardiomegaly",.899],["Edema",.892],["Pneumothorax",.884],["Hernia",.877],["Mass",.842],["Pleural other",.798],["Fibrosis",.791],["Pleural thickening",.784],["Lung opacity",.782],["Nodule",.774],["Fracture",.770],["Lung lesion",.768],["Consolidation",.760],["Atelectasis",.751],["Pneumonia",.733],["Enlarged cardiomediastinum",.676]];
+$('auc').innerHTML=A.map(a=>`<div class="hb sm${a[1]>=.88?' me':''}"><span>${a[0]}</span><div class="t"><i data-w="${((a[1]-.5)/.5*100).toFixed(1)}"></i></div><span class="v">${a[1].toFixed(2)}</span></div>`).join('')+'<p style="font-size:20px;color:var(--mut);margin-top:12px">Bars start at 0.5 (coin toss) · validation AUC</p>';
+// gain bars
+const G=[['Cardiomegaly',.807,.859],['Pleural effusion',.826,.882],['Pneumothorax',.775,.845]];
+const w=v=>((v-.5)/.5*100).toFixed(1);
+$('gain').innerHTML=G.map(g=>`<p style="font-size:30px;font-weight:500;margin:30px 0 4px">${g[0]}</p><div class="hb" style="grid-template-columns:200px 1fr 90px;font-size:24px;padding:10px 0;border:0"><span>50 real</span><div class="t"><i data-w="${w(g[1])}"></i></div><span class="v">${g[1].toFixed(2)}</span></div><div class="hb me" style="grid-template-columns:200px 1fr 90px;font-size:24px;padding:10px 0;border-bottom:2px solid var(--rule)"><span>+ ours</span><div class="t"><i data-w="${w(g[2])}"></i></div><span class="v">${g[2].toFixed(2)}</span></div>`).join('');
+// game
+const pool=[...[0,2,4,7].map(i=>({s:`a/real${i}.jpg`,y:0})),...[0,2,4,7].map(i=>({s:`a/lora${i}.jpg`,y:1}))].sort(()=>Math.random()-.5);
+$('gg').innerHTML=pool.map(o=>`<div class="tile ${o.y?'yes':'no'}"><img src="${o.s}" alt="Chest X-ray"><b>${o.y?'Ours':'Real'}</b></div>`).join('');
+document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',e=>{e.stopPropagation();t.classList.toggle('rev')}));
+
+function count(el){const to=+el.dataset.count,dec=+(el.dataset.dec||0),t0=performance.now();
+  const step=t=>{const p=Math.min(1,(t-t0)/1400),e=1-(1-p)**3,v=to*e;el.textContent=dec?v.toFixed(dec):Math.round(v).toLocaleString('en-US');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+const FLOORS=[['G','Entrance','Why an ER needs help'],['1','Radiology','How to read a chest X‑ray'],['2','Records','303,349 X‑rays, cleaned'],['3','Specialists','18 models, one per illness'],['4','Simulation lab','Can we create X‑rays?'],['5','Clinical trials','Sick X‑rays on demand'],['6','Discharge','Verdict and live demo']];
+const FMAP=[0,0,1,1,1,2,2,2,2,2,3,3,3,3,4,4,4,4,4,5,5,6,6,6];
+S.forEach((s,i)=>s.dataset.f=FMAP[i]);
+$('lstops').innerHTML=FLOORS.map(f=>`<b>${f[0]}</b>`).join('');
+let busy=false;
+function show(i){const s=S[i];
+  const dark=s.classList.contains('n');document.body.classList.toggle('dark',dark);hdr.style.color=dark?'#fff':'#17174a';
+  const F=FLOORS[FMAP[i]],room=FMAP.slice(0,i+1).filter(f=>f===FMAP[i]).length,rooms=FMAP.filter(f=>f===FMAP[i]).length;
+  $('fno').textContent=F[0];$('fnm').textContent=F[1];$('cnt').textContent=`ROOM ${room}/${rooms}`;
+  $('bar').style.width=((i+1)/S.length*100)+'%';
+  $('notes').textContent=s.dataset.notes||'';
+  s.querySelectorAll('[data-count]').forEach(el=>{el.textContent='0';setTimeout(()=>count(el),500)});
+  s.querySelectorAll('.vbar i').forEach(b=>{b.style.height='0';setTimeout(()=>b.style.height=b.dataset.h+'%',60)});
+  s.querySelectorAll('.t i').forEach(b=>{b.style.width='0';setTimeout(()=>b.style.width=b.dataset.w+'%',500)});
+  s.querySelectorAll('.tile').forEach(t=>t.classList.remove('rev'));
+  try{history.replaceState(null,'','#s'+(i+1))}catch(e){}}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function go(i,first){i=Math.max(0,Math.min(S.length-1,i));if(busy||(i===cur&&!first))return;
+  const from=S[cur],to=S[i],f0=FMAP[cur],f1=FMAP[i],dir=i>cur?1:-1;
+  if(first){to.classList.add('on');cur=i;show(i);lift(null,f1,true);return}
+  if(RM){from.classList.remove('on');to.classList.add('on');cur=i;show(i);return}
+  if(f0===f1&&Math.abs(i-cur)===1){ // walk down the corridor
+    busy=true;from.classList.add('leave');from.classList.remove('on');to.classList.add('on');cur=i;show(i);
+    const o={duration:950,easing:'cubic-bezier(.65,0,.35,1)'};
+    from.animate([{transform:'translateX(0)'},{transform:`translateX(${-dir*100}%)`}],o);
+    const a=to.animate([{transform:`translateX(${dir*100}%)`,opacity:1},{transform:'translateX(0)',opacity:1}],o);
+    a.onfinish=()=>{from.classList.remove('leave');busy=false};return}
+  lift(i,f1,false,f0)}
+function lift(i,f1,first,f0){busy=true;const L=$('lift'),st=[...$('lstops').children],F=FLOORS[f1];
+  $('lbig').innerHTML=`<span class="g">${F[1]}</span>`;$('lsub').textContent=F[2];
+  const up=f0==null||f1>=f0;$('larr').textContent=up?'▲':'▼';
+  const set=f=>{$('lno').textContent=FLOORS[f][0];$('lnm').textContent=FLOORS[f][1];st.forEach((b,k)=>{b.className=k===f?'on':(k===f1?'to':'')})};
+  if(first){set(f1);L.classList.add('shut');setTimeout(()=>{L.classList.remove('shut');setTimeout(()=>busy=false,800)},1400);return}
+  set(f0);L.classList.add('shut');
+  const path=[];for(let f=f0;f!==f1;f+=f1>f0?1:-1)path.push(f+(f1>f0?1:-1));
+  let t=850;path.forEach(f=>{setTimeout(()=>set(f),t);t+=420});
+  setTimeout(()=>{S[cur].classList.remove('on');S[i].classList.add('on');cur=i;show(i)},t);
+  setTimeout(()=>{L.classList.remove('shut');setTimeout(()=>busy=false,800)},t+650)}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+  else if(e.key==='n'||e.key==='N')$('notes').classList.toggle('open');
+  else if(e.key==='Escape')menu.classList.remove('open');
+  else if(e.key==='f'||e.key==='F'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(x){}}});
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);$('nbtn').onclick=()=>$('notes').classList.toggle('open');
+const menu=$('menu');menu.innerHTML=FLOORS.map((F,f)=>`<h5>${F[0]} · ${F[1]}</h5>`+S.map((s,i)=>FMAP[i]===f?`<button data-i="${i}"><span>${String(i+1).padStart(2,'0')}</span>${s.dataset.t}</button>`:'').join('')).join('');
+menu.querySelectorAll('button').forEach(b=>b.onclick=()=>{go(+b.dataset.i);menu.classList.remove('open')});
+$('bg').onclick=()=>menu.classList.toggle('open');
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));tx=null});
+const h=parseInt((location.hash.match(/s(\d+)/)||[])[1]);window.__go=go;go(h?h-1:0,true);
+}
+</script>
+</body>
+</html>
