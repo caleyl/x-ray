@@ -1,28 +1,20 @@
-import random
 from typing import Dict, List
 import simpy
-from config import HospitalCapacity, SERVICE_TIMES
+from config import HospitalCapacity
 from models import AITriageModel, Patient, UrgencyTier
 
 
 class BaseHospitalER:
     """Abstract base class managing shared SimPy resources and utilization logs."""
 
-    def __init__(self, capacity: HospitalCapacity, seed: int = 7):
+    def __init__(self, capacity: HospitalCapacity):
         self.env = simpy.Environment()
         self.capacity = capacity
-        self.rng = random.Random(seed)
-
-        # Track total busy minutes per staff/equipment pool
         self.busy_time: Dict[str, float] = {
-            "nurses": 0.0,
+            "triage_room": 0.0,
             "xray": 0.0,
             "doctors": 0.0,
         }
-
-    def _service_duration(self, step_name: str) -> float:
-        low, high = SERVICE_TIMES[step_name]
-        return self.rng.uniform(low, high)
 
     def patient_journey(self, patient: Patient):
         raise NotImplementedError("Subclasses must implement patient_journey.")
@@ -36,33 +28,31 @@ class BaseHospitalER:
 
     def run(self, patients: List[Patient]) -> float:
         self.env.process(self._spawn_arrivals(patients))
-        self.env.run()  # Runs until every arrived patient is treated
+        self.env.run()
         return self.env.now
 
 
 class ManualHospitalER(BaseHospitalER):
     """
     Baseline ER:
-    1. FIFO Triage Nurse (bottleneck during rush hour; urgency unknown beforehand)
-    2. Priority X-Ray Scan
-    3. Priority ER Doctor Consult
+    1. Single Triage Room (FIFO — bottleneck at rush hours)
+    2. Priority X-Ray (2 machines)
+    3. Priority ER Doctors (3 doctors)
     """
 
-    def __init__(self, capacity: HospitalCapacity, seed: int = 7):
-        super().__init__(capacity, seed)
-        self.nurses = simpy.Resource(self.env, capacity=capacity.triage_nurses)
+    def __init__(self, capacity: HospitalCapacity):
+        super().__init__(capacity)
+        self.triage_room = simpy.Resource(self.env, capacity=capacity.triage_rooms)
         self.xray = simpy.PriorityResource(self.env, capacity=capacity.xray_machines)
         self.doctors = simpy.PriorityResource(self.env, capacity=capacity.er_doctors)
 
     def patient_journey(self, patient: Patient):
-        # 1. Manual Triage (strictly FIFO because nobody has assessed the patient yet)
-        with self.nurses.request() as req:
+        # 1. Manual Triage Room (FIFO)
+        with self.triage_room.request() as req:
             yield req
             patient.triage_start = self.env.now
-            duration = self._service_duration("manual_triage")
-            yield self.env.timeout(duration)
-            self.busy_time["nurses"] += duration
-            # Nurse identifies true urgency after manual assessment
+            yield self.env.timeout(patient.manual_triage_duration)
+            self.busy_time["triage_room"] += patient.manual_triage_duration
             patient.assigned_tier = patient.true_tier
 
         priority = int(patient.assigned_tier)
@@ -71,17 +61,15 @@ class ManualHospitalER(BaseHospitalER):
         with self.xray.request(priority=priority) as req:
             yield req
             patient.xray_start = self.env.now
-            duration = self._service_duration("xray_scan")
-            yield self.env.timeout(duration)
-            self.busy_time["xray"] += duration
+            yield self.env.timeout(patient.xray_duration)
+            self.busy_time["xray"] += patient.xray_duration
 
         # 3. ER Doctor Consult
         with self.doctors.request(priority=priority) as req:
             yield req
             patient.doctor_start = self.env.now
-            duration = self._service_duration("doctor_consult")
-            yield self.env.timeout(duration)
-            self.busy_time["doctors"] += duration
+            yield self.env.timeout(patient.doctor_duration)
+            self.busy_time["doctors"] += patient.doctor_duration
 
         patient.discharge_time = self.env.now
 
@@ -89,45 +77,43 @@ class ManualHospitalER(BaseHospitalER):
 class AIHospitalER(BaseHospitalER):
     """
     AI-Assisted ER:
-    1. Immediate X-Ray + AI Model Inference (assigns priority tier in seconds)
-    2. Fast-track Priority Nurse Confirmation (slashing triage bottlenecks)
-    3. Priority ER Doctor Consult
+    1. Intake X-Ray + AI Classification
+    2. Red-Alert Bypass: AI-flagged Tier 1 patients skip Triage Room straight to Doctor;
+       Tier 2-4 patients go through Priority Triage Room confirmation.
+    3. Priority ER Doctors (3 doctors)
     """
 
-    def __init__(self, capacity: HospitalCapacity, seed: int = 7):
-        super().__init__(capacity, seed)
-        self.ai_model = AITriageModel(seed=seed + 100)
+    def __init__(self, capacity: HospitalCapacity, accuracy: float = 0.85, seed: int = 7):
+        super().__init__(capacity)
+        self.ai_model = AITriageModel(accuracy=accuracy, seed=seed)
         self.xray = simpy.Resource(self.env, capacity=capacity.xray_machines)
-        self.nurses = simpy.PriorityResource(self.env, capacity=capacity.triage_nurses)
+        self.triage_room = simpy.PriorityResource(self.env, capacity=capacity.triage_rooms)
         self.doctors = simpy.PriorityResource(self.env, capacity=capacity.er_doctors)
 
     def patient_journey(self, patient: Patient):
-        # 1. Immediate Intake X-Ray + AI Classification
+        # 1. Intake X-Ray + AI Classification
         with self.xray.request() as req:
             yield req
             patient.xray_start = self.env.now
-            scan_time = self._service_duration("xray_scan")
-            ai_time = self._service_duration("ai_inference")
-            yield self.env.timeout(scan_time + ai_time)
-            self.busy_time["xray"] += scan_time
+            yield self.env.timeout(patient.xray_duration)
+            self.busy_time["xray"] += patient.xray_duration
             patient.assigned_tier = self.ai_model.predict_tier(patient)
 
         priority = int(patient.assigned_tier)
 
-        # 2. Rapid Priority Nurse Verification
-        with self.nurses.request(priority=priority) as req:
-            yield req
-            patient.triage_start = self.env.now
-            duration = self._service_duration("ai_triage_check")
-            yield self.env.timeout(duration)
-            self.busy_time["nurses"] += duration
+        # 2. Red-Alert Bypass for AI-flagged Tier 1; Priority Triage Room for Tier 2-4
+        if patient.assigned_tier != UrgencyTier.LIFE_THREATENING:
+            with self.triage_room.request(priority=priority) as req:
+                yield req
+                patient.triage_start = self.env.now
+                yield self.env.timeout(patient.ai_triage_duration)
+                self.busy_time["triage_room"] += patient.ai_triage_duration
 
         # 3. Priority ER Doctor Consult
         with self.doctors.request(priority=priority) as req:
             yield req
             patient.doctor_start = self.env.now
-            duration = self._service_duration("doctor_consult")
-            yield self.env.timeout(duration)
-            self.busy_time["doctors"] += duration
+            yield self.env.timeout(patient.doctor_duration)
+            self.busy_time["doctors"] += patient.doctor_duration
 
         patient.discharge_time = self.env.now
