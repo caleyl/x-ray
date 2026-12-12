@@ -1,8 +1,7 @@
 from dataclasses import dataclass
 from enum import IntEnum
-import random
 from typing import Optional
-from config import AI_MODEL_CONFUSION_MATRIX, TIER_CONFIG
+from config import TIER_CONFIG
 
 
 class UrgencyTier(IntEnum):
@@ -18,9 +17,16 @@ class Patient:
     arrival_time: float
     true_tier: UrgencyTier
     max_safe_wait: float
-    assigned_tier: Optional[UrgencyTier] = None
 
-    # Timestamps recorded as the patient moves through hospital stations
+    # Pre-sampled durations & AI draws (Common Random Numbers across accuracy levels)
+    manual_triage_duration: float = 3.75
+    ai_triage_duration: float = 4.25
+    xray_duration: float = 3.9
+    doctor_duration: float = 14.5
+    ai_confidence_draw: float = 0.0
+    ai_wrong_tier: UrgencyTier = UrgencyTier.ROUTINE
+
+    assigned_tier: Optional[UrgencyTier] = None
     triage_start: Optional[float] = None
     xray_start: Optional[float] = None
     doctor_start: Optional[float] = None
@@ -44,19 +50,19 @@ class Patient:
 
     @property
     def suffered_critical_event(self) -> bool:
-        """True if the patient waited longer than their medical tolerance window."""
+        """True if the patient waited longer than their tier's safe window."""
         return self.wait_for_doctor > self.max_safe_wait
 
 
 class AITriageModel:
-    """Wraps your team's X-ray ML classifiers to predict urgency tiers."""
+    """Deterministic-threshold ML classifier parameterized by target accuracy."""
 
-    def __init__(self, seed: int = 99):
-        self.rng = random.Random(seed)
+    def __init__(self, accuracy: float, seed: int = 99):
+        if not 0.0 <= accuracy <= 1.0:
+            raise ValueError("Accuracy must be between 0.0 and 1.0")
+        self.accuracy = accuracy
 
     def predict_tier(self, patient: Patient) -> UrgencyTier:
-        distribution = AI_MODEL_CONFUSION_MATRIX[int(patient.true_tier)]
-        tiers = list(distribution.keys())
-        weights = list(distribution.values())
-        predicted = self.rng.choices(tiers, weights=weights, k=1)[0]
-        return UrgencyTier(predicted)
+        if patient.ai_confidence_draw < self.accuracy:
+            return patient.true_tier
+        return patient.ai_wrong_tier

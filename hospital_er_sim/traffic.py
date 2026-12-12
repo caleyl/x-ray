@@ -2,6 +2,7 @@ import random
 from typing import List
 from config import (
     HOURLY_ARRIVAL_RATES,
+    SERVICE_TIMES,
     SIMULATION_DURATION_MINS,
     TIER_CONFIG,
     TIER_PROBABILITIES,
@@ -10,7 +11,7 @@ from models import Patient, UrgencyTier
 
 
 class PatientGenerator:
-    """Creates a reproducible 24-hour arrival schedule with peak-hour surges."""
+    """Creates reproducible 24-hour arrival cohorts with pre-sampled service & AI draws."""
 
     def __init__(self, seed: int = 42):
         self.rng = random.Random(seed)
@@ -20,6 +21,10 @@ class PatientGenerator:
         weights = list(TIER_PROBABILITIES.values())
         chosen = self.rng.choices(tiers, weights=weights, k=1)[0]
         return UrgencyTier(chosen)
+
+    def _sample_duration(self, step_name: str) -> float:
+        low, high = SERVICE_TIMES[step_name]
+        return self.rng.uniform(low, high)
 
     def generate_day(self) -> List[Patient]:
         patients: List[Patient] = []
@@ -31,7 +36,6 @@ class PatientGenerator:
             hourly_rate = HOURLY_ARRIVAL_RATES[hour_of_day]
             rate_per_minute = hourly_rate / 60.0
 
-            # Exponential inter-arrival time (standard Poisson traffic model)
             inter_arrival = self.rng.expovariate(rate_per_minute)
             current_time += inter_arrival
 
@@ -40,8 +44,8 @@ class PatientGenerator:
 
             true_tier = self._sample_true_tier()
             base_tolerance = TIER_CONFIG[int(true_tier)][1]
-            # Add +/- 15% natural biological variation per patient
-            tolerance = base_tolerance * self.rng.uniform(0.85, 1.15)
+            tolerance = base_tolerance * self.rng.uniform(0.90, 1.10)
+            other_tiers = [t for t in UrgencyTier if t != true_tier]
 
             patients.append(
                 Patient(
@@ -49,6 +53,15 @@ class PatientGenerator:
                     arrival_time=current_time,
                     true_tier=true_tier,
                     max_safe_wait=tolerance,
+                    manual_triage_duration=self._sample_duration("manual_triage"),
+                    ai_triage_duration=self._sample_duration("ai_triage_check"),
+                    xray_duration=(
+                        self._sample_duration("xray_scan")
+                        + self._sample_duration("ai_inference")
+                    ),
+                    doctor_duration=self._sample_duration("doctor_consult"),
+                    ai_confidence_draw=self.rng.random(),
+                    ai_wrong_tier=self.rng.choice(other_tiers),
                 )
             )
             patient_id += 1
