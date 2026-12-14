@@ -17,17 +17,22 @@ class Patient:
     arrival_time: float
     true_tier: UrgencyTier
     max_safe_wait: float
+    is_clinically_obvious: bool = False
 
-    # Pre-sampled durations & AI draws (Common Random Numbers across accuracy levels)
-    manual_triage_duration: float = 3.75
-    ai_triage_duration: float = 4.25
-    xray_duration: float = 3.9
-    doctor_duration: float = 14.5
+    # Pre-sampled durations & diagnostic draws (Common Random Numbers)
+    intake_duration: float = 1.5
+    xray_duration: float = 2.0
+    manual_review_duration: float = 2.25
+    ai_inference_duration: float = 0.05
+    doctor_duration: float = 3.5
+
+    manual_confidence_draw: float = 0.0
+    manual_wrong_tier: UrgencyTier = UrgencyTier.ROUTINE
     ai_confidence_draw: float = 0.0
     ai_wrong_tier: UrgencyTier = UrgencyTier.ROUTINE
 
     assigned_tier: Optional[UrgencyTier] = None
-    triage_start: Optional[float] = None
+    intake_start: Optional[float] = None
     xray_start: Optional[float] = None
     doctor_start: Optional[float] = None
     discharge_time: Optional[float] = None
@@ -50,19 +55,20 @@ class Patient:
 
     @property
     def suffered_critical_event(self) -> bool:
-        """True if the patient waited longer than their tier's safe window."""
+        """True if door-to-doctor wait exceeded the tier's safe threshold."""
         return self.wait_for_doctor > self.max_safe_wait
 
 
-class AITriageModel:
-    """Deterministic-threshold ML classifier parameterized by target accuracy."""
+class TierClassifier:
+    """Assigns urgency tiers according to a target diagnostic accuracy."""
 
-    def __init__(self, accuracy: float, seed: int = 99):
+    def __init__(self, accuracy: float, use_ai_draws: bool = True):
         if not 0.0 <= accuracy <= 1.0:
             raise ValueError("Accuracy must be between 0.0 and 1.0")
         self.accuracy = accuracy
+        self.use_ai_draws = use_ai_draws
 
-    def predict_tier(self, patient: Patient) -> UrgencyTier:
-        if patient.ai_confidence_draw < self.accuracy:
-            return patient.true_tier
-        return patient.ai_wrong_tier
+    def classify(self, patient: Patient) -> UrgencyTier:
+        draw = patient.ai_confidence_draw if self.use_ai_draws else patient.manual_confidence_draw
+        wrong = patient.ai_wrong_tier if self.use_ai_draws else patient.manual_wrong_tier
+        return patient.true_tier if draw < self.accuracy else wrong

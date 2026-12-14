@@ -2,6 +2,7 @@ import random
 from typing import List
 from config import (
     HOURLY_ARRIVAL_RATES,
+    OBVIOUS_TIER1_CLINICAL_RATE,
     SERVICE_TIMES,
     SIMULATION_DURATION_MINS,
     TIER_CONFIG,
@@ -11,7 +12,7 @@ from models import Patient, UrgencyTier
 
 
 class PatientGenerator:
-    """Creates reproducible 24-hour arrival cohorts with pre-sampled service & AI draws."""
+    """Creates reproducible 24-hour arrival cohorts with pre-sampled service times."""
 
     def __init__(self, seed: int = 42):
         self.rng = random.Random(seed)
@@ -46,6 +47,10 @@ class PatientGenerator:
             base_tolerance = TIER_CONFIG[int(true_tier)][1]
             tolerance = base_tolerance * self.rng.uniform(0.90, 1.10)
             other_tiers = [t for t in UrgencyTier if t != true_tier]
+            is_obvious = (
+                true_tier == UrgencyTier.LIFE_THREATENING
+                and self.rng.random() < OBVIOUS_TIER1_CLINICAL_RATE
+            )
 
             patients.append(
                 Patient(
@@ -53,13 +58,14 @@ class PatientGenerator:
                     arrival_time=current_time,
                     true_tier=true_tier,
                     max_safe_wait=tolerance,
-                    manual_triage_duration=self._sample_duration("manual_triage"),
-                    ai_triage_duration=self._sample_duration("ai_triage_check"),
-                    xray_duration=(
-                        self._sample_duration("xray_scan")
-                        + self._sample_duration("ai_inference")
-                    ),
+                    is_clinically_obvious=is_obvious,
+                    intake_duration=self._sample_duration("nurse_intake"),
+                    xray_duration=self._sample_duration("xray_scan"),
+                    manual_review_duration=self._sample_duration("manual_tier_review"),
+                    ai_inference_duration=self._sample_duration("ai_tier_inference"),
                     doctor_duration=self._sample_duration("doctor_consult"),
+                    manual_confidence_draw=self.rng.random(),
+                    manual_wrong_tier=self.rng.choice(other_tiers),
                     ai_confidence_draw=self.rng.random(),
                     ai_wrong_tier=self.rng.choice(other_tiers),
                 )
