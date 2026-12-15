@@ -11,9 +11,9 @@ probabilities were wrong. The error was fixed on 15 December 2026 and everything
 
 | Item | Content |
 |---|---|
-| `outputs/nb2/` | Validation split, GPU run of 25 November 2026. |
-| `outputs/nb2_cpu/` | Validation split, CPU run of 25 November 2026. |
-| `outputs/nb2_test_split/` | Test split, CPU run of 26 November 2026. |
+| `outputs/nb2/` | Validation split, GPU run of 25 November 2026 (job 38065). |
+| `outputs/nb2_cpu/` | Validation split, CPU run (job 38067). |
+| `outputs/nb2_test_split/` | Test split, CPU run (job 38209). |
 | `outputs/*/architecture_check.csv`, `architecture_choice.json` | The old "ReLU or no ReLU" check. It did not test SiLU. |
 | `02_*.ipynb`, `02_*.md` | The executed notebooks and the document of that version. |
 
