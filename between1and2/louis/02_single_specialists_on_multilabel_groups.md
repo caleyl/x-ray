@@ -223,8 +223,8 @@ Strict mode on the test split:
 | Quads | 94.4% | 13.9% | 6.1% |
 | 5+ | 95.1% | 15.5% | 0.0% |
 
-1. In warning mode, the test rates differ from the validation rates by 0.9 point or less.
-2. In strict mode, the test rates differ from the validation rates by 1.6 points or less for Solo, Pairs, Trios and Quads, and by 3.0 points for 5+.
+1. In warning mode, the test warning rates differ from the validation warning rates by 0.9 point or less.
+2. In strict mode, the test warning rates differ from the validation warning rates by 1.6 points or less for Solo, Pairs, Trios and Quads, and by 3.0 points for 5+.
 3. Thus, the results do not come from the threshold tuning.
 4. In warning mode, all 143 combinations have a warning rate above their healthy-control alert rate. The median lift is 0.50.
 5. In strict mode, 136 of the 143 combinations are above their healthy-control alert rate. The 7 other combinations get no alert. They have 2 to 36 test images.
@@ -240,6 +240,7 @@ Notebook 3 (`03_hypothesis_tests.ipynb`) tests these results with statistical te
 * The warning thresholds give the best balanced accuracy for one specialist at a time. They are not calibrated for 18 specialists together. This causes the 74% alert rate on healthy images.
 * In strict mode, the system uses mostly 5 specialists: *Pleural Effusion*, *Lung Opacity*, *Edema*, *Cardiomegaly* and *Pneumothorax*. The other strict thresholds give few alerts.
 * The thresholds were tuned on the validation split. The test split gives the same rates (section 7.5). Thus, this effect is small.
+* The recalls of section 7.4 and Figure 4 use NIH and CheXpert images together. Recall is higher on CheXpert images, and group images come from CheXpert more often than solo images. Thus, these recalls make the increase in groups too large. Notebook 3 compares the recalls in each dataset.
 * The 5+ cardinality has 52 validation images and 61 test images. Use its results as an indication only.
 * The labels come from text analysis of radiology reports. Some labels are incorrect.
 

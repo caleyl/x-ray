@@ -1,6 +1,6 @@
 hypothesis,test,result
 H1 specialists score sick X-rays higher than healthy ones,"Mann-Whitney U, Holm",H0 rejected for 18/18 specialists; solo-vs-healthy AUC from 0.70 to 0.96
-H2 warning rate > false-alert rate on healthy X-rays,"Fisher exact per combination, Holm; Wilcoxon signed-rank",H0 rejected for 120/143 combinations; Wilcoxon p = 1.6e-25; median lift = 56 points
+H2 warning rate > false-alert rate on healthy X-rays,"Exact binomial test per combination, Holm; Wilcoxon signed-rank",H0 rejected for 119/143 combinations; Wilcoxon p = 1.6e-25; median lift = 50 points
 H3 warning rate depends on the number of illnesses,Chi-square of independence,"chi2 = 319, p = 9.3e-69, Cramer's V = 0.13"
 H3b full detection depends on the number of illnesses,Chi-square of independence,"chi2 = 60, p = 6.7e-13, Cramer's V = 0.06"
-H4 recall in groups differs from solo recall,"Fisher exact per illness, Holm","1 masked, 6 helped, 10 unchanged (of 17)"
+H4 recall in groups differs from solo recall,"Fisher exact per illness and dataset, Holm","1 masked, 8 helped, 16 unchanged (of 25 illness-dataset comparisons)"
