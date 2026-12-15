@@ -4,3 +4,9 @@
 *.pth
 *.h5
 .ipynb_checkpoints/
+
+# Large checkpoints, archives, and dataset CSVs
+*.pt
+*.zip
+*.csv
+xray_project.zip
