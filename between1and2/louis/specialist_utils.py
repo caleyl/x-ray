@@ -42,7 +42,7 @@ def cardinality_name(n: int) -> str:
 
 def load_master(docs_dir: Path) -> pd.DataFrame:
     cols = ["record_id", "source_dataset", "positive_labels", "label_count", "has_no_finding", "manual_split",
-            "original_index", "original_path", "age", "age_raw", "sex", "view_position"]
+            "original_index", "original_path", "age", "age_raw", "sex", "view_position", "is_frontal"]
     df = pd.read_csv(Path(docs_dir) / "merged_with_manual_split.csv", usecols=cols, low_memory=False)
     df["labels"] = df["positive_labels"].map(parse_labels)
     df["n_labels"] = df["labels"].map(len)
@@ -72,24 +72,28 @@ def age_stats(df: pd.DataFrame) -> tuple[float, float]:
     return float(a.mean()), float(a.std())
 
 
-# Age scaling used in training (confirmed by the model author): missing age -> 50, then (age - 50) / 20.
-# "zscore" and "div100" are kept only as alternatives for the architecture check.
-AGE_MODES = ("clinical",)
+# The 6 inputs are built exactly as in the training Dataset (ChestXrayBinaryDataset in carolina/SINGLE.ipynb):
+#   [age, sex (Male 1 / Female 0 / other 0.5), is CheXpert, is_frontal, view is AP, view is PA]
+# Training divides age by the max age of the specialist's own training set, so the divisor depends on the
+# specialist scope (max age of the train split: 95 for ALL and NIH, 90 for CheXpert). metadata_features
+# therefore returns age in years, and predict_batch divides it for each specialist.
+AGE_MAX_BY_SCOPE = {"ALL": 95.0, "NIH": 95.0, "CheXpert": 90.0}
+AGE_FILL = 57.0  # median age of the train split; the master table has no missing age, so it is never used here
+AGE_MODES = ("training",)
 
 
-def metadata_features(rows: pd.DataFrame, age_mean: float, age_std: float, age_mode: str = "clinical") -> np.ndarray:
-    if age_mode == "clinical":
-        age_scaled = (rows["age"].astype(float).fillna(50.0) - 50.0) / 20.0
-    else:
-        age = rows["age"].astype(float).fillna(age_mean)
-        age_scaled = (age - age_mean) / age_std if age_mode == "zscore" else age / 100.0
+def metadata_features(rows: pd.DataFrame, age_mean=None, age_std=None, age_mode: str = "training") -> np.ndarray:
+    # age_mean / age_std / age_mode are not used any more. TODO: remove them with the Notebook 2 clean-up.
+    n = len(rows)
+    # every row of the master table is frontal; fall back to 1 if an older eval_images.csv has no such column
+    frontal = rows["is_frontal"].fillna(0).astype(float).to_numpy() if "is_frontal" in rows else np.ones(n)
     return np.stack([
-        age_scaled.to_numpy(),
-        (rows["sex"] == "Male").astype(float).to_numpy(),
-        (rows["sex"] == "Female").astype(float).to_numpy(),
-        (rows["source_dataset"] == "NIH").astype(float).to_numpy(),
+        rows["age"].astype(float).fillna(AGE_FILL).to_numpy(),
+        rows["sex"].map({"Male": 1.0, "Female": 0.0}).fillna(0.5).to_numpy(),
         (rows["source_dataset"] == "CheXpert").astype(float).to_numpy(),
+        frontal,
         (rows["view_position"] == "AP").astype(float).to_numpy(),
+        (rows["view_position"] == "PA").astype(float).to_numpy(),
     ], axis=1).astype(np.float32)
 
 
@@ -104,29 +108,30 @@ def build_specialist_class():
     class SpecialistNet(nn.Module):
         """DenseNet-121 image branch (1024) + metadata MLP (32) -> fusion head -> 1 logit.
 
-        Layer indices match the saved state dicts:
-        meta_net = [Linear(6,32), BatchNorm1d, ReLU, Dropout, Linear(32,32)]
-        head     = [Linear(1056,256), BatchNorm1d, ReLU, Dropout, Linear(256,1)]
-        The checkpoints do not record whether a ReLU follows meta_net.4 (it has no weights), so the
-        forward pass returns both variants; Notebook 2 keeps the one that reproduces the saved val AUC.
+        Same layers as the training class (ChestXrayDenseNetMetadata in carolina/SINGLE.ipynb):
+        meta_net = [Linear(6,32), BatchNorm1d, SiLU, Dropout, Linear(32,32), SiLU]
+        head     = [Linear(1056,256), BatchNorm1d, SiLU, Dropout, Linear(256,1)]
+        The activations have no weights, so they are not in the checkpoints: they must be copied
+        from the training code. An earlier version of this class used ReLU by mistake.
         """
 
         def __init__(self):
             super().__init__()
             self.backbone = torchvision.models.densenet121(weights=None)
             self.backbone.classifier = nn.Identity()
-            self.meta_net = nn.Sequential(nn.Linear(6, 32), nn.BatchNorm1d(32), nn.ReLU(), nn.Dropout(0.2), nn.Linear(32, 32))
-            self.head = nn.Sequential(nn.Linear(1056, 256), nn.BatchNorm1d(256), nn.ReLU(), nn.Dropout(0.3), nn.Linear(256, 1))
+            self.meta_net = nn.Sequential(nn.Linear(6, 32), nn.BatchNorm1d(32), nn.SiLU(), nn.Dropout(0.2),
+                                          nn.Linear(32, 32), nn.SiLU())
+            self.head = nn.Sequential(nn.Linear(1056, 256), nn.BatchNorm1d(256), nn.SiLU(), nn.Dropout(0.3), nn.Linear(256, 1))
 
         def forward(self, x, meta, meta_final_relu: bool | None = False):
+            # meta_final_relu is ignored: training always ends meta_net with SiLU. The argument is
+            # kept only so Notebook 2 still runs; None returns the same logits twice.
+            # TODO: remove it together with the ReLU "architecture check" in Notebook 2.
             img = self.backbone(x)
-            m = self.meta_net(meta)
-            if meta_final_relu is None:  # return (no-ReLU, ReLU) logits
-                return (self.head(torch.cat([img, m], 1)).squeeze(1),
-                        self.head(torch.cat([img, torch.relu(m)], 1)).squeeze(1))
-            if meta_final_relu:
-                m = torch.relu(m)
-            return self.head(torch.cat([img, m], 1)).squeeze(1)
+            logits = self.head(torch.cat([img, self.meta_net(meta)], 1)).squeeze(1)
+            if meta_final_relu is None:
+                return logits, logits
+            return logits
 
     return SpecialistNet
 
@@ -142,6 +147,7 @@ def load_specialists(ckpt_dir: Path, spec: pd.DataFrame, device, labels=None) ->
         assert ck["label"] == r["label"], (ck["label"], r["label"])
         net = SpecialistNet()
         net.load_state_dict(ck["model_state"], strict=True)
+        net.age_max = AGE_MAX_BY_SCOPE[r["source_scope"]]  # age divisor of this specialist (see metadata_features)
         models[r["label"]] = net.to(device).eval()
     return models
 
@@ -165,13 +171,15 @@ def pick_device():
 
 
 def predict_batch(models: dict, x, meta, meta_final_relu) -> dict:
-    """Run every specialist on one batch. Returns {label: probs} (or {label: (p_norelu, p_relu)})."""
+    """Run every specialist on one batch. `meta` holds age in years; each specialist scales it itself."""
     import torch
     out = {}
     use_amp = x.device.type == "cuda"
     with torch.no_grad(), torch.autocast("cuda", dtype=torch.float16, enabled=use_amp):
         for label, net in models.items():
-            logits = net(x, meta, meta_final_relu)
+            m = meta.clone()
+            m[:, 0] = m[:, 0] / net.age_max
+            logits = net(x, m, meta_final_relu)
             if isinstance(logits, tuple):
                 out[label] = tuple(torch.sigmoid(l.float()).cpu().numpy() for l in logits)
             else:
@@ -300,7 +308,7 @@ class ParquetImageSource:
 
 def run_inference(rows: pd.DataFrame, models: dict, spec: pd.DataFrame, sources: dict, age_mean: float, age_std: float,
                   chunk_dir: Path, meta_final_relu, batch_size: int = 64, threads: int = 8, log=print,
-                  age_mode: str = "clinical") -> pd.DataFrame:
+                  age_mode: str = "training") -> pd.DataFrame:
     """Run every in-scope specialist on every image of `rows`, one parquet shard at a time.
 
     One CSV per shard is written to `chunk_dir`; shards already on disk are skipped (resume after a disconnect).
