@@ -66,12 +66,6 @@ def load_specialist_table(docs_dir: Path, ckpt_dir: Path | None = None, verbose:
 # ----------------------------------------------------------------------------------------------
 # Metadata features (6 inputs of the metadata branch)
 # ----------------------------------------------------------------------------------------------
-def age_stats(df: pd.DataFrame) -> tuple[float, float]:
-    """Mean / std of age on the train split (used to standardise age)."""
-    a = df.loc[df["manual_split"] == "train", "age"].astype(float)
-    return float(a.mean()), float(a.std())
-
-
 # The 6 inputs are built exactly as in the training Dataset (ChestXrayBinaryDataset in carolina/SINGLE.ipynb):
 #   [age, sex (Male 1 / Female 0 / other 0.5), is CheXpert, is_frontal, view is AP, view is PA]
 # Training divides age by the max age of the specialist's own training set, so the divisor depends on the
@@ -79,19 +73,14 @@ def age_stats(df: pd.DataFrame) -> tuple[float, float]:
 # therefore returns age in years, and predict_batch divides it for each specialist.
 AGE_MAX_BY_SCOPE = {"ALL": 95.0, "NIH": 95.0, "CheXpert": 90.0}
 AGE_FILL = 57.0  # median age of the train split; the master table has no missing age, so it is never used here
-AGE_MODES = ("training",)
 
 
-def metadata_features(rows: pd.DataFrame, age_mean=None, age_std=None, age_mode: str = "training") -> np.ndarray:
-    # age_mean / age_std / age_mode are not used any more. TODO: remove them with the Notebook 2 clean-up.
-    n = len(rows)
-    # every row of the master table is frontal; fall back to 1 if an older eval_images.csv has no such column
-    frontal = rows["is_frontal"].fillna(0).astype(float).to_numpy() if "is_frontal" in rows else np.ones(n)
+def metadata_features(rows: pd.DataFrame) -> np.ndarray:
     return np.stack([
         rows["age"].astype(float).fillna(AGE_FILL).to_numpy(),
         rows["sex"].map({"Male": 1.0, "Female": 0.0}).fillna(0.5).to_numpy(),
         (rows["source_dataset"] == "CheXpert").astype(float).to_numpy(),
-        frontal,
+        rows["is_frontal"].fillna(0).astype(float).to_numpy(),
         (rows["view_position"] == "AP").astype(float).to_numpy(),
         (rows["view_position"] == "PA").astype(float).to_numpy(),
     ], axis=1).astype(np.float32)
@@ -112,7 +101,7 @@ def build_specialist_class():
         meta_net = [Linear(6,32), BatchNorm1d, SiLU, Dropout, Linear(32,32), SiLU]
         head     = [Linear(1056,256), BatchNorm1d, SiLU, Dropout, Linear(256,1)]
         The activations have no weights, so they are not in the checkpoints: they must be copied
-        from the training code. An earlier version of this class used ReLU by mistake.
+        from the training code.
         """
 
         def __init__(self):
@@ -123,15 +112,9 @@ def build_specialist_class():
                                           nn.Linear(32, 32), nn.SiLU())
             self.head = nn.Sequential(nn.Linear(1056, 256), nn.BatchNorm1d(256), nn.SiLU(), nn.Dropout(0.3), nn.Linear(256, 1))
 
-        def forward(self, x, meta, meta_final_relu: bool | None = False):
-            # meta_final_relu is ignored: training always ends meta_net with SiLU. The argument is
-            # kept only so Notebook 2 still runs; None returns the same logits twice.
-            # TODO: remove it together with the ReLU "architecture check" in Notebook 2.
+        def forward(self, x, meta):
             img = self.backbone(x)
-            logits = self.head(torch.cat([img, self.meta_net(meta)], 1)).squeeze(1)
-            if meta_final_relu is None:
-                return logits, logits
-            return logits
+            return self.head(torch.cat([img, self.meta_net(meta)], 1)).squeeze(1)
 
     return SpecialistNet
 
@@ -170,7 +153,7 @@ def pick_device():
     return torch.device("cpu")
 
 
-def predict_batch(models: dict, x, meta, meta_final_relu) -> dict:
+def predict_batch(models: dict, x, meta) -> dict:
     """Run every specialist on one batch. `meta` holds age in years; each specialist scales it itself."""
     import torch
     out = {}
@@ -179,11 +162,7 @@ def predict_batch(models: dict, x, meta, meta_final_relu) -> dict:
         for label, net in models.items():
             m = meta.clone()
             m[:, 0] = m[:, 0] / net.age_max
-            logits = net(x, m, meta_final_relu)
-            if isinstance(logits, tuple):
-                out[label] = tuple(torch.sigmoid(l.float()).cpu().numpy() for l in logits)
-            else:
-                out[label] = torch.sigmoid(logits.float()).cpu().numpy()
+            out[label] = torch.sigmoid(net(x, m).float()).cpu().numpy()
     return out
 
 
@@ -306,14 +285,12 @@ class ParquetImageSource:
         return pd.DataFrame(res)
 
 
-def run_inference(rows: pd.DataFrame, models: dict, spec: pd.DataFrame, sources: dict, age_mean: float, age_std: float,
-                  chunk_dir: Path, meta_final_relu, batch_size: int = 64, threads: int = 8, log=print,
-                  age_mode: str = "training") -> pd.DataFrame:
+def run_inference(rows: pd.DataFrame, models: dict, spec: pd.DataFrame, sources: dict, chunk_dir: Path,
+                  batch_size: int = 64, threads: int = 8, log=print) -> pd.DataFrame:
     """Run every in-scope specialist on every image of `rows`, one parquet shard at a time.
 
     One CSV per shard is written to `chunk_dir`; shards already on disk are skipped (resume after a disconnect).
     Out-of-scope specialists (e.g. an NIH-only model on a CheXpert image) give NaN.
-    meta_final_relu=None writes two columns per specialist: p_<label> (no ReLU) and p_<label>__relu.
     """
     import time
     import torch
@@ -325,7 +302,7 @@ def run_inference(rows: pd.DataFrame, models: dict, spec: pd.DataFrame, sources:
     t0, done_imgs = time.time(), 0
     for src, g in rows.groupby("source_dataset"):
         g = g.drop_duplicates("original_index").set_index("original_index")
-        meta_all = pd.DataFrame(metadata_features(g, age_mean, age_std, age_mode), index=g.index)
+        meta_all = pd.DataFrame(metadata_features(g), index=g.index)
         in_scope = {l: m for l, m in models.items() if src in SCOPE_SOURCES[scope[l]]}
         loc = sources[src].locate(g.index.to_numpy())
         files = loc["file"].unique().tolist()
@@ -341,18 +318,11 @@ def run_inference(rows: pd.DataFrame, models: dict, spec: pd.DataFrame, sources:
                     oi = [o for o, _ in chunk]
                     x = torch.stack([tf(im) for _, im in chunk]).to(device)
                     m = torch.tensor(meta_all.loc[oi].to_numpy(), dtype=torch.float32, device=device)
-                    probs = predict_batch(in_scope, x, m, meta_final_relu)
+                    probs = predict_batch(in_scope, x, m)
                     for j, o in enumerate(oi):
                         r = {"record_id": g.at[o, "record_id"]}
                         for l in models:
-                            if l not in probs:
-                                r[f"p_{l}"] = np.nan
-                                if meta_final_relu is None:
-                                    r[f"p_{l}__relu"] = np.nan
-                            elif meta_final_relu is None:
-                                r[f"p_{l}"], r[f"p_{l}__relu"] = float(probs[l][0][j]), float(probs[l][1][j])
-                            else:
-                                r[f"p_{l}"] = float(probs[l][j])
+                            r[f"p_{l}"] = float(probs[l][j]) if l in probs else np.nan
                         recs.append(r)
             pd.DataFrame(recs).to_csv(out, index=False)
             done_imgs += len(recs)
