@@ -3,7 +3,7 @@
 #SBATCH --job-name=xray-nb2
 #SBATCH --output=logs/%x-%j.out
 #SBATCH --time=03:00:00
-#SBATCH --gres=gpu:1
+#SBATCH --gres=gpu:rtx6000ada:1   # the Ada GPUs (node haskell): PyTorch in our environment finds no driver on the Blackwell nodes
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=32G
 #SBATCH --partition=gpu
@@ -30,6 +30,13 @@ done
 [ -n "$CHOSEN" ] || { echo "ERROR: no environment can use the GPU"; exit 1; }
 echo "== Using $CHOSEN"
 source "$CHOSEN/bin/activate"
-jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 \
-    02_single_specialists_on_multilabel_groups.ipynb
-echo "Finished. Results are in outputs/nb2/"
+# NB_OUT=<file>.ipynb writes the executed notebook to a separate copy (used for the test-split run);
+# without it the notebook is executed in place. NB2_OUT_DIR / NB2_CONFIG select the output folder and config file.
+if [ -n "${NB_OUT:-}" ]; then
+    jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 --output "$NB_OUT" \
+        02_single_specialists_on_multilabel_groups.ipynb
+else
+    jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 \
+        02_single_specialists_on_multilabel_groups.ipynb
+fi
+echo "Finished. Results are in ${NB2_OUT_DIR:-outputs/nb2}/"

@@ -1,0 +1,39 @@
+mode,specialist,n_healthy,false_alert_rate
+warning,Emphysema,3701,0.017292623615239124
+warning,Pleural Effusion,5000,0.0468
+warning,Cardiomegaly,5000,0.0368
+warning,Edema,5000,0.0096
+warning,Pneumothorax,5000,0.0922
+warning,Hernia,3701,0.0262091326668468
+warning,Mass,3701,0.04566333423399081
+warning,Pleural Other,1299,0.03156274056966898
+warning,Fibrosis,3701,0.03782761415833558
+warning,Pleural Thickening,3701,0.05944339367738449
+warning,Lung Opacity,5000,0.0554
+warning,Nodule,3701,0.03863820589029992
+warning,Fracture,1299,0.07082371054657428
+warning,Lung Lesion,1299,0.014626635873749037
+warning,Consolidation,5000,0.0326
+warning,Atelectasis,5000,0.0776
+warning,Pneumonia,5000,0.0502
+warning,Enlarged Cardiomediastinum,1299,0.056197074672825253
+warning,ANY specialist,5000,0.3618
+strict,Emphysema,3701,0.0
+strict,Pleural Effusion,5000,0.0122
+strict,Cardiomegaly,5000,0.0
+strict,Edema,5000,0.0002
+strict,Pneumothorax,5000,0.0004
+strict,Hernia,3701,0.0
+strict,Mass,3701,0.0
+strict,Pleural Other,1299,0.0
+strict,Fibrosis,3701,0.0
+strict,Pleural Thickening,3701,0.0
+strict,Lung Opacity,5000,0.009
+strict,Nodule,3701,0.0
+strict,Fracture,1299,0.0
+strict,Lung Lesion,1299,0.0
+strict,Consolidation,5000,0.0
+strict,Atelectasis,5000,0.0
+strict,Pneumonia,5000,0.0
+strict,Enlarged Cardiomediastinum,1299,0.0
+strict,ANY specialist,5000,0.0204

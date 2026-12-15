@@ -41,7 +41,7 @@ The terms of Notebook 1 also apply (image, illness, specialist, solo image, comb
 | `docs/SINGLE ON SINGLE.csv` | Saved ROC-AUC and thresholds of the 18 specialists. |
 | `docs/all_xray_checkpoints/*.pt` | The 18 saved specialists. |
 | `outputs/selected_groups_for_eval.csv` | The 143 combinations from Notebook 1. |
-| Parquet shards (cluster folder `~/xray_data`) | The images from Hugging Face: NIH (42 GB) and CheXpert (11 GB). |
+| Parquet shards (cluster folder `xray_data`) | The images from Hugging Face: NIH (42 GB) and CheXpert (11 GB). |
 
 ## 4. Output files
 
@@ -51,7 +51,7 @@ The notebook writes all output files to `outputs/nb2/`.
 |---|---|
 | `eval_images.csv` | The 35,443 images of the run, with their role. |
 | `alignment_check.csv` | Comparison of 100 Hugging Face rows with the master table. |
-| `architecture_check.csv`, `architecture_choice.json` | Reproduced ROC-AUC and the selected model variant. |
+| `reload_auc_check.csv`, `reload_auc_check.json` | ROC-AUC of each reloaded specialist, compared with its saved ROC-AUC. |
 | `predictions.csv` | The probability of each specialist for each image. |
 | `group_level_specialist_eval.csv` | One row for each combination and each mode. |
 | `per_illness_in_groups_breakdown.csv` | Recall of each illness alone and in each cardinality. |
@@ -71,17 +71,21 @@ Do the steps in `CLUSTER_RUN.md`. Do not run this notebook on your computer or o
 4. Send the job `cluster/run_nb2.slurm` to Slurm.
 5. When the job ends, copy `outputs/nb2/` and the notebook back to your computer.
 
+The job script asks for an RTX 6000 Ada GPU. PyTorch in our environment finds no driver on the other GPU type of the cluster (RTX PRO 6000 Blackwell).
 The job script tests each Python environment on the GPU. It uses the first environment that operates correctly. If no environment operates, the job stops immediately.
 
-If the GPU queue is too long, send `cluster/run_nb2_cpu.slurm` (CPU only). This backup job writes to `outputs/nb2_cpu/`. It can run at the same time as the GPU job.
+If the GPU queue is too long, `cluster/run_nb2_cpu.slurm` runs the notebook on CPU only. It is much slower (hours, not minutes).
 
 If a job stops before the end, send it again. The notebook saves one file for each parquet shard and does not process that shard again.
+If you change the model code, delete the folders `chunks_sanity/` and `chunks_main/` of the output folder first. If you do not, the notebook uses the old probabilities again.
 
 To run the notebook on the test split, send this command from the project folder on the cluster:
 
 ```bash
-sbatch --time=04:00:00 --export=ALL,NB2_EVAL_SPLIT=test,NB2_OUT_DIR=outputs/nb2_test_split,NB2_CONFIG=outputs/nb2_test_split_config.json,NB_OUT=02_single_specialists_on_multilabel_groups_TEST_SPLIT.ipynb cluster/run_nb2_cpu.slurm
+sbatch --export=ALL,NB2_EVAL_SPLIT=test,NB2_OUT_DIR=outputs/nb2_test_split,NB2_CONFIG=outputs/nb2_test_split_config.json,NB_OUT=02_single_specialists_on_multilabel_groups_TEST_SPLIT.ipynb cluster/run_nb2.slurm
 ```
+
+The last runs (15 December 2026) took 12 minutes for the validation split and 9 minutes for the test split.
 
 ## 6. Description of the steps
 
@@ -118,15 +122,18 @@ The saved files contain the model weights only. The notebook builds the model ag
 * Metadata branch: 6 features, then 32 features.
 * Head: 1,056 features, then 256, then 1 probability.
 
-The model author confirmed the preprocessing:
+The model class and the preprocessing are a copy of the training notebook (`carolina/SINGLE.ipynb`):
 
 * Image: grey to RGB, resize to 224 × 224 pixels, ImageNet normalization.
-* Age: missing age = 50, then (age − 50) ÷ 20.
-* Metadata order: age, male, female, NIH, CheXpert, AP view.
+* Activations: SiLU. An activation has no weights. Thus, it is not in the saved files.
+* Metadata order: age, sex (male = 1, female = 0), CheXpert (1 or 0), frontal view, AP view, PA view.
+* Age: age ÷ maximum age of the training set of the specialist. The maximum age is 95 for the ALL and NIH specialists and 90 for the CheXpert specialists.
 
-One detail is not in the saved files: a ReLU after the metadata branch, or no ReLU. The cell tests the two variants on the 3,000 sanity images. It keeps the variant with the smaller difference from the saved ROC-AUC.
+The cell runs all specialists on the 3,000 sanity images. It compares each ROC-AUC with the ROC-AUC saved during training.
 
-Result: the variant with ReLU. Mean difference: 0.034. For the 7 illnesses with 100 or more positive images in the sample, the mean difference is −0.005. Larger differences occur for rare illnesses with 16 to 69 positive images. These differences come from the small sample. *Hernia* has no positive image in the sample.
+Result: mean absolute difference 0.025. For the 7 illnesses with 100 or more positive images in the sample, the mean absolute difference is 0.007. Larger differences occur for rare illnesses with 16 to 82 positive images. These differences come from the small sample. *Hernia* has no positive image in the sample.
+
+Correction: the first version of this notebook used ReLU activations and other metadata (from a hand-off note). Its mean difference was 0.034. All results of that version are replaced in this document. The old result files are kept in `outdated_relu_version/` for the record. Do not use them.
 
 ### Step 4: Run the specialists
 
@@ -137,7 +144,7 @@ Result: the variant with ReLU. Mean difference: 0.034. For the 7 illnesses with 
 
 A specialist is out of scope when its illness does not exist in the dataset of the image. Example: the *Fibrosis* specialist (NIH only) on a CheXpert image. The result is empty for these pairs.
 
-Result: 35,443 images. A CPU run gave the same probabilities (largest difference: 0.005).
+Result: 35,443 images in 6 minutes on one GPU.
 
 ### Step 5: Calculate the metrics
 
@@ -155,70 +162,88 @@ For each mode, the cell calculates these values:
 
 ## 7. Results
 
-### 7.1 Results for each cardinality (warning mode)
+### 7.1 Results for each cardinality (validation split, warning mode)
 
 | Cardinality | Images | Warning rate | Healthy-control alert rate | Group label recall | Full detection rate |
 |---|---|---|---|---|---|
-| Solo (reference) | 12,234 | 45.5% | — | 45.5% | 45.5% |
-| Pairs | 11,010 | 77.1% | 11.2% | 53.9% | 30.7% |
-| Trios | 5,223 | 91.5% | 15.2% | 57.9% | 19.7% |
-| Quads | 1,278 | 96.2% | 18.2% | 57.7% | 11.5% |
-| 5+ | 52 | 96.2% | 22.1% | 52.3% | 3.8% |
+| Solo (reference) | 12,234 | 69.2% | — | 69.2% | 69.2% |
+| Pairs | 11,010 | 93.3% | 26.6% | 80.4% | 67.5% |
+| Trios | 5,223 | 98.9% | 35.1% | 86.3% | 66.6% |
+| Quads | 1,278 | 99.6% | 43.4% | 86.2% | 57.0% |
+| 5+ | 52 | 100% | 48.8% | 85.8% | 44.2% |
 
-### 7.2 Results for each cardinality (strict mode)
+### 7.2 Results for each cardinality (validation split, strict mode)
 
-| Cardinality | Warning rate | Healthy-control alert rate |
-|---|---|---|
-| Pairs | 30.6% | 2.1% |
-| Trios | 46.1% | 3.1% |
-| Quads | 54.6% | 3.6% |
-| 5+ | 51.9% | 4.0% |
+| Cardinality | Warning rate | Healthy-control alert rate | Full detection rate |
+|---|---|---|---|
+| Solo (reference) | 31.5% | — | 31.5% |
+| Pairs | 66.7% | 7.1% | 24.7% |
+| Trios | 87.8% | 10.1% | 13.4% |
+| Quads | 93.8% | 11.7% | 5.6% |
+| 5+ | 98.1% | 13.1% | 0.0% |
 
 ### 7.3 Main observations
 
-1. The warning rate increases with the number of illnesses: 77% for Pairs, 92% for Trios, 96% for Quads.
-2. All 143 combinations have a warning rate above their healthy-control alert rate. The median lift is 0.67.
-3. The full detection rate decreases with the number of illnesses: from 31% for Pairs to 4% for 5+.
-4. Thus, the specialists find that an image is abnormal. They do not find the full list of illnesses.
+1. In warning mode, the specialists give an alert on 93% to 100% of multi-illness images.
+2. All 143 combinations have a warning rate above their healthy-control alert rate. The median lift is 0.48.
+3. Warning mode also gives many false alerts. The same specialists give an alert on 27% to 49% of healthy controls.
+4. With all 18 specialists together, warning mode gives an alert on 73.6% of healthy controls. Strict mode gives an alert on 9.2%.
+5. Thus, strict mode is the usable setting for triage. It gives an alert on 67% of Pairs, 88% of Trios and 94% of Quads.
+6. In warning mode, the specialists find all illnesses of the image on 67% of Pairs and Trios and on 57% of Quads.
+7. In strict mode, the full detection rate is low: 25% for Pairs and 0% for 5+.
 
-### 7.4 Results for each illness (warning mode)
+### 7.4 Results for each illness (validation split, warning mode)
 
-* Stable illnesses: *Pneumothorax*, *Cardiomegaly* and *Pleural Effusion* have the same recall alone and in groups (0.58 to 0.77).
-* Illnesses with a higher recall in groups: *Lung Opacity* (0.41 alone, 0.71 in Quads) and *Edema* (0.41 alone, 0.62 in 5+).
-* Masked illnesses: *Atelectasis* (0.44 alone, 0.24 in Quads, 0.20 in 5+) and *Enlarged Cardiomediastinum* (0.24 alone, 0.06 in 5+).
-* Weak combinations contain only rare or subtle illnesses. Examples: *Lung Lesion | Pleural Other* (8%), *Atelectasis | Fibrosis* (21%).
+* Illnesses with a higher recall in groups: *Lung Opacity* (0.57 alone, 0.92 in Quads), *Consolidation* (0.67 alone, 0.88 in Quads), *Edema* (0.82 alone, 0.91 in Quads) and *Pleural Effusion* (0.79 alone, 0.90 in Quads).
+* Stable illnesses: *Cardiomegaly* (0.83 to 0.89), *Pneumothorax* (0.80 to 0.85) and *Atelectasis* (0.68 to 0.74).
+* Illnesses with a lower recall in groups: *Enlarged Cardiomediastinum* (0.62 alone, 0.50 in Quads, 0.35 in 5+) and *Fracture* (0.77 alone, 0.62 in Quads).
+* Weak combinations: *Atelectasis | Pleural Thickening* (65%), *Atelectasis | Pneumonia* (65%) and *Lung Lesion | Pleural Other* (67%).
+* In strict mode, 8 specialists give almost no alert on solo images (recall 0.05 or less): *Consolidation*, *Enlarged Cardiomediastinum*, *Fibrosis*, *Fracture*, *Hernia*, *Pleural Other*, *Pleural Thickening* and *Pneumonia*.
 
 ### 7.5 Confirmation on the test split
 
 The test split contains patients that the specialists did not use for training or for threshold tuning.
-The notebook ran again on 36,257 test images with the same settings.
+The notebook ran again on 36,257 test images with the same settings. Use these numbers in the report.
 
-| Cardinality | Test images | Warning rate, test | Warning rate, validation | Healthy-control alert rate, test |
-|---|---|---|---|---|
-| Solo (reference) | 12,694 | 46.6% | 45.5% | — |
-| Pairs | 11,194 | 75.8% | 77.1% | 12.9% |
-| Trios | 5,288 | 91.6% | 91.5% | 17.8% |
-| Quads | 1,288 | 97.3% | 96.2% | 20.9% |
-| 5+ | 61 | 95.1% | 96.2% | 24.9% |
+| Cardinality | Test images | Warning rate, test | Warning rate, validation | Healthy-control alert rate, test | Full detection rate, test |
+|---|---|---|---|---|---|
+| Solo (reference) | 12,694 | 70.1% | 69.2% | — | 70.1% |
+| Pairs | 11,194 | 93.4% | 93.3% | 29.0% | 67.3% |
+| Trios | 5,288 | 98.9% | 98.9% | 38.5% | 67.0% |
+| Quads | 1,288 | 99.8% | 99.6% | 46.6% | 58.2% |
+| 5+ | 61 | 100% | 100% | 52.1% | 42.6% |
 
-1. In warning mode, the test rates differ from the validation rates by 1.3 points or less.
-2. In strict mode, the test rates differ from the validation rates by 2.7 points or less.
+Strict mode on the test split:
+
+| Cardinality | Warning rate | Healthy-control alert rate | Full detection rate |
+|---|---|---|---|
+| Solo (reference) | 32.0% | — | 32.0% |
+| Pairs | 65.1% | 8.4% | 24.0% |
+| Trios | 87.9% | 12.1% | 14.2% |
+| Quads | 94.4% | 13.9% | 6.1% |
+| 5+ | 95.1% | 15.5% | 0.0% |
+
+1. In warning mode, the test warning rates differ from the validation warning rates by 0.9 point or less.
+2. In strict mode, the test warning rates differ from the validation warning rates by 1.6 points or less for Solo, Pairs, Trios and Quads, and by 3.0 points for 5+.
 3. Thus, the results do not come from the threshold tuning.
-4. 142 of the 143 combinations have a warning rate above their healthy-control alert rate.
-5. The exception is *Lung Lesion | Pleural Other*. It has only 2 test images.
-6. All 133 combinations with 10 or more test images have a warning rate above their healthy-control alert rate.
-7. Step 3 on the test split: mean ROC-AUC difference 0.031. For the 8 illnesses with 100 or more positive images, the mean difference is +0.003.
+4. In warning mode, all 143 combinations have a warning rate above their healthy-control alert rate. The median lift is 0.50.
+5. In strict mode, 136 of the 143 combinations are above their healthy-control alert rate. The 7 other combinations get no alert. They have 2 to 36 test images.
+6. With all 18 specialists together, warning mode gives an alert on 73.7% of healthy test images. Strict mode gives an alert on 9.9%.
+7. Step 3 on the test split: mean absolute ROC-AUC difference 0.032. For the 8 illnesses with 100 or more positive images, the mean absolute difference is 0.010. This comparison uses test images and a ROC-AUC saved on validation images. Thus, the notebook prints its Step 3 warning on this split.
+
+Notebook 3 (`03_hypothesis_tests.ipynb`) tests these results with statistical tests.
 
 ## 8. Limitations
 
 * The specialists trained on all images of their dataset scope, multi-illness images included. They are not solo-only models.
 * Part of the increase in groups can come from correlated findings. Example: the *Lung Opacity* specialist also gives alerts for effusion.
-* The solo recall (45.5%) is low because the thresholds were tuned on all positive images. Multi-illness images are easier to detect.
-* With all 18 specialists together, warning mode gives an alert on 35% of healthy images. Strict mode gives an alert on 1.9%.
+* The warning thresholds give the best balanced accuracy for one specialist at a time. They are not calibrated for 18 specialists together. This causes the 74% alert rate on healthy images.
+* In strict mode, the system uses mostly 5 specialists: *Pleural Effusion*, *Lung Opacity*, *Edema*, *Cardiomegaly* and *Pneumothorax*. The other strict thresholds give few alerts.
 * The thresholds were tuned on the validation split. The test split gives the same rates (section 7.5). Thus, this effect is small.
+* The recalls of section 7.4 and Figure 4 use NIH and CheXpert images together. Recall is higher on CheXpert images, and group images come from CheXpert more often than solo images. Thus, these recalls make the increase in groups too large. Notebook 3 compares the recalls in each dataset.
 * The 5+ cardinality has 52 validation images and 61 test images. Use its results as an indication only.
 * The labels come from text analysis of radiology reports. Some labels are incorrect.
 
 ## 9. Conclusion
 
-The 18 specialists give an alert on 76% to 97% of multi-illness images on the test split. This rate is much higher than their false-alert rate on healthy images. The specialists cannot give the full list of illnesses. This limit comes from the small number of multi-illness examples. Larger and balanced multi-illness datasets are necessary for a full diagnosis.
+The 18 specialists contain real information about multi-illness images. On the test split, warning mode gives an alert on 93% to 100% of multi-illness images, but also on 74% of healthy images when all specialists run together. Strict mode gives an alert on 65% to 95% of multi-illness images and on 10% of healthy images. Thus, strict mode is the setting for triage. The specialists find the full list of illnesses on two thirds of Pairs at best. A full diagnosis needs larger and balanced multi-illness datasets, or thresholds calibrated for the specialists together.

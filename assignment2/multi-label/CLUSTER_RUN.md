@@ -7,7 +7,7 @@ The cluster uses Slurm, a job scheduler. You send a job script to Slurm, and Slu
 
 ## 2. What you need
 
-* An account on the IE cluster with SSH access.
+* Your own account on the IE cluster with SSH access. Cluster accounts are personal: do not share a login.
 * About 60 GB of free disk space for the images.
 * This project folder, with these items:
   * `docs/` with the three CSV files and `all_xray_checkpoints/` (18 specialist files).
@@ -26,7 +26,7 @@ The cluster login node `rust` is behind the gateway `ssh.iesci.tech`. The shortc
 2. Add the shortcut to `~/.ssh/config`:
 
 ```bash
-printf '\nHost rust\n    HostName 10.205.20.10\n    User carlapalmes\n    ProxyJump carlapalmes@ssh.iesci.tech\n' >> ~/.ssh/config
+printf '\nHost rust\n    HostName 10.205.20.10\n    User <user>\n    ProxyJump <user>@ssh.iesci.tech\n' >> ~/.ssh/config
 ```
 
 3. Connect once to test the shortcut. Type the password two times (gateway, then `rust`):
@@ -74,6 +74,8 @@ pip install -r ~/xray_project/requirements.txt
 ```
 
 ### 3.3 Download the images (one time only)
+
+If a team member already has the images and the environment in a readable folder, skip steps 3.2 and 3.3. Add `VENV=<environment folder>,DATA_DIR=<image folder>` to the `--export=ALL` list of each `sbatch` command below.
 
 The download is approximately 56 GB. It takes 30 minutes to 2 hours. It does not use a GPU.
 
@@ -124,7 +126,9 @@ tail -30 logs/xray-nb2-*.out
 
 ### 3.5 Run the full job
 
-The full job processes approximately 37,000 images. Expected time: 30 to 90 minutes.
+The full job processes approximately 35,000 images. It takes approximately 12 minutes on one GPU.
+The job asks for an RTX 6000 Ada GPU, because PyTorch in our environment finds no driver on the Blackwell GPUs.
+If you changed the model code after an earlier run, delete `outputs/nb2/chunks_sanity/` and `outputs/nb2/chunks_main/` first.
 
 1. Send the full job:
 
@@ -140,9 +144,9 @@ tail -f logs/xray-nb2-<job-id>.out
 
 3. If the job stops before the end, send the same command again. The job skips the shards that are complete.
 
-### 3.6 Check the result of Step 3 (architecture check)
+### 3.6 Check the result of Step 3 (reload check)
 
-1. Open `outputs/nb2/architecture_choice.json`.
+1. Open `outputs/nb2/reload_auc_check.json`.
 2. Read the value `mean_abs_auc_gap`.
 3. If the value is 0.03 or less, the reloaded specialists agree with their saved ROC-AUC.
 4. If the value is more than 0.03, tell the team. Report it as a limitation in the report.

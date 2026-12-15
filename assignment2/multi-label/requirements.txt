@@ -9,3 +9,5 @@ matplotlib
 nbformat
 nbconvert
 ipykernel
+scipy          # Notebook 3 (hypothesis tests)
+statsmodels    # Notebook 3 (hypothesis tests)

@@ -1,0 +1,18 @@
+{
+  "docs_dir": "docs",
+  "ckpt_dir": "docs/all_xray_checkpoints",
+  "selected_groups": "outputs/selected_groups_for_eval.csv",
+  "out_dir": "outputs/nb2_test",
+  "image_roots": {
+    "NIH": null,
+    "CheXpert": null
+  },
+  "eval_split": "validation",
+  "healthy_control_n": 5000,
+  "sanity_n": 3000,
+  "alignment_n": 50,
+  "seed": 42,
+  "batch_size": 64,
+  "threads": 8,
+  "test_mode": true
+}
