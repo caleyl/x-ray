@@ -1,0 +1,8 @@
+{
+  "mean_abs_auc_gap": 0.025182218703263974,
+  "mean_signed_auc_gap": -0.012079701020500822,
+  "n_specialists_checked": 17,
+  "mean_abs_auc_gap_100_positives": 0.007469291789471406,
+  "mean_signed_auc_gap_100_positives": 0.0008398168048033997,
+  "n_specialists_100_positives": 7
+}
